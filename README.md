@@ -78,11 +78,18 @@ cd Adhikar-Saathi
 pip install -r requirements.txt
 ```
 
-### 3. Launch the Streamlit Web App
+### 3. Launch the Web App
+**Option A: Web App (Flask / Vercel Entrypoint)**
 ```bash
-streamlit run app.py
+python app.py
 ```
-*(On Windows, you can also double-click `run_app.bat`)*
+*(Open http://localhost:5000 in your browser)*
+
+**Option B: Streamlit Dashboard UI**
+```bash
+streamlit run streamlit_app.py
+```
+*(Or double-click `run_app.bat` on Windows)*
 
 ---
 
@@ -91,13 +98,17 @@ streamlit run app.py
 ```text
 Adhikar-Saathi/
 │
-├── app.py                         # Streamlit interactive web application
+├── app.py                         # Flask Web App & Vercel WSGI entrypoint
+├── templates/
+│   └── index.html                 # Responsive web UI (Bootstrap 5, multi-tab, AJAX)
+├── streamlit_app.py               # Streamlit interactive dashboard
 ├── adhikar_core.py                # Core retrieval, matching, and fallback engine
-├── requirements.txt               # Dependencies (streamlit, pandas)
+├── vercel.json                    # Vercel deployment configuration
+├── requirements.txt               # Dependencies (flask, pandas, streamlit)
 ├── run_app.bat                    # One-click Windows launcher
 ├── README.md                      # Project documentation & GitHub overview
 ├── BLUEPRINT.md                   # Comprehensive project blueprint & design doc
-├── PROJECT_OVERVIEW.md            # Community survey analysis & team credentials
+├── PROJECT_OVERVIEW.md            # Community survey analysis & methodology
 └── data/
     ├── rights_knowledge_base.json # 10 verified statutory records with Kannada/Hindi
     └── starter_rights_dataset.json# Initial 3-record starter dataset
