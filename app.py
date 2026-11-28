@@ -32,13 +32,12 @@ st.markdown("""
     .main-header {
         font-size: 2.2rem;
         font-weight: 700;
-        color: #1E3A8A;
-        margin-bottom: 0px;
+        margin-bottom: 2px;
     }
     .motto-banner {
         font-size: 1.15rem;
         font-weight: 500;
-        color: #B45309;
+        color: #D97706;
         margin-bottom: 18px;
     }
     .badge {
@@ -60,15 +59,15 @@ st.markdown("""
         border: 1px solid #F98080;
     }
     .helpline-box {
-        background-color: #EFF6FF;
+        background-color: rgba(37, 99, 235, 0.12);
         border-left: 5px solid #2563EB;
         padding: 12px 16px;
         border-radius: 6px;
         margin: 10px 0px;
     }
     .source-box {
-        background-color: #F9FAFB;
-        border: 1px solid #E5E7EB;
+        background-color: rgba(156, 163, 175, 0.12);
+        border: 1px solid rgba(156, 163, 175, 0.3);
         padding: 12px 16px;
         border-radius: 6px;
         font-size: 0.9rem;
@@ -78,7 +77,7 @@ st.markdown("""
 
 # Sidebar
 with st.sidebar:
-    st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/200px-Emblem_of_India.svg.png", width=70)
+    st.markdown('<div style="font-size: 2.8rem; margin-bottom: 4px;">🏛️</div>', unsafe_allow_html=True)
     st.markdown("## **Adhikar Saathi**")
     st.markdown("*“Know your rights. Find your next step.”*")
     st.divider()
@@ -94,7 +93,7 @@ with st.sidebar:
 # Header
 col_h1, col_h2 = st.columns([4, 1])
 with col_h1:
-    st.markdown('<div class="main-header">⚖️ Adhikar Saathi (ಅधिकार साथी)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="main-header">⚖️ Adhikar Saathi (अधिकार साथी / ಅಧಿಕಾರ ಸಾಥಿ)</div>', unsafe_allow_html=True)
     st.markdown('<div class="motto-banner">“Know your rights. Find your next step.”</div>', unsafe_allow_html=True)
 
 with col_h2:
