@@ -1,0 +1,66 @@
+[
+  {
+    "id": "RIGHT-001",
+    "topic": "Free Legal Aid",
+    "title": "Right to Free Legal Services",
+    "summary": "Under Indian law, anyone who cannot afford a lawyer has the right to free legal advice and representation in court if they meet eligibility criteria (such as women, children, SC/ST community members, or persons earning below the legal threshold).",
+    "key_points": [
+      "You do not have to pay lawyer fees or court expenses if you qualify.",
+      "Eligible groups include women, children, SC/ST members, persons with disabilities, undertrial prisoners, and low-income individuals.",
+      "Services are provided through District Legal Services Authorities (DLSA) and Taluk Legal Services Committees (TLSC)."
+    ],
+    "next_steps": [
+      "Call the National Legal Aid toll-free helpline number: 15100.",
+      "Visit your local District Court complex and ask for the DLSA (District Legal Services Authority) office.",
+      "Submit a simple written application requesting a legal aid counsel."
+    ],
+    "official_source_name": "National Legal Services Authority (NALSA) & India Code",
+    "legal_basis": "Article 39A of the Constitution of India; Legal Services Authorities Act, 1987",
+    "official_source_url": "https://nalsa.gov.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-23"
+  },
+  {
+    "id": "RIGHT-002",
+    "topic": "Arrest and Police Procedure",
+    "title": "Rights of an Arrested Person",
+    "summary": "If a police officer stops or arrests you, Indian law and Supreme Court guidelines grant you clear protections to prevent illegal detention and ensure dignity.",
+    "key_points": [
+      "Right to know grounds: The police officer must tell you the exact reason for arrest immediately.",
+      "Right to inform: You have the right to have one relative or friend informed about your arrest and where you are held.",
+      "24-Hour rule: You must be produced before the nearest judicial magistrate within 24 hours of arrest (excluding travel time).",
+      "Right to legal counsel: You are allowed to meet and consult an advocate of your choice during interrogation."
+    ],
+    "next_steps": [
+      "Ask the arresting officer for their name, designation, and the formal arrest memo.",
+      "Request to make a phone call to a family member or trusted friend immediately.",
+      "If you cannot afford a lawyer, inform the magistrate at your 24-hour hearing to request free legal aid from DLSA."
+    ],
+    "official_source_name": "India Code / Supreme Court D.K. Basu Guidelines & NHRC",
+    "legal_basis": "Constitution of India (Article 22); Bharatiya Nagarik Suraksha Sanhita (BNSS 2023) / CrPC Sections 50, 50A, 57",
+    "official_source_url": "https://nhrc.nic.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-23"
+  },
+  {
+    "id": "RIGHT-003",
+    "topic": "Transparency and Governance",
+    "title": "Right to Information (RTI)",
+    "summary": "Every Indian citizen has the legal right to inspect government records, ask questions about public works, and request copies of public documents from government departments.",
+    "key_points": [
+      "Any citizen can ask questions to public authorities (central, state, and local bodies).",
+      "The Public Information Officer (PIO) must reply within 30 days.",
+      "If the matter concerns the life or liberty of a person, the reply must be provided within 48 hours."
+    ],
+    "next_steps": [
+      "Identify the specific public authority responsible (e.g., municipal corporation, university, police department).",
+      "Draft a clear, factual question or document request.",
+      "Submit online via the official RTI portal or by filing a physical application with the nominal application fee (usually Rs. 10)."
+    ],
+    "official_source_name": "Department of Personnel and Training (DoPT) & India Code",
+    "legal_basis": "Right to Information Act, 2005",
+    "official_source_url": "https://rti.gov.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-23"
+  }
+]

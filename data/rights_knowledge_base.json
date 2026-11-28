@@ -1,0 +1,268 @@
+[
+  {
+    "id": "RIGHT-001",
+    "topic": "Free Legal Aid",
+    "category": "Justice & Legal Support",
+    "title": "Right to Free Legal Services & Legal Aid Counsel",
+    "summary": "Under Indian law, anyone who cannot afford a lawyer has the statutory right to free legal advice and representation in court without paying lawyer fees or court expenses.",
+    "summary_kn": "ಭಾರತೀಯ ಕಾನೂನಿನ ಪ್ರಕಾರ, ವಕೀಲರನ್ನು ನೇಮಿಸಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗದ ಪ್ರತಿಯೊಬ್ಬ ನಾಗರಿಕನಿಗೂ ಉಚಿತ ಕಾನೂನು ನೆರವು ಪಡೆಯುವ ಹಕ್ಕಿದೆ.",
+    "summary_hi": "भारतीय कानून के तहत, जो लोग वकील का खर्च नहीं उठा सकते, उन्हें अदालत में मुफ्त कानूनी सहायता और वकील पाने का अधिकार है।",
+    "key_points": [
+      "You do not have to pay advocate fees or court processing charges if eligible.",
+      "Eligible groups: All women, children, SC/ST community members, disabled persons, industrial workmen, undertrial prisoners, and persons with annual income below statutory limits (Rs. 3 Lakh in Karnataka / as per state rules).",
+      "Provided through Taluk, District, and High Court Legal Services Authorities across India."
+    ],
+    "next_steps": [
+      "Call the National Legal Aid 24x7 toll-free helpline: 15100.",
+      "Visit your nearest District Court or Taluk Court complex and locate the DLSA (District Legal Services Authority) office.",
+      "Submit an application on plain paper requesting a free legal aid advocate."
+    ],
+    "helpline": "15100 (National Legal Aid)",
+    "official_source_name": "National Legal Services Authority (NALSA) & India Code",
+    "legal_basis": "Constitution of India (Article 39A); Legal Services Authorities Act, 1987 (Section 12)",
+    "official_source_url": "https://nalsa.gov.in",
+    "jurisdiction": "India (National & All States)",
+    "verification_date": "2026-11-28",
+    "tags": ["lawyer", "court", "legal aid", "nalsa", "dlsa", "afford", "free lawyer", "poor", "case", "bail"]
+  },
+  {
+    "id": "RIGHT-002",
+    "topic": "Arrest & Police Procedure",
+    "category": "Police & Criminal Justice",
+    "title": "Rights of an Arrested Person & Custody Protections",
+    "summary": "If a police officer stops or arrests you, the Constitution and Supreme Court guidelines grant you strict protections to prevent unlawful custody and police brutality.",
+    "summary_kn": "ಪೊಲೀಸರು ನಿಮ್ಮನ್ನು ಬಂಧಿಸಿದಾಗ ಬಂಧನದ ಕಾರಣ ತಿಳಿಯಲು, ಕುಟುಂಬದವರಿಗೆ ಮಾಹಿತಿ ನೀಡಲು ಮತ್ತು 24 ಗಂಟೆಗಳಲ್ಲಿ ನ್ಯಾಯಾಧೀಶರ ಮುಂದೆ ಹಾಜರುಪಡಿಸಲು ಕಾನೂನಿನಲ್ಲಿ ಸ್ಪಷ್ಟ ಹಕ್ಕುಗಳಿವೆ.",
+    "summary_hi": "यदि पुलिस आपको गिरफ्तार करती है, तो आपको गिरफ्तारी का कारण जानने, परिवार को सूचित करने और 24 घंटे के भीतर मजिस्ट्रेट के सामने पेश होने का अधिकार है।",
+    "key_points": [
+      "Right to know grounds: The arresting officer must state the specific offense and reason for arrest immediately.",
+      "Arrest Memo: The police must prepare an arrest memo signed by at least one family member or respectable local witness.",
+      "Right to inform: You have the right to have one relative or friend informed of your arrest and custody location immediately.",
+      "24-Hour Rule: You must be produced before the nearest Judicial Magistrate within 24 hours of arrest (excluding journey time).",
+      "Medical checkup: You have the right to be medically examined every 48 hours while in custody."
+    ],
+    "next_steps": [
+      "Ask the police officer for their identification name badge and inspect the formal arrest memo.",
+      "Insist on making a phone call to a family member or trusted advocate immediately.",
+      "If you cannot afford a private lawyer, tell the Magistrate at your 24-hour hearing to assign you a free DLSA lawyer."
+    ],
+    "helpline": "112 (National Emergency) / 15100 (Legal Aid)",
+    "official_source_name": "India Code / Supreme Court D.K. Basu Guidelines & NHRC",
+    "legal_basis": "Constitution of India (Articles 21 & 22); Bharatiya Nagarik Suraksha Sanhita (BNSS 2023) / CrPC Sections 50, 50A, 57",
+    "official_source_url": "https://nhrc.nic.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-28",
+    "tags": ["police", "arrest", "custody", "jail", "handcuff", "thana", "magistrate", "fir", "interrogation", "detention"]
+  },
+  {
+    "id": "RIGHT-003",
+    "topic": "Right to Information (RTI)",
+    "category": "Public Governance & Citizen Welfare",
+    "title": "Right to Inspect Government Records & Public Works",
+    "summary": "Every Indian citizen has the statutory right to request information, examine public project files, and obtain certified copies of government records from any public department.",
+    "summary_kn": "ಸರ್ಕಾರಿ ಇಲಾಖೆಗಳ ದಾಖಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಮತ್ತು ಸಾರ್ವಜನಿಕ ಕೆಲಸಗಳ ಮಾಹಿತಿ ಪಡೆಯಲು ಪ್ರತಿಯೊಬ್ಬ ನಾಗರಿಕನಿಗೂ ಮಾಹಿತಿ ಹಕ್ಕು (RTI) ಇದೆ.",
+    "summary_hi": "हर भारतीय नागरिक को सूचना का अधिकार (RTI) के तहत सरकारी विभागों से रिकॉर्ड मांगने और सार्वजनिक कार्यों की जांच करने का अधिकार है।",
+    "key_points": [
+      "Any citizen can ask questions to central, state, and local government bodies.",
+      "Strict 30-day statutory response limit for Public Information Officers (PIO).",
+      "Emergency fast-track: If the information concerns the life or liberty of a person, reply must be provided within 48 hours.",
+      "Application fee is nominal (usually Rs. 10; free for BPL ration card holders)."
+    ],
+    "next_steps": [
+      "Identify the specific government department responsible (e.g., BBMP, RTO, Revenue Department, Police).",
+      "Write a clear, numbered list of factual questions or request certified copies of documents.",
+      "Submit online through rti.gov.in (for Central ministries) or the respective State RTI portal / registered post."
+    ],
+    "helpline": "Official RTI Helpdesk / Portal",
+    "official_source_name": "Department of Personnel and Training (DoPT) & India Code",
+    "legal_basis": "Right to Information Act, 2005 (Sections 6 & 7)",
+    "official_source_url": "https://rti.gov.in",
+    "jurisdiction": "India (National & States)",
+    "verification_date": "2026-11-28",
+    "tags": ["rti", "information", "government", "officer", "records", "scheme", "delay", "fund", "transparency", "road work"]
+  },
+  {
+    "id": "RIGHT-004",
+    "topic": "Women's Safety & Domestic Violence",
+    "category": "Women & Children",
+    "title": "Protection of Women from Domestic Violence & Abuse",
+    "summary": "Indian law grants women comprehensive civil and criminal protections against physical, emotional, verbal, sexual, and economic abuse in shared households.",
+    "summary_kn": "ಗೃಹಹಿಂಸೆ, ಮಾನಸಿಕ ಅಥವಾ ಆರ್ಥಿಕ ಕಿರುಕುಳದ ವಿರುದ್ಧ ಮಹಿಳೆಯರಿಗೆ ರಕ್ಷಣೆ, ನಿವಾಸದ ಹಕ್ಕು ಮತ್ತು ಉಚಿತ ಕಾನೂನು ನೆರವು ಪಡೆಯಲು ಕಾನೂನಿನಲ್ಲಿ ರಕ್ಷಣೆಯಿದೆ.",
+    "summary_hi": "घरेलू हिंसा, मानसिक या आर्थिक शोषण के खिलाफ महिलाओं को सुरक्षा, आवास का अधिकार और तुरंत सहायता पाने का कानूनी अधिकार है।",
+    "key_points": [
+      "Right to reside: A woman cannot be evicted from a shared matrimonial or domestic household without due process.",
+      "Protection Orders: Magistrates can issue restraining orders barring abusers from contacting or approaching the woman.",
+      "Interim monetary relief: Maintenance for food, medical needs, and child support can be ordered immediately.",
+      "Zero FIR: A woman can file an FIR at any police station regardless of where the incident occurred."
+    ],
+    "next_steps": [
+      "Call the Women Helpline 24x7: 181 (or National Emergency 112).",
+      "Reach out to the Protection Officer or local Women Police Station (Mahila Thana).",
+      "Approach the local DLSA for free legal counsel to file for protection orders under PWDVA."
+    ],
+    "helpline": "181 (Women Helpline) / 112 (Emergency) / 1091 (Women in Distress)",
+    "official_source_name": "Ministry of Women and Child Development & India Code",
+    "legal_basis": "Protection of Women from Domestic Violence Act (PWDVA), 2005; Bharatiya Nyaya Sanhita (BNS 2023) / IPC",
+    "official_source_url": "https://wcd.nic.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-28",
+    "tags": ["women", "domestic violence", "abuse", "harassment", "dowry", "wife", "protection officer", "husband", "181", "maintenance"]
+  },
+  {
+    "id": "RIGHT-005",
+    "topic": "Consumer Rights & Fair Trade",
+    "category": "Financial & Consumer Protection",
+    "title": "Consumer Protection Against Defective Goods & Fraudulent Services",
+    "summary": "Consumers are protected against defective products, unfair contracts, misleading advertisements, and deficiency in services with rights to replacement, full refund, and compensation.",
+    "summary_kn": "ದೋಷಪೂರಿತ ಉತ್ಪನ್ನಗಳು, ಆನ್‌ಲೈನ್ ಮೋಸ ಅಥವಾ ಕಳಪೆ ಸೇವೆಯ ವಿರುದ್ಧ ಗ್ರಾಹಕರಿಗೆ ಪರಿಹಾರ ಮತ್ತು ಹಣ ಮರುಪಾವತಿ ಪಡೆಯುವ ಹಕ್ಕಿದೆ.",
+    "summary_hi": "दोषपूर्ण उत्पाद, ऑनलाइन धोखाधड़ी या खराब सेवा के खिलाफ उपभोक्ताओं को हर्जाना और पैसा वापस पाने का कानूनी अधिकार है।",
+    "key_points": [
+      "Right to Safety: Protection against goods and services that are hazardous to health or property.",
+      "Right to Refund/Replacement: If goods are defective or service is deficient, sellers must fix, replace, or refund.",
+      "Protection against unfair contracts: Excessive deposits or unreasonable cancellation penalties are voidable.",
+      "Class action: Multiple affected consumers can file a joint complaint against an entity."
+    ],
+    "next_steps": [
+      "Preserve all purchase bills, payment receipts, warranty cards, and chat communications.",
+      "Call the National Consumer Helpline at 1915 or register a grievance via consumerhelpline.gov.in.",
+      "File an online formal dispute via the e-Daakhil portal (edaakhil.nic.in) before the District Consumer Commission."
+    ],
+    "helpline": "1915 (National Consumer Helpline)",
+    "official_source_name": "Department of Consumer Affairs & National Consumer Disputes Redressal Commission",
+    "legal_basis": "Consumer Protection Act, 2019",
+    "official_source_url": "https://consumerhelpline.gov.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-28",
+    "tags": ["consumer", "refund", "defective", "warranty", "online shopping", "e-commerce", "cheated", "shopkeeper", "bill", "1915"]
+  },
+  {
+    "id": "RIGHT-006",
+    "topic": "Cyber Fraud & Online Protection",
+    "category": "Financial & Consumer Protection",
+    "title": "Protection Against Financial Cyber Fraud & Online Harassment",
+    "summary": "If money is fraudulently debited from your bank account or you face digital extortion or morphed imagery, statutory mechanisms exist to freeze stolen funds and delete offending material.",
+    "summary_kn": "ಆನ್‌ಲೈನ್ ಹಣಕಾಸು ವಂಚನೆ, ಒಟಿಪಿ ಮೋಸ ಅಥವಾ ಸೈಬರ್ ಕಿರುಕುಳ ನಡೆದರೆ 1930 ಕರೆ ಮಾಡಿ ಹಣ ಬ್ಲಾಕ್ ಮಾಡಲು ಮತ್ತು ದೂರು ದಾಖಲಿಸಲು ಅವಕಾಶವಿದೆ.",
+    "summary_hi": "ऑनलाइन वित्तीय धोखाधड़ी या साइबर उत्पीड़न होने पर 1930 पर कॉल करके पैसे फ्रीज कराने और ऑनलाइन रिपोर्ट दर्ज करने का अधिकार है।",
+    "key_points": [
+      "Golden Hour rule: Reporting within the first 1-2 hours gives police the highest chance of freezing defrauded funds in transit.",
+      "Right against non-consensual imagery: Platforms must remove morphed or sexually explicit imagery within 24 hours of notification.",
+      "Bank liability cap: If unauthorized electronic transaction is reported within 3 days, customer liability is zero as per RBI guidelines."
+    ],
+    "next_steps": [
+      "Immediately dial the Citizen Financial Cyber Fraud Helpline: 1930.",
+      "Block your ATM card, net banking, and UPI app with your bank.",
+      "File a formal complaint on the National Cyber Crime Portal at cybercrime.gov.in with bank transaction screenshots."
+    ],
+    "helpline": "1930 (Cyber Financial Fraud Helpline) / 112",
+    "official_source_name": "Indian Cyber Crime Coordination Centre (I4C), Ministry of Home Affairs",
+    "legal_basis": "Information Technology Act, 2000 (Sections 43, 66, 67); RBI Circular on Customer Liability in Unauthorized Electronic Banking",
+    "official_source_url": "https://cybercrime.gov.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-28",
+    "tags": ["cyber", "fraud", "scam", "otp", "bank", "hacked", "upi", "morphed", "harassment", "phishing", "1930"]
+  },
+  {
+    "id": "RIGHT-007",
+    "topic": "Child Protection & Safety",
+    "category": "Women & Children",
+    "title": "Child Rights & Protection from Abuse, Neglect, and Exploitation",
+    "summary": "Every person under 18 years is legally protected against child labor, sexual assault, corporal punishment, and neglect, with dedicated child welfare bodies in every district.",
+    "summary_kn": "18 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ವಯಸ್ಸಿನ ಮಕ್ಕಳಿಗೆ ಯಾವುದೇ ರೀತಿಯ ದೌರ್ಜನ್ಯ, ಬಾಲಕಾರ್ಮಿಕ ಪದ್ಧತಿಯಿಂದ ರಕ್ಷಣೆ ಪಡೆಯಲು ಚೈಲ್ಡ್‌ಲೈನ್ 1098 ಮೂಲಕ ನೆರವು ಲಭ್ಯವಿದೆ.",
+    "summary_hi": "18 वर्ष से कम उम्र के बच्चों को बाल श्रम, यौन शोषण और उपेक्षा से सुरक्षा का अधिकार है। चाइल्डलाइन 1098 तुरंत सहायता प्रदान करती है।",
+    "key_points": [
+      "Mandatory reporting: Anyone aware of child sexual abuse is legally required to report under POCSO Act.",
+      "Child Labor Prohibition: Children under 14 cannot be employed in any occupation; adolescents (14-18) cannot be employed in hazardous work.",
+      "Right to Care & Shelter: Distressed children have the right to emergency shelter through the Child Welfare Committee (CWC)."
+    ],
+    "next_steps": [
+      "Call the 24x7 emergency Childline toll-free number: 1098.",
+      "Report to the nearest Special Juvenile Police Unit (SJPU) or local police station.",
+      "Notify the District Child Protection Unit (DCPU) or Child Welfare Committee (CWC)."
+    ],
+    "helpline": "1098 (Childline 24x7 Emergency) / 112",
+    "official_source_name": "Ministry of Women and Child Development & NCPCR",
+    "legal_basis": "POCSO Act 2012; Juvenile Justice (Care and Protection of Children) Act 2015; Child Labour Act 1986",
+    "official_source_url": "https://ncpcr.gov.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-28",
+    "tags": ["child", "pocso", "childline", "minor", "school", "child labor", "abuse", "orphan", "student", "1098"]
+  },
+  {
+    "id": "RIGHT-008",
+    "topic": "Senior Citizens' Rights & Dignity",
+    "category": "Public Governance & Citizen Welfare",
+    "title": "Maintenance, Welfare, and Property Protection for Senior Citizens",
+    "summary": "Senior citizens (aged 60+) who cannot maintain themselves have the statutory right to claim maintenance from adult children or heirs and can cancel property transfers if neglected.",
+    "summary_kn": "60 ವರ್ಷ ಮೇಲ್ಪಟ್ಟ ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಮಕ್ಕಳಿಂದ ಮಾಸಿಕ ಜೀವನ ನಿರ್ವಹಣೆ ಪಡೆಯಲು ಮತ್ತು ನಿರ್ಲಕ್ಷ್ಯ ಮಾಡಿದರೆ ಆಸ್ತಿ ವರ್ಗಾವಣೆ ರದ್ದುಪಡಿಸಲು ಕಾನೂನು ಹಕ್ಕಿದೆ.",
+    "summary_hi": "60 वर्ष से अधिक उम्र के वरिष्ठ नागरिकों को बच्चों से भरण-पोषण पाने और उपेक्षा होने पर संपत्ति हस्तांतरण रद्द करने का कानूनी अधिकार है।",
+    "key_points": [
+      "Maintenance Tribunal: Senior citizens can apply to a special summary tribunal without hiring expensive lawyers.",
+      "Property transfer revocation: If a parent gifted property with the condition of care and the children abandon them, the transfer can be declared void.",
+      "Protection from abandonment: Abandoning an elderly parent is a punishable criminal offense."
+    ],
+    "next_steps": [
+      "Call the National Toll-Free Helpline for Senior Citizens (Elderline): 14567.",
+      "File a simple application before the Sub-Divisional Magistrate (SDM) / Maintenance Tribunal.",
+      "Approach the local DLSA office for free legal assistance."
+    ],
+    "helpline": "14567 (Elderline)",
+    "official_source_name": "Ministry of Social Justice and Empowerment & India Code",
+    "legal_basis": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007 (Sections 4, 5, 23)",
+    "official_source_url": "https://socialjustice.gov.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-28",
+    "tags": ["elderly", "parents", "senior citizen", "maintenance", "property", "old age", "pension", "children", "14567"]
+  },
+  {
+    "id": "RIGHT-009",
+    "topic": "Workers & Wage Protection",
+    "category": "Public Governance & Citizen Welfare",
+    "title": "Right to Statutory Minimum Wages & Timely Payment",
+    "summary": "Every employee and laborer in India has the statutory right to receive notified minimum wages on time, without arbitrary deductions, and with mandatory safety protections.",
+    "summary_kn": "ಕಾರ್ಮಿಕರಿಗೆ ನಿಗದಿತ ಕನಿಷ್ಠ ವೇತನ, ಸಕಾಲಿಕ ಪಾವತಿ ಮತ್ತು ಕೆಲಸದ ಸ್ಥಳದಲ್ಲಿ ಸುರಕ್ಷತೆಯ ರಕ್ಷಣೆ ಪಡೆಯಲು ಕಾನೂನುಬದ್ಧ ಹಕ್ಕಿದೆ.",
+    "summary_hi": "हर श्रमिक और कर्मचारी को सरकार द्वारा तय न्यूनतम मजदूरी समय पर पाने और कार्यस्थल पर सुरक्षा का कानूनी अधिकार है।",
+    "key_points": [
+      "Cannot pay below notified rate: No employer can pay less than the statutory minimum wage notified for that state and skill tier.",
+      "Right to timely pay: Wages must be paid on or before the 7th or 10th day following the wage period.",
+      "Right to overtime: Work exceeding standard hours (usually 8-9 hours per day) must be paid at double the ordinary wage rate."
+    ],
+    "next_steps": [
+      "Maintain written records of working days, attendance logs, and pay slips or bank transfers.",
+      "Lodge a formal wage complaint before the Labor Officer / Assistant Labor Commissioner of the area.",
+      "Seek free advice and mediation support from the District Legal Services Authority (DLSA) worker cell."
+    ],
+    "helpline": "1800-180-6767 (Ministry of Labour & Employment) / 15100",
+    "official_source_name": "Ministry of Labour and Employment & India Code",
+    "legal_basis": "Minimum Wages Act 1948 / Code on Wages 2019; Payment of Wages Act 1936",
+    "official_source_url": "https://labour.gov.in",
+    "jurisdiction": "India (National & States)",
+    "verification_date": "2026-11-28",
+    "tags": ["salary", "wage", "worker", "minimum wage", "unpaid", "boss", "overtime", "labor", "factory", "pf"]
+  },
+  {
+    "id": "RIGHT-010",
+    "topic": "Right to Education (RTE)",
+    "category": "Public Governance & Citizen Welfare",
+    "title": "Right of Children to Free and Compulsory Elementary Education",
+    "summary": "Every child between the ages of 6 and 14 has a fundamental constitutional right to free and quality elementary education in a neighborhood school.",
+    "summary_kn": "6 ರಿಂದ 14 ವರ್ಷದೊಳಗಿನ ಪ್ರತಿಯೊಂದು ಮಗುವಿಗೂ ಉಚಿತ ಮತ್ತು ಕಡ್ಡಾಯ ಪ್ರಾಥಮಿಕ ಶಿಕ್ಷಣ ಪಡೆಯುವ ಸಂವಿಧಾನಾತ್ಮಕ ಮೂಲಭೂತ ಹಕ್ಕಿದೆ.",
+    "summary_hi": "6 से 14 वर्ष के प्रत्येक बच्चे को पड़ोस के स्कूल में मुफ्त और अनिवार्य प्रारंभिक शिक्षा पाने का मौलिक अधिकार है।",
+    "key_points": [
+      "Fundamental Constitutional Right under Article 21A of the Constitution of India.",
+      "25% Private School Quota: Private unaided schools must reserve at least 25% of entry-level seats for children from economically weaker and disadvantaged sections.",
+      "No Capitation Fee & No Screening: Schools are strictly prohibited from charging capitation fees or subjecting children or parents to entrance interviews.",
+      "No expulsion: No child admitted to a school can be expelled or held back until completion of elementary education (Class 8)."
+    ],
+    "next_steps": [
+      "Apply through the state RTE online admissions portal during the annual intake window.",
+      "Submit proof of age (birth certificate/affidavit) and income/caste certificate for quota eligibility.",
+      "If a school unlawfully rejects or demands donation, report to the Block Education Officer (BEO) or State Commission for Protection of Child Rights (SCPCR)."
+    ],
+    "helpline": "State Department of School Education / 1098",
+    "official_source_name": "Ministry of Education & India Code",
+    "legal_basis": "Constitution of India (Article 21A); Right of Children to Free and Compulsory Education (RTE) Act, 2009",
+    "official_source_url": "https://dsel.education.gov.in",
+    "jurisdiction": "India (National)",
+    "verification_date": "2026-11-28",
+    "tags": ["education", "school", "rte", "quota", "fees", "admission", "child", "student", "books", "free school"]
+  }
+]
