@@ -223,6 +223,14 @@
             border-left-width: 5px;
         }
 
+        /* Clean select controls */
+        .form-select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-position: right 0.75rem center;
+        }
+
         /* Touch-Friendly Input */
         .search-input-box {
             font-size: 1rem;
@@ -231,19 +239,22 @@
         }
 
         @media (max-width: 767px) {
-            .input-group-mobile {
-                display: flex;
-                flex-direction: column;
+            .input-group-mobile.input-group {
+                display: flex !important;
+                flex-direction: column !important;
                 gap: 10px;
             }
-            .input-group-mobile input {
+            .input-group-mobile.input-group > .form-control {
+                width: 100% !important;
+                max-width: 100% !important;
+                flex: none !important;
                 border-radius: 10px !important;
-                width: 100%;
             }
-            .input-group-mobile button {
+            .input-group-mobile.input-group > .btn {
+                width: 100% !important;
                 border-radius: 10px !important;
-                width: 100%;
                 padding: 12px;
+                margin-left: 0 !important;
             }
         }
     </style>
