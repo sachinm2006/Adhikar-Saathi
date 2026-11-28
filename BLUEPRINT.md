@@ -8,18 +8,6 @@
 
 ---
 
-## 👥 Project Team & Mentorship
-
-| Role | Name | USN / Designation |
-| :--- | :--- | :--- |
-| **Student** | Sachin Nagaraj Mevundi | 1RF25EC054 |
-| **Student** | Mohammed Suhail | 1RF25EC037 |
-| **Student** | Shreedhar Jambagi | 1RF25EC059 |
-| **Student** | Samyam Vinay B | 1RF25EC056 |
-| **Faculty Guide** | Dr. Divyashree M | Assistant Professor, Dept. of ECE, RVITM |
-
----
-
 ## 1. Executive Summary & Core Objective
 
 **Adhikar Saathi** is an AI-guided civic assistance platform designed to bridge the gap between complex legal language and everyday citizens. Instead of letting an AI freely generate legal claims (which risks harmful hallucinations), Adhikar Saathi employs a **Curated Retrieval-Augmented Generation (RAG)** approach:

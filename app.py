@@ -87,16 +87,6 @@ with st.sidebar:
     st.markdown("**Institution:** RVITM, Bengaluru")
     st.markdown("**Department:** ECE, Semester III")
     st.markdown("**Project:** Community Project Presentation")
-    st.markdown("**Guide:** Dr. Divyashree M (Assistant Professor)")
-
-    st.divider()
-    st.markdown("### 👥 Student Team")
-    st.markdown("""
-    - **Sachin Nagaraj Mevundi** (1RF25EC054)
-    - **Mohammed Suhail** (1RF25EC037)
-    - **Shreedhar Jambagi** (1RF25EC059)
-    - **Samyam Vinay B** (1RF25EC056)
-    """)
 
     st.divider()
     st.info("⚠️ **Disclaimer:** Adhikar Saathi provides team-curated legal literacy from official Indian statutory sources (NALSA, NHRC, India Code) and does not replace formal legal counsel.")

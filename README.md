@@ -7,17 +7,6 @@
 
 ---
 
-## 👥 Project Team & Guide
-
-- **Team Members:**
-  - Sachin Nagaraj Mevundi (`1RF25EC054`)
-  - Mohammed Suhail (`1RF25EC037`)
-  - Shreedhar Jambagi (`1RF25EC059`)
-  - Samyam Vinay B (`1RF25EC056`)
-- **Faculty Guide:** Dr. Divyashree M, Assistant Professor, Department of ECE
-
----
-
 ## 🎯 What is Adhikar Saathi?
 
 **Adhikar Saathi** is an AI-guided civic assistance platform designed to bridge the gap between complex legal language and everyday citizens. 

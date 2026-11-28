@@ -7,16 +7,6 @@
 
 ---
 
-## 👥 Project Team & Guide
-- **Students:**
-  - Sachin Nagaraj Mevundi (1RF25EC054)
-  - Mohammed Suhail (1RF25EC037)
-  - Shreedhar Jambagi (1RF25EC059)
-  - Samyam Vinay B (1RF25EC056)
-- **Project Guide:** Dr. Divyashree M, Assistant Professor, Department of ECE
-
----
-
 ## 🎯 Project Goal
 To help citizens and community members understand basic human rights in plain language, access official verified sources, and find actionable next steps or human legal support (such as NALSA/DLSA helplines), avoiding AI hallucinations.
 
