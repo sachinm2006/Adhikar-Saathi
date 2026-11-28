@@ -22,6 +22,7 @@ app = Flask(__name__, template_folder="templates")
 
 
 @app.route("/")
+@app.route("/app.py")
 def home():
     """Render the main Adhikar Saathi application interface."""
     topics = load_knowledge_base()
@@ -35,6 +36,7 @@ def home():
 
 
 @app.route("/api/query", methods=["POST"])
+@app.route("/app.py/api/query", methods=["POST"])
 def query_rights():
     """Process citizen queries against the verified knowledge base."""
     data = request.get_json(silent=True) or {}
@@ -54,6 +56,7 @@ def query_rights():
 
 
 @app.route("/api/topics", methods=["GET"])
+@app.route("/app.py/api/topics", methods=["GET"])
 def get_topics():
     """Return all curated statutory topics."""
     topics = load_knowledge_base()
@@ -61,6 +64,7 @@ def get_topics():
 
 
 @app.route("/api/helplines", methods=["GET"])
+@app.route("/app.py/api/helplines", methods=["GET"])
 def get_helplines():
     """Return emergency helplines directory."""
     return jsonify(EMERGENCY_HELPLINES)
