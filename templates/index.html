@@ -105,7 +105,7 @@
         }
 
         /* Unified High-Compatibility Select Inputs (Guaranteed Uniform 42px Height & Clean Chevron) */
-        select, .form-select, select.form-select, .form-select.form-select-sm {
+        .form-select, select.form-select, .form-select.form-select-sm {
             height: 42px !important;
             min-height: 42px !important;
             max-height: 42px !important;
@@ -114,6 +114,7 @@
             border: 1.5px solid #CBD5E1 !important;
             border-radius: 10px !important;
             background-color: #FFFFFF !important;
+            color: #0F172A !important;
             -webkit-appearance: none !important;
             -moz-appearance: none !important;
             appearance: none !important;
@@ -124,6 +125,36 @@
             overflow: hidden !important;
             transition: all 0.2s ease !important;
             box-shadow: 0 1px 2px rgba(0,0,0,0.02) !important;
+        }
+        .global-lang-select {
+            height: 34px !important;
+            min-height: 34px !important;
+            max-height: 34px !important;
+            background-color: rgba(255, 255, 255, 0.12) !important;
+            color: #FFFFFF !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            border-radius: 9999px !important;
+            padding: 4px 28px 4px 12px !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            outline: none !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23FDE68A' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 0.65rem center !important;
+            background-size: 11px 7px !important;
+            transition: all 0.2s ease !important;
+        }
+        .global-lang-select:hover {
+            background-color: rgba(255, 255, 255, 0.20) !important;
+            border-color: rgba(255, 255, 255, 0.40) !important;
+        }
+        .global-lang-select option {
+            background-color: #0F172A !important;
+            color: #FFFFFF !important;
         }
         select::-webkit-scrollbar {
             display: none !important;
@@ -323,16 +354,19 @@
             .desktop-nav {
                 display: flex !important;
                 justify-content: space-between !important;
+                width: 100% !important;
             }
             .desktop-nav .nav-item {
                 flex: 1 1 0px !important;
-                text-align: center;
+                min-width: 0 !important;
+                text-align: center !important;
             }
             .desktop-nav .nav-link {
                 width: 100% !important;
                 justify-content: center !important;
-                padding: 9px 6px !important;
-                font-size: 0.81rem !important;
+                padding: 8px 4px !important;
+                font-size: 0.80rem !important;
+                white-space: nowrap !important;
             }
         }
 
@@ -2317,6 +2351,152 @@ async function submitQuery() {
         btn.innerHTML = '<i class="bi bi-search me-1"></i> Search Statutory Repository';
     }
 }
+
+
+// ================= PAN-INDIA MULTILINGUAL TRANSLATION SYSTEM =================
+const APP_TRANSLATIONS = {"English": {"motto": "“Know your rights. Find your next step.”", "verified_badge": "Verified Statutory Repository", "statutory_law": "Republic of India Statutory Law", "topbar_left": "National Legal Literacy & Statutory Platform • Republic of India", "topbar_right": "Pan-India Coverage • 100% Free Public Access", "tab_guide": "Rights Guide", "tab_myths": "Myth Busters", "tab_quiz": "Rights IQ Quiz", "tab_aid": "Legal Aid & DLSA", "tab_library": "Statutory Library", "tab_insights": "Survey Insights", "mob_guide": "Guide", "mob_myths": "Myths", "mob_quiz": "Quiz", "mob_aid": "Aid", "mob_library": "Library", "mob_insights": "Insights", "search_title": "Statutory Rights Consultation", "search_sub": "Consult verified provisions under Indian statutory law (India Code, National Legal Services Authority, and NHRC).", "cat_label": "Statutory Category Filter:", "lang_label": "Advisory & App Language:", "search_placeholder": "Describe your legal question or circumstance in plain language...", "search_btn": "Search Statutory Repository", "frequent_label": "Frequently Consulted Matters:", "chip_1": "Free Legal Aid Counsel", "chip_2": "Arrest & Custody Rights", "chip_3": "Online Banking & UPI Fraud", "chip_4": "Women's Safety & Domestic Abuse", "chip_5": "Consumer Refund & Fraud", "chip_6": "Unlawful Police Harassment", "guardrail_title": "Statutory Authenticity Framework", "guardrail_text": "To ensure public legal safety, Adhikar Saathi strictly extracts verified provisions from authenticated gazette statutes, eliminating hallucinated court precedents.", "protocol_title": "Authorized Legal Aid Protocol:", "protocol_text": "If an inquiry falls outside verified statutory parameters, the system avoids speculation and directs citizens to the National Legal Services Authority (NALSA) 24x7 toll-free helpline: 15100.", "portals_title": "Primary Statutory Portals:", "myths_title": "Statutory Clarifications & Misconceptions", "myths_sub": "Comparative legal evaluations reconciling widespread civic misunderstandings with authenticated Acts of Parliament.", "myths_badge": "6 Authenticated Clarifications", "quiz_title": "Citizen Legal Rights Literacy Assessment", "quiz_sub": "Interactive statutory literacy check with verified legal scenarios and scoring across India.", "quiz_badge": "Official NALSA & Constitutional Benchmarks", "dlsa_title": "National Legal Aid & DLSA Directory", "dlsa_sub": "Locate free legal aid counsel, District Legal Services Authorities (DLSA), and statutory helplines across all 28 States and 8 Union Territories.", "browse_title": "Comprehensive Indian Statutory Library", "browse_sub": "Direct citations, key sections, and citizen rights extracted from primary Gazette legislation.", "survey_title": "Civic Legal Literacy Empirical Survey", "survey_sub": "Field data and statistical assessment on citizen awareness across constitutional and statutory provisions in India.", "footer_title": "Adhikar Saathi", "footer_desc": "National Citizen Legal Literacy & Statutory Guidance System. Built to bridge the critical gap between complex statutory language and citizen legal awareness.", "footer_portals": "Statutory Portals", "footer_disclaimer_title": "Public Legal Disclaimer", "footer_disclaimer_text": "Adhikar Saathi provides verified statutory information and procedural navigation for educational and literacy purposes. It does not constitute formal attorney-client counsel. For active legal proceedings, consult a licensed advocate or visit your local District Legal Services Authority.", "footer_bottom": "Adhikar Saathi • National Citizen Statutory Guidance & Legal Literacy Platform • Republic of India"}, "Hindi": {"motto": "“अपने अधिकार जानें। अगला सही कदम उठाएं।”", "verified_badge": "सत्यापित वैधानिक भंडार", "statutory_law": "भारत गणराज्य वैधानिक विधि", "topbar_left": "राष्ट्रीय नागरिक कानूनी साक्षरता व वैधानिक मंच • भारत गणराज्य", "topbar_right": "अखिल भारतीय विस्तार • 100% निःशुल्क जनसेवा", "tab_guide": "अधिकार गाइड", "tab_myths": "कानूनी तथ्य", "tab_quiz": "राइट्स क्विज़", "tab_aid": "विधिक सहायता व DLSA", "tab_library": "अधिनियम लाइब्रेरी", "tab_insights": "सर्वेक्षण आंकड़े", "mob_guide": "गाइड", "mob_myths": "तथ्य", "mob_quiz": "क्विज़", "mob_aid": "सहायता", "mob_library": "पुस्तकालय", "mob_insights": "आंकड़े", "search_title": "वैधानिक अधिकार परामर्श", "search_sub": "भारतीय संविधि (इंडिया कोड, राष्ट्रीय विधिक सेवा प्राधिकरण व NHRC) के सत्यापित प्रावधान देखें।", "cat_label": "वैधानिक श्रेणी फ़िल्टर:", "lang_label": "परामर्श व ऐप भाषा:", "search_placeholder": "अपनी कानूनी समस्या या परिस्थिति को सरल भाषा में लिखें...", "search_btn": "वैधानिक भंडार में खोजें", "frequent_label": "अक्सर पूछे जाने वाले विषय:", "chip_1": "निःशुल्क कानूनी सहायता", "chip_2": "गिरफ्तारी व हिरासत के अधिकार", "chip_3": "ऑनलाइन बैंकिंग व UPI धोखाधड़ी", "chip_4": "महिला सुरक्षा व घरेलू हिंसा", "chip_5": "उपभोक्ता रिफंड व संरक्षण", "chip_6": "पुलिस उत्पीड़न से विधिक बचाव", "guardrail_title": "वैधानिक प्रामाणिकता ढांचा", "guardrail_text": "सार्वजनिक कानूनी सुरक्षा हेतु अधिकार साथी केवल राजपत्रित संविधियों से सत्यापित प्रावधान प्रस्तुत करता है।", "protocol_title": "अधिकृत विधिक सहायता प्रोटोकॉल:", "protocol_text": "यदि कोई विषय संविधि से बाहर है, तो प्रणाली नागरिकों को NALSA 24x7 हेल्पलाइन: 15100 पर निर्देशित करती है।", "portals_title": "प्रमुख वैधानिक पोर्टल:", "myths_title": "वैधानिक स्पष्टीकरण एवं भ्रांतियां", "myths_sub": "प्रचलित जन भ्रांतियों का संसद के अधिनियमों के आधार पर विधिक समाधान।", "myths_badge": "6 सत्यापित स्पष्टीकरण", "quiz_title": "नागरिक विधिक अधिकार साक्षरता मूल्यांकन", "quiz_sub": "वास्तविक परिदृश्यों पर आधारित संवादात्मक कानूनी साक्षरता परीक्षण।", "quiz_badge": "NALSA व संवैधानिक मानक", "dlsa_title": "राष्ट्रीय विधिक सहायता व DLSA निर्देशिका", "dlsa_sub": "भारत के सभी 28 राज्यों व 8 केंद्र शासित प्रदेशों में निःशुल्क विधिक सेवा प्राधिकरण (DLSA) खोजें।", "browse_title": "भारतीय संविधि पुस्तकालय", "browse_sub": "संसद के मुख्य अधिनियमों से संकलित नागरिक अधिकार एवं धाराएं।", "survey_title": "नागरिक विधिक साक्षरता सर्वेक्षण", "survey_sub": "संवैधानिक व विधिक अधिकारों पर नागरिकों की जागरूकता का सांख्यिकीय विश्लेषण।", "footer_title": "अधिकार साथी", "footer_desc": "राष्ट्रीय नागरिक कानूनी साक्षरता व वैधानिक मार्गदर्शन प्रणाली। जटिल विधिक भाषा को सरल बनाने हेतु निर्मित।", "footer_portals": "वैधानिक पोर्टल", "footer_disclaimer_title": "सार्वजनिक कानूनी अस्वीकरण", "footer_disclaimer_text": "अधिकार साथी शैक्षिक उद्देश्यों के लिए सत्यापित वैधानिक जानकारी प्रदान करता है। यह औपचारिक वकील परामर्श नहीं है। अदालती कार्यवाही हेतु अधिवक्ता अथवा DLSA से संपर्क करें।", "footer_bottom": "अधिकार साथी • राष्ट्रीय नागरिक वैधानिक मार्गदर्शन मंच • भारत गणराज्य"}, "Kannada": {"motto": "“ನಿಮ್ಮ ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ. ಮುಂದಿನ ಹೆಜ್ಜೆಯನ್ನು ಕಂಡುಕೊಳ್ಳಿ.”", "verified_badge": "ಪರಿಶೀಲಿತ ಶಾಸನಬದ್ಧ ಭಂಡಾರ", "statutory_law": "ಭಾರತ ಗಣರಾಜ್ಯ ಶಾಸನಬದ್ಧ ಕಾನೂನು", "topbar_left": "ರಾಷ್ಟ್ರೀಯ ನಾಗರಿಕ ಕಾನೂನು ಸಾಕ್ಷರತೆ ಹಾಗೂ ಶಾಸನಬದ್ಧ ವೇದಿಕೆ • ಭಾರತ ಗಣರಾಜ್ಯ", "topbar_right": "ಅಖಿಲ ಭಾರತ ವ್ಯಾಪ್ತಿ • 100% ಉಚಿತ ಸಾರ್ವಜನಿಕ ಸೇವೆ", "tab_guide": "ಹಕ್ಕುಗಳ ಕೈಪಿಡಿ", "tab_myths": "ಕಾನೂನು ಸತ್ಯಗಳು", "tab_quiz": "ಹಕ್ಕುಗಳ ರಸಪ್ರಶ್ನೆ", "tab_aid": "ಕಾನೂನು ನೆರವು ಹಾಗೂ DLSA", "tab_library": "ಕಾನೂನು ಗ್ರಂಥಾಲಯ", "tab_insights": "ಸಮೀಕ್ಷಾ ಒಳನೋಟ", "mob_guide": "ಕೈಪಿಡಿ", "mob_myths": "ಸತ್ಯಗಳು", "mob_quiz": "ರಸಪ್ರಶ್ನೆ", "mob_aid": "ನೆರವು", "mob_library": "ಗ್ರಂಥಾಲಯ", "mob_insights": "ಒಳನೋಟ", "search_title": "ಶಾಸನಬದ್ಧ ಹಕ್ಕುಗಳ ಸಮಾಲೋಚನೆ", "search_sub": "ಭಾರತೀಯ ಕಾಯಿದೆಗಳ (ಇಂಡಿಯಾ ಕೋಡ್, NALSA, NHRC) ಅಡಿಯಲ್ಲಿ ಪರಿಶೀಲಿತ ನಿಬಂಧನೆಗಳನ್ನು ನೋಡಿ.", "cat_label": "ಶಾಸನಬದ್ಧ ವರ್ಗ ಫಿಲ್ಟರ್:", "lang_label": "ಸಲಹಾ ಹಾಗೂ ಆಪ್ ಭಾಷೆ:", "search_placeholder": "ನಿಮ್ಮ ಕಾನೂನು ಪ್ರಶ್ನೆಯನ್ನು ಸರಳ ಭಾಷೆಯಲ್ಲಿ ಬರೆಯಿರಿ...", "search_btn": "ಶಾಸನಬದ್ಧ ಭಂಡಾರದಲ್ಲಿ ಹುಡುಕಿ", "frequent_label": "ಹೆಚ್ಚಾಗಿ ಸಮಾಲೋಚಿಸುವ ವಿಷಯಗಳು:", "chip_1": "ಉಚಿತ ಕಾನೂನು ನೆರವು", "chip_2": "ಬಂಧನ ಮತ್ತು ಕಸ್ಟಡಿ ಹಕ್ಕುಗಳು", "chip_3": "ಆನ್‌ಲೈನ್ ಬ್ಯಾಂಕಿಂಗ್ ವಂಚನೆ", "chip_4": "ಮಹಿಳಾ ಸುರಕ್ಷತೆ ಮತ್ತು ರಕ್ಷಣೆ", "chip_5": "ಗ್ರಾಹಕ ಪರಿಹಾರ ಮತ್ತು ಹಕ್ಕುಗಳು", "chip_6": "ಅಕ್ರಮ ಪೊಲೀಸ್ ಕಿರುಕುಳ ರಕ್ಷಣೆ", "guardrail_title": "ಶಾಸನಬದ್ಧ ಅಧಿಕೃತತೆಯ ಚೌಕಟ್ಟು", "guardrail_text": "ಸಾರ್ವಜನಿಕ ಕಾನೂನು ಸುರಕ್ಷತೆಗಾಗಿ, ಅಧಿಕಾರ ಸಾಥಿ ಅಧಿಕೃತ ಗೆಜೆಟ್ ಶಾಸನಗಳಿಂದ ಮಾತ್ರ ನಿಬಂಧನೆಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.", "protocol_title": "ಅಧಿಕೃತ ಕಾನೂನು ನೆರವು ಪ್ರೋಟೋಕಾಲ್:", "protocol_text": "ಪ್ರಶ್ನೆಯು ಶಾಸನಬದ್ಧ ನಿಯಮಗಳ ಹೊರಗಿದ್ದರೆ, ಸಿಸ್ಟಮ್ ನಾಗರಿಕರನ್ನು NALSA 24x7 ಸಹಾಯವಾಣಿ 15100 ಗೆ ನಿರ್ದೇಶಿಸುತ್ತದೆ.", "portals_title": "ಪ್ರಮುಖ ಶಾಸನಬದ್ಧ ಪೋರ್ಟಲ್‌ಗಳು:", "myths_title": "ಶಾಸನಬದ್ಧ ಸ್ಪಷ್ಟೀಕರಣಗಳು ಮತ್ತು ತಪ್ಪು ಕಲ್ಪನೆಗಳು", "myths_sub": "ಸಾರ್ವಜನಿಕ ತಪ್ಪುಗ್ರಹಿಕೆಗಳನ್ನು ಸಂಸತ್ತಿನ ಕಾಯಿದೆಗಳೊಂದಿಗೆ ಸರಿಹೊಂದಿಸುವ ಕಾನೂನು ಮೌಲ್ಯಮಾಪನಗಳು.", "myths_badge": "6 ಪರಿಶೀಲಿತ ಸ್ಪಷ್ಟೀಕರಣಗಳು", "quiz_title": "ನಾಗರಿಕ ಕಾನೂನು ಹಕ್ಕುಗಳ ಸಾಕ್ಷರತಾ ಮೌಲ್ಯಮಾಪನ", "quiz_sub": "ಪರಿಶೀಲಿತ ಸನ್ನಿವೇಶಗಳೊಂದಿಗೆ ಸಂವಾದಾತ್ಮಕ ಕಾನೂನು ಸಾಕ್ಷರತಾ ಪರೀಕ್ಷೆ.", "quiz_badge": "NALSA ಮತ್ತು ಸಾಂವಿಧಾನಿಕ ಮಾನದಂಡಗಳು", "dlsa_title": "ರಾಷ್ಟ್ರೀಯ ಕಾನೂನು ನೆರವು ಮತ್ತು DLSA ಡೈರೆಕ್ಟರಿ", "dlsa_sub": "ಎಲ್ಲಾ 28 ರಾಜ್ಯಗಳು ಮತ್ತು 8 ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳಲ್ಲಿ ಜಿಲ್ಲಾ ಕಾನೂನು ಸೇವೆಗಳ ಪ್ರಾಧಿಕಾರವನ್ನು (DLSA) ಪತ್ತೆ ಮಾಡಿ.", "browse_title": "ಭಾರತೀಯ ಶಾಸನಬದ್ಧ ಗ್ರಂಥಾಲಯ", "browse_sub": "ಪ್ರಾಥಮಿಕ ಗೆಜೆಟ್ ಶಾಸನಗಳಿಂದ ಆಯ್ದ ಪ್ರಮುಖ ವಿಭಾಗಗಳು ಮತ್ತು ನಾಗರಿಕ ಹಕ್ಕುಗಳು.", "survey_title": "ನಾಗರಿಕ ಕಾನೂನು ಸಾಕ್ಷರತಾ ಸಮೀಕ್ಷೆ", "survey_sub": "ಸಾಂವಿಧಾನಿಕ ಮತ್ತು ಶಾಸನಬದ್ಧ ನಿಬಂಧನೆಗಳ ಕುರಿತು ನಾಗರಿಕರ ಅರಿವಿನ ಅಂಕಿಅಂಶ ಮೌಲ್ಯಮಾಪನ.", "footer_title": "ಅಧಿಕಾರ ಸಾಥಿ", "footer_desc": "ರಾಷ್ಟ್ರೀಯ ನಾಗರಿಕ ಕಾನೂನು ಸಾಕ್ಷರತೆ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ವ್ಯವಸ್ಥೆ. ಸಂಕೀರ್ಣ ಕಾನೂನು ಭಾಷೆ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಅರಿವಿನ ನಡುವಿನ ಅಂತರವನ್ನು ಕಡಿಮೆ ಮಾಡಲು ನಿರ್ಮಿಸಲಾಗಿದೆ.", "footer_portals": "ಶಾಸನಬದ್ಧ ಪೋರ್ಟಲ್‌ಗಳು", "footer_disclaimer_title": "ಸಾರ್ವಜನಿಕ ಕಾನೂನು ಹಕ್ಕು ನಿರಾಕರಣೆ", "footer_disclaimer_text": "ಅಧಿಕಾರ ಸಾಥಿ ಶೈಕ್ಷಣಿಕ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿದ ಶಾಸನಬದ್ಧ ಮಾಹಿತಿಯನ್ನು ಒದಗಿಸುತ್ತದೆ. ಇದು ವಕೀಲ-ಕ್ಲೈಂಟ್ ಸಲಹೆಯಲ್ಲ. ಸಕ್ರಿಯ ಪ್ರಕರಣಗಳಿಗೆ ವಕೀಲರು ಅಥವಾ DLSA ಅನ್ನು ಭೇಟಿ ಮಾಡಿ.", "footer_bottom": "ಅಧಿಕಾರ ಸಾಥಿ • ರಾಷ್ಟ್ರೀಯ ನಾಗರಿಕ ಶಾಸನಬದ್ಧ ಮಾರ್ಗದರ್ಶನ ವೇದಿಕೆ • ಭಾರತ ಗಣರಾಜ್ಯ"}, "Tamil": {"motto": "“உங்கள் உரிமைகளை அறிந்திடுங்கள். அடுத்த வழியைப் பெறுங்கள்.”", "verified_badge": "சரிபார்க்கப்பட்ட சட்டத் தொகுப்பு", "statutory_law": "இந்திய குடியரசு சட்ட விதிகள்", "topbar_left": "தேசிய குடிமக்கள் சட்ட எழுத்தறிவு தளம் • இந்திய குடியரசு", "topbar_right": "அனைத்திந்திய சேவை • 100% இலவச பொது அணுகல்", "tab_guide": "உரிமை வழிகாட்டி", "tab_myths": "சட்ட உண்மைகள்", "tab_quiz": "உரிமை வினாடிவினா", "tab_aid": "சட்ட உதவி & DLSA", "tab_library": "சட்ட நூலகம்", "tab_insights": "கள ஆய்வுகள்", "mob_guide": "வழிகாட்டி", "mob_myths": "உண்மை", "mob_quiz": "வினாடி", "mob_aid": "உதவி", "mob_library": "நூலகம்", "mob_insights": "ஆய்வு", "search_title": "சட்டபூர்வ உரிமை ஆலோசனை", "search_sub": "இந்திய சட்டங்களின் (இந்தியா கோட், NALSA, NHRC) கீழ் சரிபார்க்கப்பட்ட விதிகளைப் பெறுங்கள்.", "cat_label": "சட்டப் பிரிவு வடிகட்டி:", "lang_label": "ஆலோசனை & செயலி மொழி:", "search_placeholder": "உங்கள் சட்டக் கேள்வியை எளிய மொழியில் விவரிக்கவும்...", "search_btn": "சட்டத் தொகுப்பில் தேடுங்கள்", "frequent_label": "அடிக்கடி கேட்கப்படும் உரிமைகள்:", "chip_1": "இலவச சட்ட உதவி", "chip_2": "கைது மற்றும் காவல் உரிமைகள்", "chip_3": "வங்கி & யுபிஐ மோசடி", "chip_4": "பெண்கள் பாதுகாப்பு & வன்முறை தடுப்பு", "chip_5": "நுகர்வோர் பாதுகாப்பு & பணமீட்பு", "chip_6": "காவல்துறை அத்துமீறல் பாதுகாப்பு", "guardrail_title": "சட்ட உறுதித்தன்மை கட்டமைப்பு", "guardrail_text": "பொது சட்டப் பாதுகாப்பிற்காக, அதிகார சாதி அரசு கெஜட் சட்டங்களிலிருந்து மட்டுமே சரிபார்க்கப்பட்ட தகவல்களை வழங்குகிறது.", "protocol_title": "அங்கீகரிக்கப்பட்ட சட்ட உதவி நெறிமுறை:", "protocol_text": "கேள்வி சட்ட விதிகளுக்கு அப்பாற்பட்டதாக இருந்தால், கணினி குடிமக்களை NALSA 24x7 உதவி எண்: 15100-க்கு வழிகாட்டுகிறது.", "portals_title": "முதன்மை சட்ட இணையதளங்கள்:", "myths_title": "சட்ட தெளிவுபடுத்தல்கள் மற்றும் தவறான கருத்துக்கள்", "myths_sub": "பொதுமக்கள் தவறான கருத்துக்களை நாடாளுமன்றச் சட்டங்களுடன் ஒப்பிட்டு தெளிவுபடுத்துதல்.", "myths_badge": "6 சரிபார்க்கப்பட்ட தெளிவுகள்", "quiz_title": "குடிமக்கள் சட்ட எழுத்தறிவு மதிப்பீடு", "quiz_sub": "சரிபார்க்கப்பட்ட சட்ட நிகழ்வுகளுடன் ஊடாடும் சட்ட விழிப்புணர்வு வினாடி வினா.", "quiz_badge": "NALSA & அரசியலமைப்பு அளவுகோல்கள்", "dlsa_title": "தேசிய சட்ட உதவி & DLSA கையேடு", "dlsa_sub": "அனைத்து 28 மாநிலங்கள் மற்றும் 8 யூனியன் பிரதேசங்களில் இலவச சட்ட உதவி மையங்களை (DLSA) கண்டறியவும்.", "browse_title": "இந்திய சட்ட நூலகம்", "browse_sub": "முதன்மையான சட்டப் பதிவேடுகளிலிருந்து தொகுக்கப்பட்ட குடிமக்கள் உரிமைகள்.", "survey_title": "குடிமக்கள் சட்ட எழுத்தறிவு ஆய்வு", "survey_sub": "சட்ட உரிமைகள் குறித்த குடிமக்கள் விழிப்புணர்வு பற்றிய புள்ளிவிவர ஆய்வு.", "footer_title": "அதிகார சாதி", "footer_desc": "தேசிய குடிமக்கள் சட்ட எழுத்தறிவு மற்றும் வழிகாட்டுதல் தளம். கடினமான சட்ட மொழியை எளிமையாக்க உருவாக்கப்பட்டது.", "footer_portals": "சட்ட இணையதளங்கள்", "footer_disclaimer_title": "பொது சட்டப் பொறுப்புத் துறப்பு", "footer_disclaimer_text": "அதிகார சாதி கல்வி நோக்கங்களுக்காக சரிபார்க்கப்பட்ட சட்டத் தகவல்களை வழங்குகிறது. இது நேரடி வழக்கறிஞர் ஆலோசனை அல்ல. நீதிமன்ற வழக்குகளுக்கு வழக்கறிஞரை அணுகவும்.", "footer_bottom": "அதிகார சாதி • தேசிய குடிமக்கள் சட்ட வழிகாட்டுதல் தளம் • இந்திய குடியரசு"}, "Telugu": {"motto": "“మీ హక్కులను తెలుసుకోండి. మీ తదుపరి అడుగును కనుగొనండి.”", "verified_badge": "ధృవీకరించబడిన చట్టపరమైన భాండాగారం", "statutory_law": "భారత గణతంత్ర చట్టపరమైన విధి", "topbar_left": "జాతీయ పౌర న్యాయ అక్షరాస్యత వేదిక • భారత గణతంత్రం", "topbar_right": "అఖిల భారత కవరేజ్ • 100% ఉచిత సేవ", "tab_guide": "హక్కుల గైడ్", "tab_myths": "వాస్తవాలు", "tab_quiz": "హక్కుల క్విజ్", "tab_aid": "న్యాయ సహాయం & DLSA", "tab_library": "చట్టాల లైబ్రరీ", "tab_insights": "సర్వే వివరాలు", "mob_guide": "గైడ్", "mob_myths": "నిజాలు", "mob_quiz": "క్విజ్", "mob_aid": "సహాయం", "mob_library": "లైబ్రరీ", "mob_insights": "సర్వే", "search_title": "చట్టపరమైన హక్కుల సంప్రదింపు", "search_sub": "భారతీయ చట్టాల (ఇండియా కోడ్, NALSA, NHRC) కింద ధృవీకరించబడిన సమాచారం పొందండి.", "cat_label": "చట్టపరమైన విభాగం:", "lang_label": "సలహా & యాప్ భాష:", "search_placeholder": "మీ న్యాయ సంబంధిత ప్రశ్నను సరళమైన భాషలో రాయండి...", "search_btn": "చట్టపరమైన రికార్డులో వెతకండి", "frequent_label": "తరచుగా అడిగే అంశాలు:", "chip_1": "ఉచిత న్యాయ సహాయం", "chip_2": "అరెస్ట్ మరియు కస్టడీ హక్కులు", "chip_3": "ఆన్‌లైన్ బ్యాంకింగ్ మోసాలు", "chip_4": "మహిళా భద్రత & గృహహింస రక్షణ", "chip_5": "వినియోగదారుల హక్కులు", "chip_6": "పోలీస్ వేధింపుల నివారణ", "guardrail_title": "చట్టపరమైన ప్రామాణికత", "guardrail_text": "పౌరుల భద్రత కోసం, అధికార్ సాథీ కేవలం గెజిట్ చట్టాల నుండి ధృవీకరించిన నిబంధనలను అందిస్తుంది.", "protocol_title": "అధికారిక న్యాయ సహాయ విధానం:", "protocol_text": "ప్రశ్న చట్ట పరిధి దాటితే, NALSA 24x7 టోల్-ఫ్రీ హెల్ప్‌లైన్: 15100 కు సంప్రదించాల్సిందిగా సూచిస్తుంది.", "portals_title": "ప్రధాన చట్టపరమైన పోర్టల్స్:", "myths_title": "చట్టపరమైన వాస్తవాలు మరియు అపోహలు", "myths_sub": "ప్రజల్లోని అపోహలను పార్లమెంట్ చట్టాలతో సరిపోల్చే చట్టపరమైన పరిష్కారాలు.", "myths_badge": "6 ధృవీకరించబడిన వాస్తవాలు", "quiz_title": "పౌర న్యాయ హక్కుల అక్షరాస్యత పరీక్ష", "quiz_sub": "నిజ జీవిత పరిస్థితుల ఆధారంగా చట్టపరమైన అవగాహన క్విజ్.", "quiz_badge": "NALSA & రాజ్యాంగ ప్రమాణాలు", "dlsa_title": "జాతీయ న్యాయ సహాయం & DLSA డైరెక్టరీ", "dlsa_sub": "అన్ని 28 రాష్ట్రాలు మరియు 8 కేంద్రపాలిత ప్రాంతాలలో జిల్లా న్యాయ సేవాధికార సంస్థను (DLSA) కనుగొనండి.", "browse_title": "భారతీయ చట్టాల సమగ్ర లైబ్రరీ", "browse_sub": "గెజిట్ చట్టాల నుండి తీసుకోబడిన కీలక సెక్షన్లు మరియు పౌర హక్కులు.", "survey_title": "పౌర న్యాయ అక్షరాస్యత సర్వే", "survey_sub": "చట్టాలపై ప్రజల అవగాహన గురించిన గణాంక నివేదిక.", "footer_title": "అధికార్ సాథీ", "footer_desc": "జాతీయ పౌర న్యాయ అక్షరాస్యత వ్యవస్థ. కఠినమైన చట్ట భాషను సరళంగా మార్చడానికి రూపొందించబడింది.", "footer_portals": "చట్టపరమైన పోర్టల్స్", "footer_disclaimer_title": "ప్రజా న్యాయ ప్రకటన", "footer_disclaimer_text": "అధికార్ సాథీ అవగాహన కోసం మాత్రమే ధృవీకరించిన సమాచారం ఇస్తుంది. ఇది ప్రత్యక్ష లాయర్ సలహా కాదు. కోర్టు కేసుల కోసం DLSA లేదా న్యాయవాదిని సంప్రదించండి.", "footer_bottom": "అధికార్ సాథీ • జాతీయ పౌర చట్ట మార్గదర్శక వేదిక • భారత గణతంత్రం"}, "Marathi": {"motto": "“आपले हक्क जाणून घ्या. पुढील योग्य पाऊल उचला.”", "verified_badge": "सत्यापित वैधानिक भांडार", "statutory_law": "भारतीय प्रजासत्ताक वैधानिक कायदा", "topbar_left": "राष्ट्रीय नागरिक कायदेशीर साक्षरता व वैधानिक मंच • भारत प्रजासत्ताक", "topbar_right": "अखिल भारतीय व्याप्ती • 100% मोफत सार्वजनिक प्रवेश", "tab_guide": "हक्क मार्गदर्शक", "tab_myths": "गैरसमज निवारण", "tab_quiz": "हक्क प्रश्नमंजुषा", "tab_aid": "विधिक मदत व DLSA", "tab_library": "कायदा ग्रंथालय", "tab_insights": "सर्वेक्षण निष्कर्ष", "mob_guide": "मार्गदर्शन", "mob_myths": "तथ्य", "mob_quiz": "क्विझ", "mob_aid": "मदत", "mob_library": "ग्रंथालय", "mob_insights": "निष्कर्ष", "search_title": "वैधानिक हक्क सल्लागार", "search_sub": "भारतीय कायदे (इंडिया कोड, NALSA, NHRC) अंतर्गत प्रमाणित तरतुदी तपासा.", "cat_label": "वैधानिक वर्गवारी:", "lang_label": "सल्ला व भाषा:", "search_placeholder": "आपला कायदेशीर प्रश्न साध्या भाषेत लिहा...", "search_btn": "वैधानिक भांडारात शोधा", "frequent_label": "वारंवार विचारले जाणारे विषय:", "chip_1": "मोफत विधिक सल्ला", "chip_2": "अटकेच्या वेळी नागरिकांचे हक्क", "chip_3": "ऑनलाईन बँकिंग व UPI फसवणूक", "chip_4": "महिला सुरक्षा व कौटुंबिक हिंसाचार", "chip_5": "ग्राहक संरक्षण व परतावा", "chip_6": "पोलिस छळाविरुद्ध कायदेशीर हक्क", "guardrail_title": "वैधानिक प्रामाणिकता चौकट", "guardrail_text": "नागरिकांच्या कायदेशीर सुरक्षेसाठी अधिकार साथी केवळ राजपत्रित कायद्यांमधून पडताळलेली माहिती सादर करते.", "protocol_title": "अधिकृत विधिक मदत नियमावली:", "protocol_text": "विषय वैधानिक मर्यादेबाहेर असल्यास प्रणाली नागरिकांना NALSA 24x7 हेल्पलाइन: 15100 कडे मार्गदर्शन करते.", "portals_title": "मुख्य वैधानिक पोर्टल्स:", "myths_title": "वैधानिक स्पष्टीकरणे आणि गैरसमज", "myths_sub": "संसदेच्या अधिनियमांनुसार सामान्य जन गैरसमजांचे कायदेशीर निराकरण.", "myths_badge": "6 प्रमाणित स्पष्टीकरणे", "quiz_title": "नागरिक विधिक साक्षरता चाचणी", "quiz_sub": "वास्तविक परिस्थितीवर आधारित संवादात्मक कायदेशीर साक्षरता मूल्यमापन.", "quiz_badge": "NALSA व घटनात्मक मानके", "dlsa_title": "राष्ट्रीय विधिक मदत व DLSA निर्देशिका", "dlsa_sub": "भारतातील सर्व 28 राज्ये आणि 8 केंद्रशासित प्रदेशांमधील जिल्हा विधिक सेवा प्राधिकरण (DLSA) शोधा.", "browse_title": "भारतीय संविधि ग्रंथालय", "browse_sub": "महत्त्वाच्या कायद्यांमधून संकलित केलेले नागरिक हक्क आणि कलमे.", "survey_title": "नागरिक विधिक साक्षरता सर्वेक्षण", "survey_sub": "घटनात्मक व वैधानिक अधिकारांबाबत नागरिकांच्या जागरूकतेचा सांख्यिकीय अभ्यास.", "footer_title": "अधिकार साथी", "footer_desc": "राष्ट्रीय नागरिक कायदेशीर साक्षरता प्रणाली. क्लिष्ट कायदेशीर भाषा सोपी करण्यासाठी तयार करण्यात आली आहे.", "footer_portals": "वैधानिक पोर्टल्स", "footer_disclaimer_title": "सार्वजनिक कायदेशीर अस्वीकरण", "footer_disclaimer_text": "अधिकार साथी शैक्षणिक हेतूंसाठी प्रमाणित वैधानिक माहिती देते. हा थेट वकील सल्ला नाही. सक्रिय खटल्यांसाठी वकिलांचा किंवा DLSA चा सल्ला घ्या.", "footer_bottom": "अधिकार साथी • राष्ट्रीय नागरिक वैधानिक मार्गदर्शन मंच • भारत प्रजासत्ताक"}, "Bengali": {"motto": "“আপনার অধিকার জানুন। পরবর্তী পদক্ষেপ নির্ধারণ করুন।”", "verified_badge": "যাচাইকৃত সংবিধিবদ্ধ সংগ্রহ", "statutory_law": "ভারতের প্রজাতান্ত্রিক সংবিধিবদ্ধ আইন", "topbar_left": "জাতীয় নাগরিক আইনি সাক্ষরতা ও সংবিধিবদ্ধ মঞ্চ • ভারত প্রজাতন্ত্র", "topbar_right": "সর্বভারতীয় কভারেজ • 100% বিনামূল্যে সার্বজনীন সেবা", "tab_guide": "অধিকার গাইড", "tab_myths": "ভ্রান্তি দূরীকরণ", "tab_quiz": "অধিকার কুইজ", "tab_aid": "আইনি সহায়তা ও DLSA", "tab_library": "আইন লাইব্রেরি", "tab_insights": "জরিপ অন্তর্দৃষ্টি", "mob_guide": "গাইড", "mob_myths": "সত্য", "mob_quiz": "কুইজ", "mob_aid": "সহায়তা", "mob_library": "লাইব্রেরি", "mob_insights": "জরিপ", "search_title": "সংবিধিবদ্ধ অধিকার পরামর্শ", "search_sub": "ভারতীয় আইন (ইন্ডিয়া কোড, NALSA, NHRC) অনুসারে যাচাইকৃত বিধান দেখুন।", "cat_label": "সংবিধিবদ্ধ বিভাগ ফিল্টার:", "lang_label": "পরামর্শ ও অ্যাপ ভাষা:", "search_placeholder": "আপনার আইনি প্রশ্ন সহজ ভাষায় লিখুন...", "search_btn": "সংবিধিবদ্ধ সংগ্রহে খুঁজুন", "frequent_label": "প্রায়শই জিজ্ঞাসিত বিষয়:", "chip_1": "বিনামূল্যে আইনি সহায়তা", "chip_2": "গ্রেফতার ও হেফাজতের অধিকার", "chip_3": "অনলাইন ব্যাঙ্কিং জালিয়াতি", "chip_4": "নারী নিরাপত্তা ও গার্হস্থ্য সহিংসতা", "chip_5": "ভোক্তা অধিকার ও রিফান্ড", "chip_6": "বেআইনি পুলিশি হয়রানি প্রতিকার", "guardrail_title": "সংবিধিবদ্ধ সত্যতা কাঠামো", "guardrail_text": "জনসাধারণের আইনি সুরক্ষার জন্য অধিকার সাথী কেবল গ্যাজেট সংবিধি থেকে যাচাই করা তথ্য প্রদান করে।", "protocol_title": "অনুমোদিত আইনি সহায়তা প্রটোকল:", "protocol_text": "প্রশ্ন আইনের বাইরে হলে সিস্টেম নাগরিকদের NALSA 24x7 হেল্পলাইন: 15100-এ নির্দেশ করে।", "portals_title": "প্রধান আইনি পোর্টাল:", "myths_title": "আইনি স্পষ্টীকরণ ও ভ্রান্ত ধারণা", "myths_sub": "সংসদের আইনের আলোকে জনসাধারণের সাধারণ ভুল ধারণার সঠিক ব্যাখ্যা।", "myths_badge": "6টি যাচাইকৃত স্পষ্টীকরণ", "quiz_title": "নাগরিক আইনি সাক্ষরতা মূল্যায়ন", "quiz_sub": "বাস্তব পরিস্থিতির ওপর ভিত্তি করে সংবেদনশীল আইনি কুইজ।", "quiz_badge": "NALSA ও সাংবিধানিক মানদণ্ড", "dlsa_title": "জাতীয় আইনি সহায়তা ও DLSA ডিরেক্টরি", "dlsa_sub": "ভারতের 28টি রাজ্য ও 8টি কেন্দ্রশাসিত অঞ্চলে বিনামূল্যে আইনি সহায়তা কেন্দ্র (DLSA) খুঁজুন।", "browse_title": "ভারতীয় আইন লাইব্রেরি", "browse_sub": "প্রধান আইন থেকে সংকলিত নাগরিক অধিকার ও ধারা।", "survey_title": "নাগরিক আইনি সাক্ষরতা জরিপ", "survey_sub": "আইনি অধিকার বিষয়ে নাগরিকদের সচেতনতার পরিসংখ্যানগত বিশ্লেষণ।", "footer_title": "অধিকার সাথী", "footer_desc": "জাতীয় নাগরিক আইনি সাক্ষরতা ব্যবস্থা। জটিল আইনি ভাষাকে সহজ করতে তৈরি।", "footer_portals": "আইনি পোর্টাল", "footer_disclaimer_title": "পাবলিক আইনি দাবিত্যাগ", "footer_disclaimer_text": "অধিকার সাথী কেবল সচেতনতার জন্য যাচাইকৃত আইনি তথ্য দেয়। এটি কোনো আনুষ্ঠানিক উকিল পরামর্শ নয়। আদালতের কাজের জন্য আইনজীবী বা DLSA-এর সঙ্গে যোগাযোগ করুন।", "footer_bottom": "অধিকার সাথী • জাতীয় নাগরিক আইনি নির্দেশনা মঞ্চ • ভারত প্রজাতন্ত্র"}, "Gujarati": {"motto": "“તમારા અધિકારો જાણો. તમારું આગલું પગલું શોધો.”", "verified_badge": "ચકાસાયેલ વૈધાનિક સંગ્રહ", "statutory_law": "ભારત પ્રજાસત્તાક વૈધાનિક કાયદો", "topbar_left": "રાષ્ટ્રીય નાગરિક કાનૂની સાક્ષરતા અને વૈધાનિક મંચ • ભારત પ્રજાસત્તાક", "topbar_right": "સમગ્ર ભારત કવરેજ • 100% મફત જાહેર પ્રવેશ", "tab_guide": "અધિકાર માર્ગદર્શિકા", "tab_myths": "ગેરસમજ નિવારણ", "tab_quiz": "અધિકાર ક્વિઝ", "tab_aid": "કાનૂની સહાય અને DLSA", "tab_library": "કાયદા પુસ્તકાલય", "tab_insights": "સર્વેક્ષણ આંકડા", "mob_guide": "માર્ગદર્શિકા", "mob_myths": "સત્ય", "mob_quiz": "ક્વિઝ", "mob_aid": "સહાય", "mob_library": "પુસ્તકાલય", "mob_insights": "તારણો", "search_title": "વૈધાનિક અધિકાર પરામર્શ", "search_sub": "ભારતીય કાયદા (ઇન્ડિયા કોડ, NALSA, NHRC) હેઠળ ચકાસાયેલી જોગવાઈઓ જુઓ.", "cat_label": "વૈધાનિક શ્રેણી ફિલ્ટર:", "lang_label": "સલાહ અને એપ ભાષા:", "search_placeholder": "તમારો કાનૂની પ્રશ્ન સરળ ભાષામાં લખો...", "search_btn": "વૈધાનિક સંગ્રહમાં શોધો", "frequent_label": "વારંવાર પૂછાતી બાબતો:", "chip_1": "મફત કાનૂની સહાય", "chip_2": "ધરપકડ અને કસ્ટડીના અધિકારો", "chip_3": "ઓનલાઇન બેંકિંગ અને UPI છેતરપિંડી", "chip_4": "મહિલા સુરક્ષા અને ઘરેલું હિંસા", "chip_5": "ગ્રાહક રિફંડ અને અધિકારો", "chip_6": "પોલીસ પજવણી સામે રક્ષણ", "guardrail_title": "વૈધાનિક અધિકૃતતા માળખું", "guardrail_text": "જાહેર કાનૂની સલામતી માટે, અધિકાર સાથી માત્ર ગેઝેટ કાયદાઓમાંથી ચકાસેલી માહિતી આપે છે.", "protocol_title": "અધિકૃત કાનૂની સહાય પ્રોટોકોલ:", "protocol_text": "જો પ્રશ્ન કાયદાકીય ક્ષેત્ર બહાર હોય, તો સિસ્ટમ NALSA 24x7 હેલ્પલાઇન: 15100 નો સંપર્ક કરવા જણાવે છે.", "portals_title": "મુખ્ય કાનૂની પોર્ટલ:", "myths_title": "કાનૂની વાસ્તવિકતાઓ અને ગેરસમજો", "myths_sub": "સંસદના કાયદાઓના આધારે સામાન્ય લોકોની ગેરસમજોનું કાનૂની સમાધાન.", "myths_badge": "6 પ્રમાણિત સ્પષ્ટતાઓ", "quiz_title": "નાગરિક કાનૂની સાક્ષરતા મૂલ્યાંકન", "quiz_sub": "વાસ્તવિક કિસ્સાઓ પર આધારિત કાનૂની સાક્ષરતા ક્વિઝ.", "quiz_badge": "NALSA અને બંધારણીય માપદંડો", "dlsa_title": "રાષ્ટ્રીય કાનૂની સહાય અને DLSA ડિરેક્ટરી", "dlsa_sub": "ભારતના તમામ 28 રાજ્યો અને 8 કેન્દ્રશાસિત પ્રદેશોમાં મફત કાનૂની સેવા સત્તામંડળ (DLSA) શોધો.", "browse_title": "ભારતીય કાયદા પુસ્તકાલય", "browse_sub": "સત્તાવાર કાયદાઓમાંથી સંકલિત નાગરિક અધિકારો અને કલમો.", "survey_title": "નાગરિક કાનૂની સાક્ષરતા સર્વેક્ષણ", "survey_sub": "કાનૂની અધિકારો અંગે નાગરિકોની જાગૃતિનો આંકડાકીય અહેવાલ.", "footer_title": "અધિકાર સાથી", "footer_desc": "રાષ્ટ્રીય નાગરિક કાનૂની સાક્ષરતા પ્રણાલી. જટિલ કાયદાકીય ભાષાને સરળ બનાવવા માટે બનાવેલ છે.", "footer_portals": "કાનૂની પોર્ટલ", "footer_disclaimer_title": "જાહેર કાનૂની ડિસ્ક્લેમર", "footer_disclaimer_text": "અધિકાર સાથી માત્ર જાગૃતિ માટે ચકાસાયેલ માહિતી આપે છે. આ વકીલની સીધી સલાહ નથી. કોર્ટ કેસ માટે વકીલ અથવા DLSA નો સંપર્ક કરો.", "footer_bottom": "અધિકાર સાથી • રાષ્ટ્રીય નાગરિક કાનૂની માર્ગદર્શન મંચ • ભારત પ્રજાસત્તાક"}};
+
+function changeGlobalLanguage(lang) {
+    if (!lang) return;
+    let matchedKey = 'English';
+    for (const key of Object.keys(APP_TRANSLATIONS)) {
+        if (lang.toLowerCase().includes(key.toLowerCase())) {
+            matchedKey = key;
+            break;
+        }
+    }
+    
+    // Sync header dropdown
+    const globalSelect = document.getElementById('globalLanguageSelector');
+    if (globalSelect) {
+        for (let opt of globalSelect.options) {
+            if (opt.value === matchedKey || opt.value.includes(matchedKey)) {
+                opt.selected = true;
+                break;
+            }
+        }
+    }
+    
+    // Sync search card advisory language dropdown
+    const localSelect = document.getElementById('languageSelector');
+    if (localSelect) {
+        for (let opt of localSelect.options) {
+            if (opt.value === matchedKey || opt.value.includes(matchedKey)) {
+                opt.selected = true;
+                break;
+            }
+        }
+    }
+    
+    // Save to localStorage
+    try {
+        localStorage.setItem('adhikar_app_language', matchedKey);
+    } catch(e) {}
+    
+    applyTranslations(matchedKey);
+}
+
+function applyTranslations(langKey) {
+    const t = APP_TRANSLATIONS[langKey] || APP_TRANSLATIONS['English'];
+    if (!t) return;
+    
+    const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el && text) el.textContent = text;
+    };
+    
+    // Top Bar
+    setText('topbarLeftText', t.topbar_left);
+    setText('topbarLeftMob', t.topbar_left);
+    setText('topbarRightText', t.topbar_right);
+    
+    // Header
+    setText('headerMotto', t.motto);
+    setText('headerVerifiedBadgeText', t.verified_badge);
+    setText('headerStatutoryLawText', t.statutory_law);
+    
+    // Desktop Nav
+    setText('deskTabGuide', t.tab_guide);
+    setText('deskTabMyths', t.tab_myths);
+    setText('deskTabQuiz', t.tab_quiz);
+    setText('deskTabAid', t.tab_aid);
+    setText('deskTabLibrary', t.tab_library);
+    setText('deskTabInsights', t.tab_insights);
+    
+    // Mobile Nav
+    setText('mobTabGuide', t.mob_guide);
+    setText('mobTabMyths', t.mob_myths);
+    setText('mobTabQuiz', t.mob_quiz);
+    setText('mobTabAid', t.mob_aid);
+    setText('mobTabLibrary', t.mob_library);
+    setText('mobTabInsights', t.mob_insights);
+    
+    // Search consultation
+    setText('searchTitle', t.search_title);
+    setText('searchSub', t.search_sub);
+    setText('catFilterLabelText', t.cat_label);
+    setText('langFilterLabelText', t.lang_label);
+    setText('searchBtnText', t.search_btn);
+    setText('searchBtnTextMob', t.search_btn);
+    setText('frequentMattersLabel', t.frequent_label);
+    
+    const queryInput = document.getElementById('userQuery');
+    if (queryInput && t.search_placeholder) {
+        queryInput.placeholder = t.search_placeholder;
+    }
+    
+    // Chips
+    setText('chipText1', t.chip_1);
+    setText('chipText2', t.chip_2);
+    setText('chipText3', t.chip_3);
+    setText('chipText4', t.chip_4);
+    setText('chipText5', t.chip_5);
+    setText('chipText6', t.chip_6);
+    
+    // Right guardrail card
+    setText('guardrailTitle', t.guardrail_title);
+    setText('guardrailText', t.guardrail_text);
+    setText('protocolTitle', t.protocol_title);
+    setText('protocolText', t.protocol_text);
+    setText('portalsTitle', t.portals_title);
+    
+    // Tab headings
+    setText('mythsTitle', t.myths_title);
+    setText('mythsSub', t.myths_sub);
+    setText('mythsBadgeText', t.myths_badge);
+    
+    setText('quizTitle', t.quiz_title);
+    setText('quizSub', t.quiz_sub);
+    setText('quizBadgeText', t.quiz_badge);
+    
+    setText('dlsaTitle', t.dlsa_title);
+    setText('dlsaSub', t.dlsa_sub);
+    
+    setText('browseTitle', t.browse_title);
+    setText('browseSub', t.browse_sub);
+    
+    setText('surveyTitle', t.survey_title);
+    setText('surveySub', t.survey_sub);
+    
+    // Footer
+    setText('footerTitle', t.footer_title);
+    setText('footerDesc', t.footer_desc);
+    setText('footerPortalsTitle', t.footer_portals);
+    setText('footerDisclaimerTitle', t.footer_disclaimer_title);
+    setText('footerDisclaimerText', t.footer_disclaimer_text);
+    setText('footerBottomText', t.footer_bottom);
+}
+
+// Initialize language on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+        const savedLang = localStorage.getItem('adhikar_app_language');
+        if (savedLang) {
+            changeGlobalLanguage(savedLang);
+        }
+    } catch(e) {}
+});
+
 </script>
 
 </body>
