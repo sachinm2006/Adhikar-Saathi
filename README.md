@@ -2,7 +2,7 @@
 ### *“Know your rights. Find your next step.”*
 
 **Project Title:** Know Your Rights: An AI-Powered Human Rights & Legal Support Guide  
-**Department:** Electronics and Communication Engineering (ECE), Semester III  
+**Department:** Electronics and Communication Engineering (ECE)  
 **Institution:** RV Institute of Technology and Management (RVITM), Bengaluru  
 
 ---
@@ -118,4 +118,4 @@ Adhikar-Saathi/
 
 ## ⚖️ Official Disclaimer
 
-Adhikar Saathi is an educational civic literacy platform developed for the RVITM Semester III Community Project. The information provided is curated from official statutory repositories (India Code, NALSA, NHRC) to build legal awareness. It does not constitute formal legal counsel. For court representation, citizens should contact their local District Legal Services Authority (DLSA) or call the NALSA toll-free helpline at **15100**.
+Adhikar Saathi is an educational civic literacy platform developed in collaboration with RVITM Bengaluru. The information provided is curated from official statutory repositories (India Code, NALSA, NHRC) to build legal awareness. It does not constitute formal legal counsel. For court representation, citizens should contact their local District Legal Services Authority (DLSA) or call the NALSA toll-free helpline at **15100**.

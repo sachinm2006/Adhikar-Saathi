@@ -4,7 +4,7 @@ Motto: "Know your rights. Find your next step."
 
 Academic Context:
 RV Institute of Technology and Management (RVITM), Bengaluru
-Department of Electronics and Communication Engineering (ECE), Semester III
+Department of Electronics and Communication Engineering (ECE)
 """
 
 import streamlit as st
@@ -90,7 +90,7 @@ with st.sidebar:
     st.markdown("### Institutional Context")
     st.markdown("**Institution:** RVITM, Bengaluru")
     st.markdown("**Department:** Electronics & Communication Engineering")
-    st.markdown("**Academic Term:** Semester III Community Project")
+    st.markdown("**Domain:** National Statutory Literacy & Guidance")
 
     st.divider()
     st.info("Adhikar Saathi provides curated statutory literacy from authenticated Indian government repositories (NALSA, NHRC, India Code). It is designed for public awareness and does not replace formal legal counsel.")
