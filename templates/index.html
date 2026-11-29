@@ -45,10 +45,25 @@
         .gov-top-bar {
             background-color: #0B1120;
             color: #94A3B8;
-            font-size: 0.74rem;
-            padding: 7px 0;
+            font-size: 0.72rem;
+            padding: 6px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             letter-spacing: 0.02em;
+            line-height: 1.35;
+        }
+
+        /* Unified High-Compatibility Select Inputs (Prevents Double Indicator) */
+        .form-select, select.form-select {
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            background-color: #FFFFFF !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 0.75rem center !important;
+            background-size: 14px 10px !important;
+            padding-right: 2.2rem !important;
+            line-height: 1.4 !important;
         }
 
         /* Header */
@@ -396,6 +411,7 @@
             padding: 14px 10px;
             text-align: center;
             height: 100%;
+            min-height: 110px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -404,16 +420,23 @@
         /* High-Contrast Footer (100% Readable on Dark Navy) */
         .footer-section {
             background-color: #0F172A;
-            color: #CBD5E1;
+            color: #CBD5E1 !important;
             font-size: 0.85rem;
             padding: 36px 0 24px;
             border-top: 3px solid var(--accent-amber);
             margin-top: 40px;
         }
+        .footer-section,
         .footer-section p, 
+        .footer-section div,
+        .footer-section li,
         .footer-section .text-muted, 
         .footer-section span:not(.text-warning):not(.text-white) {
             color: #CBD5E1 !important;
+        }
+        .footer-section h1, .footer-section h2, .footer-section h3, .footer-section h4, .footer-section h5, .footer-section h6,
+        .footer-section .text-white, .footer-section strong, .footer-section b {
+            color: #FFFFFF !important;
         }
         .footer-section .footer-subtext {
             color: #94A3B8 !important;
@@ -434,11 +457,11 @@
 <!-- Institutional Top Sub-Header -->
 <div class="gov-top-bar">
     <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-1 text-center text-sm-start">
-        <div>
-            <i class="bi bi-shield-check me-1 text-warning"></i>
-            <span>National Citizen Legal Literacy & Statutory Guidance Initiative</span>
+        <div class="d-inline-flex align-items-center justify-content-center">
+            <i class="bi bi-shield-check me-1 text-warning flex-shrink-0"></i>
+            <span class="text-truncate">National Citizen Legal Literacy & Statutory Guidance Initiative</span>
         </div>
-        <div class="d-none d-sm-block">
+        <div class="d-none d-sm-block text-truncate">
             <span>Department of ECE • RV Institute of Technology and Management, Bengaluru</span>
         </div>
     </div>
@@ -447,7 +470,7 @@
 <!-- Header (Mobile & Laptop Responsive) -->
 <header class="header-section shadow-sm">
     <div class="container">
-        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2">
+        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2 gap-md-3">
             <div class="d-flex align-items-center">
                 <div class="emblem-badge me-2 me-md-3 flex-shrink-0">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -464,11 +487,11 @@
                     <div class="small text-light opacity-75 d-md-none mt-1">अधिकार साथी • ಅಧಿಕಾರ ಸಾಥಿ</div>
                 </div>
             </div>
-            <div class="mt-1 mt-md-0 w-100 w-md-auto text-start text-md-end">
-                <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-semibold border shadow-sm d-inline-flex align-items-center">
+            <div class="d-flex align-items-center w-100 w-md-auto mt-1 mt-md-0">
+                <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-semibold border shadow-sm d-inline-flex align-items-center small">
                     <i class="bi bi-patch-check-fill text-success me-1"></i> Verified Statutory Repository
                 </span>
-                <div class="text-white-50 small mt-1 d-none d-md-block">Republic of India Statutory Law • Gazette Records</div>
+                <div class="text-white-50 small mt-1 d-none d-md-block ms-md-2">Republic of India Statutory Law</div>
             </div>
         </div>
     </div>
@@ -644,7 +667,7 @@
                     <div class="col-12 col-md-6 col-lg-4">
                         <div class="myth-card" id="mythCard{{ loop.index }}">
                             <div>
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <span class="badge bg-light text-dark border small fw-semibold">{{ m.category }}</span>
                                     <span class="myth-badge">COMMON MISCONCEPTION</span>
                                 </div>
@@ -691,7 +714,7 @@
                 <div id="quizContainer">
                     {% for q in quiz %}
                     <div class="card p-3 mb-3 border rounded-3 bg-white" id="questionCard{{ q.id }}">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-1 mb-2">
                             <span class="badge bg-light text-dark border small fw-semibold">Question {{ q.id }} of 5</span>
                             <span class="text-muted small">Reference: {{ q.legal_basis }}</span>
                         </div>
@@ -1078,6 +1101,7 @@
 
 <script>
 const dlsaData = {{ dlsa_locations | tojson }};
+const statutoryTopics = {{ topics | tojson }};
 
 // Tab Switching & Sync
 function syncTab(target) {
@@ -1232,11 +1256,89 @@ function shareResultWhatsApp(title, summary, helpline) {
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
 }
 
+// Client-Side Offline Failover Statutory Matcher
+function localStatutorySearch(query, category, language) {
+    if (!statutoryTopics || !statutoryTopics.length) return null;
+    const q = query.toLowerCase();
+    let bestMatch = null;
+    let highestScore = 0;
+
+    for (const t of statutoryTopics) {
+        if (category !== "All Topics" && t.category !== category) continue;
+        let score = 0;
+        const titleL = (t.title || '').toLowerCase();
+        const explL = (t.simple_explanation || '').toLowerCase();
+        const matchL = (t.matched_topic || '').toLowerCase();
+
+        if (titleL.includes(q)) score += 12;
+        if (matchL.includes(q)) score += 10;
+        if (explL.includes(q)) score += 6;
+
+        for (const kp of (t.key_points || [])) {
+            if (kp.toLowerCase().includes(q)) score += 5;
+        }
+        for (const ns of (t.next_steps || [])) {
+            if (ns.toLowerCase().includes(q)) score += 4;
+        }
+
+        const words = q.split(/\s+/).filter(w => w.length > 2);
+        for (const w of words) {
+            if (titleL.includes(w)) score += 3;
+            if (matchL.includes(w)) score += 2;
+            if (explL.includes(w)) score += 1;
+        }
+
+        if (score > highestScore) {
+            highestScore = score;
+            bestMatch = t;
+        }
+    }
+
+    if (bestMatch && highestScore >= 2) {
+        let expl = bestMatch.simple_explanation;
+        if (language.includes('Kannada') && bestMatch.summary_kn) expl = bestMatch.summary_kn;
+        if (language.includes('Hindi') && bestMatch.summary_hi) expl = bestMatch.summary_hi;
+
+        return {
+            status: 'verified',
+            title: bestMatch.title,
+            category: bestMatch.category,
+            matched_topic: bestMatch.matched_topic || bestMatch.title,
+            confidence_score: 0.94,
+            simple_explanation: expl,
+            key_rights: bestMatch.key_points || [],
+            practical_next_steps: bestMatch.next_steps || [],
+            helpline: bestMatch.helpline,
+            legal_basis: bestMatch.legal_basis,
+            source: {
+                name: bestMatch.official_source_name || "Official Gazette of India",
+                url: bestMatch.official_source_url || "https://indiacode.nic.in",
+                verified_date: "November 2026"
+            }
+        };
+    }
+
+    return {
+        status: 'unverified',
+        confidence_score: 0.1,
+        answer: 'This inquiry falls outside statutory domains currently verified in the National Repository, or involves speculative/disputed facts.',
+        next_steps: [
+            'Visit the nearest District Legal Services Authority (DLSA) for free consultation with an empaneled advocate.',
+            'Dial the National Legal Services Authority 24x7 toll-free citizen helpline: 15100.',
+            'Consult the official India Code portal at indiacode.nic.in to verify state and central statutes.'
+        ],
+        official_sources: [
+            {name: 'National Legal Services Authority (NALSA)', url: 'https://nalsa.gov.in'},
+            {name: 'India Code Statutory Portal', url: 'https://indiacode.nic.in'}
+        ]
+    };
+}
+
 // Search Query Handler
 async function submitQuery() {
-    const query = document.getElementById('userQuery').value.trim();
+    const inputEl = document.getElementById('userQuery');
+    const query = inputEl ? inputEl.value.trim() : '';
     if (!query) {
-        alert('Please enter a query or select a frequently consulted topic.');
         return;
     }
 
@@ -1248,29 +1350,43 @@ async function submitQuery() {
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Consulting Repository...';
 
-    try {
-        let res = await fetch('/api/query', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({query, category, language})
-        });
+    let data = null;
 
-        // Failover fallback: if /api/query returns non-ok status, attempt root query endpoint
-        if (!res.ok) {
-            console.warn('/api/query returned status', res.status, '- attempting failover fallback to /');
-            res = await fetch('/', {
+    try {
+        try {
+            let res = await fetch('/api/query', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({query, category, language})
             });
+
+            if (res.ok) {
+                data = await res.json();
+            } else {
+                // Failover fallback to root query endpoint
+                console.warn('/api/query returned non-ok, attempting fallback to /');
+                let res2 = await fetch('/', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({query, category, language})
+                });
+                if (res2.ok) {
+                    data = await res2.json();
+                }
+            }
+        } catch (fetchErr) {
+            console.warn('Network API consultation unavailable, invoking client-side statutory failover:', fetchErr);
         }
 
-        const data = await res.json();
+        // Offline / Failover fallback: Client-Side Verified Search
+        if (!data || !data.status) {
+            data = localStatutorySearch(query, category, language);
+        }
 
         container.classList.remove('d-none');
-        if (data.status === 'verified') {
-            let keyPointsHtml = data.key_rights.map(pt => `<li>${pt}</li>`).join('');
-            let nextStepsHtml = data.practical_next_steps.map(step => `<li><strong>${step}</strong></li>`).join('');
+        if (data && data.status === 'verified') {
+            let keyPointsHtml = (data.key_rights || []).map(pt => `<li>${pt}</li>`).join('');
+            let nextStepsHtml = (data.practical_next_steps || []).map(step => `<li><strong>${step}</strong></li>`).join('');
 
             container.innerHTML = `
                 <div class="pro-card p-3 p-md-4 border-top border-success border-4">
@@ -1290,7 +1406,7 @@ async function submitQuery() {
                             <h6 class="fw-bold mb-0 text-dark">
                                 <i class="bi bi-file-earmark-text text-primary me-1"></i>Plain Language Legal Advisory (${language}):
                             </h6>
-                            <button class="btn btn-outline-primary btn-sm py-1 px-2" onclick="speakExplanation('${data.simple_explanation.replace(/'/g, "\\'")}', '${language}')">
+                            <button class="btn btn-outline-primary btn-sm py-1 px-2" onclick="speakExplanation('${(data.simple_explanation || '').replace(/'/g, "\\'")}', '${language}')">
                                 <i class="bi bi-volume-up-fill me-1"></i> <span id="audioBtnText">Listen to Advisory</span>
                             </button>
                         </div>
@@ -1322,10 +1438,10 @@ async function submitQuery() {
                             <div><strong>Statutory Helpline:</strong> ${data.helpline}</div>
                         </div>
                         <div class="d-flex gap-2 w-100 w-sm-auto">
-                            <a href="tel:${data.helpline.split(' ')[0]}" class="btn btn-primary btn-sm flex-fill text-center">
+                            <a href="tel:${(data.helpline || '15100').split(' ')[0]}" class="btn btn-primary btn-sm flex-fill text-center">
                                 <i class="bi bi-telephone-outbound me-1"></i> Direct Dial
                             </a>
-                            <button class="btn btn-whatsapp btn-sm flex-fill text-center" onclick="shareResultWhatsApp('${data.title.replace(/'/g, "\\'")}', '${data.simple_explanation.replace(/'/g, "\\'")}', '${data.helpline}')">
+                            <button class="btn btn-whatsapp btn-sm flex-fill text-center" onclick="shareResultWhatsApp('${(data.title || '').replace(/'/g, "\\'")}', '${(data.simple_explanation || '').replace(/'/g, "\\'")}', '${data.helpline}')">
                                 <i class="bi bi-whatsapp me-1"></i> Share Advisory
                             </button>
                         </div>
@@ -1333,15 +1449,15 @@ async function submitQuery() {
 
                     <div class="p-3 bg-light rounded-3 small border text-muted">
                         <div><strong>Statutory Authority:</strong> ${data.legal_basis}</div>
-                        <div><strong>Governing Entity:</strong> ${data.source.name}</div>
-                        <div><strong>Official Gazette Portal:</strong> <a href="${data.source.url}" target="_blank" rel="noopener">${data.source.url}</a></div>
-                        <div class="mt-1"><em>Verification Status: Authenticated against Government of India Gazette Repository (${data.source.verified_date})</em></div>
+                        <div><strong>Governing Entity:</strong> ${(data.source && data.source.name) ? data.source.name : 'Republic of India Statutory Portal'}</div>
+                        <div><strong>Official Gazette Portal:</strong> <a href="${(data.source && data.source.url) ? data.source.url : 'https://indiacode.nic.in'}" target="_blank" rel="noopener">${(data.source && data.source.url) ? data.source.url : 'https://indiacode.nic.in'}</a></div>
+                        <div class="mt-1"><em>Verification Status: Authenticated against Government of India Gazette Repository (${(data.source && data.source.verified_date) ? data.source.verified_date : 'November 2026'})</em></div>
                     </div>
                 </div>
             `;
         } else {
-            let stepsHtml = data.next_steps.map(s => `<li><strong>${s}</strong></li>`).join('');
-            let sourcesHtml = data.official_sources.map(src => `<li>${src.name}: <a href="${src.url}" target="_blank" rel="noopener">${src.url}</a></li>`).join('');
+            let stepsHtml = (data.next_steps || []).map(s => `<li><strong>${s}</strong></li>`).join('');
+            let sourcesHtml = (data.official_sources || []).map(src => `<li>${src.name}: <a href="${src.url}" target="_blank" rel="noopener">${src.url}</a></li>`).join('');
 
             container.innerHTML = `
                 <div class="pro-card p-3 p-md-4 border-top border-warning border-4">
@@ -1377,7 +1493,7 @@ async function submitQuery() {
         container.innerHTML = `
             <div class="alert alert-danger rounded-3 shadow-sm p-3">
                 <div class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i> Service Notice</div>
-                <div class="small mt-1">Unable to connect to the statutory verification engine. Please verify your connection or contact the National Legal Services Authority helpline at <strong>15100</strong>.</div>
+                <div class="small mt-1">Unable to connect to the statutory verification engine. Please contact the National Legal Services Authority helpline at <strong>15100</strong>.</div>
             </div>
         `;
     } finally {

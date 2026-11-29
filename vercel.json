@@ -5,6 +5,10 @@
       "destination": "/api/query"
     },
     {
+      "source": "/query",
+      "destination": "/api/query"
+    },
+    {
       "source": "/(.*)",
       "destination": "/api/index"
     }

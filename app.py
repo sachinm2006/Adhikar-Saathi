@@ -72,10 +72,13 @@ def home():
     )
 
 
+@app.route("/query", methods=["GET", "POST"])
+@app.route("/query.py", methods=["GET", "POST"])
 @app.route("/api/query", methods=["GET", "POST"])
 @app.route("/api/query.py", methods=["GET", "POST"])
 @app.route("/app.py/api/query", methods=["GET", "POST"])
 @app.route("/api/index/api/query", methods=["GET", "POST"])
+@app.route("/api/index/query", methods=["GET", "POST"])
 def query_rights():
     """Process citizen queries against the verified knowledge base."""
     if request.method == "GET":
