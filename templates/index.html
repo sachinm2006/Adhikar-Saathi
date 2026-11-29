@@ -1949,6 +1949,7 @@ function switchMobileTab(target) {
 }
 
 function selectSidebarTab(target) {
+    savedBodyScrollY = 0;
     switchMobileTab(target);
     // Close offcanvas drawer cleanly
     const sidebarEl = document.getElementById('mobileSidebar');
@@ -2797,6 +2798,31 @@ function applyTranslations(langKey) {
     setText('sidebarLangLabel', t.lang_label);
 }
 
+let savedBodyScrollY = 0;
+
+function lockBackgroundScroll() {
+    savedBodyScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedBodyScrollY}px`;
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    document.body.classList.add('sidebar-open');
+    document.documentElement.classList.add('sidebar-open');
+}
+
+function unlockBackgroundScroll() {
+    const scrollY = savedBodyScrollY;
+    document.body.classList.remove('sidebar-open');
+    document.documentElement.classList.remove('sidebar-open');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+    window.scrollTo(0, scrollY);
+}
+
 // Initialize language and offcanvas listeners on DOM ready
 document.addEventListener('DOMContentLoaded', function() {
     try {
@@ -2813,22 +2839,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (mobileSidebarEl) {
         mobileSidebarEl.addEventListener('show.bs.offcanvas', function () {
-            document.body.classList.add('sidebar-open');
-            document.documentElement.classList.add('sidebar-open');
+            lockBackgroundScroll();
             if (bottomNavEl) {
                 bottomNavEl.classList.add('nav-hidden');
             }
         });
         mobileSidebarEl.addEventListener('hide.bs.offcanvas', function () {
-            document.body.classList.remove('sidebar-open');
-            document.documentElement.classList.remove('sidebar-open');
+            unlockBackgroundScroll();
             if (bottomNavEl) {
                 bottomNavEl.classList.remove('nav-hidden');
             }
         });
         mobileSidebarEl.addEventListener('hidden.bs.offcanvas', function () {
-            document.body.classList.remove('sidebar-open');
-            document.documentElement.classList.remove('sidebar-open');
+            unlockBackgroundScroll();
             if (bottomNavEl) {
                 bottomNavEl.classList.remove('nav-hidden');
             }
@@ -2838,7 +2861,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Prevent background page touch scrolling when sidebar is open
     document.addEventListener('touchmove', function(e) {
         if (document.body.classList.contains('sidebar-open')) {
-            if (!e.target.closest('.offcanvas-body')) {
+            const bodyEl = e.target.closest('.offcanvas-body');
+            if (!bodyEl) {
+                e.preventDefault();
+                return;
+            }
+            if (bodyEl.scrollHeight <= bodyEl.clientHeight) {
                 e.preventDefault();
             }
         }
@@ -2847,7 +2875,18 @@ document.addEventListener('DOMContentLoaded', function() {
     // Prevent background wheel scrolling when sidebar is open
     window.addEventListener('wheel', function(e) {
         if (document.body.classList.contains('sidebar-open')) {
-            if (!e.target.closest('.offcanvas-body')) {
+            const bodyEl = e.target.closest('.offcanvas-body');
+            if (!bodyEl) {
+                e.preventDefault();
+                return;
+            }
+            if (bodyEl.scrollHeight <= bodyEl.clientHeight) {
+                e.preventDefault();
+                return;
+            }
+            const isAtTop = bodyEl.scrollTop <= 0;
+            const isAtBottom = bodyEl.scrollTop + bodyEl.clientHeight >= bodyEl.scrollHeight - 1;
+            if ((isAtTop && e.deltaY < 0) || (isAtBottom && e.deltaY > 0)) {
                 e.preventDefault();
             }
         }
@@ -2864,6 +2903,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
         sidebarBody.addEventListener('touchmove', function(e) {
             if (!document.body.classList.contains('sidebar-open')) return;
+            const isScrollable = sidebarBody.scrollHeight > sidebarBody.clientHeight;
+            if (!isScrollable) {
+                e.preventDefault();
+                return;
+            }
             if (e.touches && e.touches.length === 1) {
                 const touchY = e.touches[0].clientY;
                 const isScrollingUp = touchY > touchStartY; // pull down
