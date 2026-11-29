@@ -1,10 +1,7 @@
 """
 Adhikar Saathi (अधिकार साथी) - Streamlit Web Application
+Republic of India • National Statutory Guidance & Legal Literacy Platform
 Motto: "Know your rights. Find your next step."
-
-Academic Context:
-RV Institute of Technology and Management (RVITM), Bengaluru
-Department of Electronics and Communication Engineering (ECE)
 """
 
 import streamlit as st
@@ -17,6 +14,8 @@ from adhikar_core import (
     MYTHS_DATA,
     QUIZ_ROUNDS,
     QUIZ_QUESTIONS,
+    NATIONAL_LEGAL_AID_DIRECTORY,
+    PAN_INDIA_STATES,
     KARNATAKA_DLSA_LOCATIONS,
     FALLBACK_RESPONSE
 )
@@ -88,10 +87,10 @@ with st.sidebar:
     st.markdown("*National Citizen Legal Literacy System*")
     st.divider()
 
-    st.markdown("### Institutional Context")
-    st.markdown("**Institution:** RVITM, Bengaluru")
-    st.markdown("**Department:** Electronics & Communication Engineering")
-    st.markdown("**Domain:** National Statutory Literacy & Guidance")
+    st.markdown("### National Legal Access")
+    st.markdown("**Jurisdiction:** Republic of India (All 28 States & 8 UTs)")
+    st.markdown("**Statutory Basis:** Central Acts & Official Gazette")
+    st.markdown("**Legal Aid Helplines:** NALSA 15100 • Tele-Law 14434")
 
     st.divider()
     st.info("Adhikar Saathi provides curated statutory literacy from authenticated Indian government repositories (NALSA, NHRC, India Code). It is designed for public awareness and does not replace formal legal counsel.")
@@ -104,7 +103,7 @@ with col_h1:
 
 with col_h2:
     st.markdown('<span class="badge-verified">Verified Statutory Repository</span>', unsafe_allow_html=True)
-    st.caption("RVITM Bengaluru • Gazette Records")
+    st.caption("Republic of India • Gazette Records")
 
 # Tabs
 tab_ask, tab_myths, tab_quiz, tab_dlsa, tab_browse, tab_survey = st.tabs([
@@ -277,20 +276,25 @@ with tab_quiz:
 
 # ================= TAB 4: LEGAL AID & DLSA =================
 with tab_dlsa:
-    st.markdown("### Karnataka District Legal Services Authorities (DLSA)")
-    st.markdown("Front Offices at District Court complexes providing free advocate representation and Lok Adalat dispute settlement:")
+    st.markdown("### National Legal Aid & DLSA Directory (All States & UTs)")
+    st.markdown("Front Offices at High Courts, District Courts, and Taluka Courts across India providing free advocate representation and Lok Adalat dispute settlement:")
 
     col_d1, col_d2 = st.columns([1, 1])
     with col_d1:
-        dist_names = [d["district"] for d in KARNATAKA_DLSA_LOCATIONS]
-        sel_dist = st.selectbox("Select Jurisdiction District:", dist_names)
-        sel_loc = next(d for d in KARNATAKA_DLSA_LOCATIONS if d["district"] == sel_dist)
+        sel_state = st.selectbox("1. Select State / Union Territory:", PAN_INDIA_STATES, index=0)
+        state_locations = [d for d in NATIONAL_LEGAL_AID_DIRECTORY if d["state"] == sel_state]
+        dist_names = [d["district"] for d in state_locations]
+        sel_dist = st.selectbox("2. Select District Court / Legal Clinic:", dist_names)
+        sel_loc = next(d for d in state_locations if d["district"] == sel_dist)
 
         st.markdown(f"#### {sel_loc['office']}")
+        st.markdown(f"**State:** `{sel_loc['state']}`")
         st.markdown(f"**Court Complex Address:** {sel_loc['address']}")
         st.markdown(f"**Statutory Services:** {sel_loc['services']}")
         st.markdown(f"**Direct Helpline:** `{sel_loc['helpline']}`")
         st.markdown(f"[Navigate via Google Maps](https://www.google.com/maps/search/?api=1&query={sel_loc['maps_query'].replace(' ', '+')})")
+        if sel_loc.get("slsa_portal"):
+            st.markdown(f"[Official State SLSA Portal]({sel_loc['slsa_portal']})")
 
     with col_d2:
         st.markdown("#### National Statutory Helplines")

@@ -2,8 +2,8 @@
 ### *“Know your rights. Find your next step.”*
 
 **Project Title:** Know Your Rights: An AI-Powered Human Rights & Legal Support Guide  
-**Department:** Electronics and Communication Engineering, Semester III  
-**Institution:** RV Institute of Technology and Management (RVITM), Bengaluru  
+**Jurisdiction:** Republic of India (All 28 States & 8 Union Territories)  
+**Initiative:** National Citizen Statutory Guidance & Legal Aid Literacy Platform  
 
 ---
 

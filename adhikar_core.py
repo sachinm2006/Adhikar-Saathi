@@ -1,10 +1,8 @@
 """
-Adhikar Saathi - Core Retrieval & Verification Engine
+Adhikar Saathi (अधिकार साथी) - National Legal Aid & Statutory Guidance System
+Republic of India • Uniformly Enforceable Across All 28 States & 8 Union Territories
 Motto: "Know your rights. Find your next step."
-
-Academic Context:
-RV Institute of Technology and Management (RVITM), Bengaluru
-Department of Electronics and Communication Engineering (ECE), Semester III
+Curated strictly from Gazette statutes of India (India Code, NALSA, NHRC).
 """
 
 import json
@@ -17,15 +15,16 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 EXPANDED_DATA_PATH = os.path.join(DATA_DIR, "rights_knowledge_base.json")
 STARTER_DATA_PATH = os.path.join(DATA_DIR, "starter_rights_dataset.json")
 
-# Verified National Helplines Directory
+# Verified National Helplines Directory (Pan-India Toll-Free Services)
 EMERGENCY_HELPLINES = [
-    {"name": "National Legal Aid (NALSA)", "number": "15100", "description": "Free legal aid & lawyer representation across India", "category": "Legal"},
-    {"name": "Women Helpline (All India)", "number": "181", "description": "24x7 support for domestic violence, abuse & harassment", "category": "Women"},
-    {"name": "Cyber Financial Fraud", "number": "1930", "description": "Golden-hour reporting for bank/UPI fraud & online extortion", "category": "Cyber"},
-    {"name": "Childline Emergency", "number": "1098", "description": "24x7 emergency rescue & protection for children under 18", "category": "Children"},
-    {"name": "National Consumer Helpline", "number": "1915", "description": "Grievance redressal for defective goods & service fraud", "category": "Consumer"},
-    {"name": "Elderline (Senior Citizens)", "number": "14567", "description": "Elder abuse reporting, pension & maintenance assistance", "category": "Seniors"},
-    {"name": "National Emergency Service", "number": "112", "description": "Unified police, fire, and ambulance emergency response", "category": "Emergency"}
+    {"name": "National Legal Aid (NALSA)", "number": "15100", "description": "Free legal counsel & advocate representation across all 28 States & 8 UTs", "category": "Legal"},
+    {"name": "National Tele-Law Scheme", "number": "14434", "description": "Free advocate advice via video link across 2.5 lakh gram panchayats", "category": "Legal"},
+    {"name": "Cyber Financial Fraud (I4C)", "number": "1930", "description": "Golden-hour reporting for bank/UPI fraud & account freezing nationwide", "category": "Cyber"},
+    {"name": "Women Helpline (All India)", "number": "181", "description": "24x7 emergency support for domestic violence, abuse & harassment nationwide", "category": "Women"},
+    {"name": "Emergency Response (ERSS)", "number": "112", "description": "Pan-India unified emergency response (Police, Fire, Ambulance)", "category": "Emergency"},
+    {"name": "Childline Emergency", "number": "1098", "description": "24x7 emergency rescue & protection for children under 18 nationwide", "category": "Children"},
+    {"name": "National Consumer Helpline", "number": "1915", "description": "Pan-India grievance redressal for consumer fraud & defective goods", "category": "Consumer"},
+    {"name": "Elderline (Senior Citizens)", "number": "14567", "description": "Nationwide elder abuse reporting, pension & maintenance assistance", "category": "Seniors"}
 ]
 
 # Verified Myth vs Reality Flashcards
@@ -394,57 +393,558 @@ QUIZ_QUESTIONS = [
     }
 ]
 
-# Karnataka District Legal Services Authority (DLSA) Directory
-KARNATAKA_DLSA_LOCATIONS = [
+# Pan-India Multi-Lingual Statutory Summaries (Major Official Indian Languages)
+LOCALIZED_SUMMARIES = {
+    "RIGHT-001": {
+        "ta": "இந்திய சட்டத்தின்படி, வழக்கறிஞர் கட்டணம் செலுத்த முடியாத எவரும் நீதிமன்றத்தில் 100% இலவச சட்ட உதவி மற்றும் ஆலோசனையைப் பெற முழு சட்டபூர்வ உரிமை உண்டு. (15100 NALSA)",
+        "te": "భారతీయ చట్టం ప్రకారం, న్యాయవాదిని భరించలేని ఏ పౌరుడికైనా కోర్టులో ఉచిత న్యాయ సహాయం మరియు న్యాయవాది ప్రాతినిధ్యం పొందే చట్టబద్ధమైన హక్కు ఉంది. (15100 NALSA)",
+        "mr": "भारतीय कायद्यानुसार, ज्यांना वकिलाचा खर्च परवडत नाही, अशा प्रत्येक नागरिकाला न्यायालयात मोफत कायदेशीर सल्ला आणि वकील मिळण्याचा वैधानिक अधिकार आहे. (15100 NALSA)",
+        "bn": "ভারতীয় আইন অনুযায়ী, যারা উকিল নিয়োগের খরচ বহন করতে পারেন না, তারা আদালতে বিনামূল্যে আইনি সহায়তা এবং সরকারি প্যানেল আইনজীবী পাওয়ার অধিকারী। (15100 NALSA)",
+        "gu": "ભારતીય કાયદા હેઠળ, વકીલની ફી ન ભરી શકતા કોઈપણ નાગરિકને કોર્ટમાં મફત કાનૂની સહાય અને સરકારી વકીલ મેળવવાનો કાનૂની અધિકાર છે. (15100 NALSA)",
+        "hi": "भारतीय कानून के तहत, जो लोग वकील का खर्च नहीं उठा सकते, उन्हें अदालत में मुफ्त कानूनी सहायता और सरकारी वकील पाने का पूर्ण अधिकार है। (15100 NALSA)",
+        "kn": "ಭಾರತೀಯ ಕಾನೂನಿನ ಪ್ರಕಾರ, ವಕೀಲರನ್ನು ನೇಮಿಸಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗದ ಪ್ರತಿಯೊಬ್ಬ ನಾಗರಿಕನಿಗೂ ನ್ಯಾಯಾಲಯದಲ್ಲಿ ಉಚಿತ ಕಾನೂನು ನೆರವು ಪಡೆಯುವ ಹಕ್ಕಿದೆ. (15100 NALSA)"
+    },
+    "RIGHT-002": {
+        "ta": "காவல்துறை உங்களைக் கைது செய்தால், கைதுக்கான காரணத்தை உடனடியாக அறியவும், குடும்பத்திற்கு தகவல் தெரிவிக்கவும், 24 மணி நேரத்திற்குள் மாஜிஸ்திரேட் முன் ஆஜர்படுத்தப்படவும் உங்களுக்கு அரசியலமைப்பு உரிமை உள்ளது.",
+        "te": "పోలీసులు అరెస్టు చేస్తే, అరెస్టు కారణం తెలుసుకోవడానికి, కుటుంబానికి సమాచారం ఇవ్వడానికి మరియు 24 గంటల్లో మేజిస్ట్రేట్ ముందు హాజరుపరచడానికి మీకు రాజ్యాంగ హక్కులు ఉన్నాయి.",
+        "mr": "पोलिसांनी अटक केल्यास, अटकेचे कारण जाणून घेणे, कुटुंबाला कळवणे आणि २४ तासांच्या आत न्यायाधीशांसमोर हजर केले जाणे हा तुमचा मूलभूत घटनात्मक अधिकार आहे.",
+        "bn": "পুলিশ গ্রেপ্তার করলে, গ্রেপ্তারের কারণ জানার, পরিবারকে অবিলম্বে অবহিত করার এবং ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করার আইনি অধিকার আপনার রয়েছে।",
+        "gu": "પોલીસ ધરપકડ કરે ત્યારે ધરપકડનું કારણ જાણવાનો, પરિવારને જાણ કરવાનો અને 24 કલાકમાં મેજિસ્ટ્રેટ સમક્ષ હાજર થવાનો મૂળભૂત અધિકાર છે.",
+        "hi": "यदि पुलिस आपको गिरफ्तार करती है, तो आपको गिरफ्तारी का कारण जानने, परिवार को सूचित करने और 24 घंटे के भीतर मजिस्ट्रेट के सामने पेश होने का संवैधानिक अधिकार है।",
+        "kn": "ಪೊಲೀಸರು ನಿಮ್ಮನ್ನು ಬಂಧಿಸಿದಾಗ ಬಂಧನದ ಕಾರಣ ತಿಳಿಯಲು, ಕುಟುಂಬದವರಿಗೆ ಮಾಹಿತಿ ನೀಡಲು ಮತ್ತು 24 ಗಂಟೆಗಳಲ್ಲಿ ನ್ಯಾಯಾಧೀಶರ ಮುಂದೆ ಹಾಜರುಪಡಿಸಲು ಕಾನೂನಿನಲ್ಲಿ ಸ್ಪಷ್ಟ ಹಕ್ಕುಗಳಿವೆ."
+    },
+    "RIGHT-003": {
+        "ta": "தகவல் அறியும் உரிமைச் சட்டம் 2005-ன் கீழ், குடிமக்கள் எந்தவொரு அரசு அலுவலகத்தின் பதிவுகளையும் கோப்புகளையும் பார்வையிட உரிமை உண்டு. 30 நாட்களுக்குள் (உயிர் மற்றும் சுதந்திரத்திற்கு 48 மணி நேரத்திற்குள்) தகவல் வழங்கப்பட வேண்டும்.",
+        "te": "సమాచార హక్కు చట్టం 2005 ప్రకారం, పౌరులు ప్రభుత్వ రికార్డులను పరిశీలించవచ్చు. 30 రోజుల్లో (జీవించే హక్కుకు 48 గంటల్లో) సమాచారం ఇవ్వడం తప్పనిసరి.",
+        "mr": "माहिती अधिकार कायदा २००५ नुसार, कोणत्याही सरकारी कार्यालयातील नोंदी तपासण्याचा नागरिकांना अधिकार आहे. ३० दिवसांत (जीवन व स्वातंत्र्यासाठी ४८ तासांत) माहिती मिळणे बंधनकारक आहे.",
+        "bn": "তথ্য জানার অধিকার আইন ২০০৫ অনুসারে, নাগরিকরা সরকারি নথি খতিয়ে দেখার অধিকার রাখেন। ৩০ দিনের মধ্যে (জীবন ও স্বাধীনতার ক্ষেত্রে ৪৮ ঘণ্টায়) তথ্য দেওয়া বাধ্যতামূলক।",
+        "gu": "માહિતી અધિકાર અધિનિયમ 2005 હેઠળ સરકારી કચેરીઓના રેકોર્ડ્સ જોવાનો અધિકાર છે. 30 દિવસમાં (જીવન અને સ્વતંત્રતા માટે 48 કલાકમાં) માહિતી આપવી ફરજિયાત છે.",
+        "hi": "सूचना का अधिकार (RTI) 2005 के तहत नागरिक किसी भी सरकारी रिकॉर्ड का निरीक्षण कर सकते हैं। 30 दिन (जीवन-स्वतंत्रता में 48 घंटे) के भीतर जानकारी अनिवार्य है।",
+        "kn": "ಮಾಹಿತಿ ಹಕ್ಕು ಕಾಯ್ದೆ 2005 ರ ಅಡಿಯಲ್ಲಿ, ಸಾರ್ವಜನಿಕರು ಸರ್ಕಾರಿ ಕಡತಗಳನ್ನು ಪರಿಶೀಲಿಸುವ ಹಕ್ಕನ್ನು ಹೊಂದಿದ್ದಾರೆ. 30 ದಿನಗಳಲ್ಲಿ ಮಾಹಿತಿ ಒದಗಿಸುವುದು ಕಡ್ಡಾಯವಾಗಿದೆ."
+    },
+    "RIGHT-004": {
+        "ta": "குடும்ப வன்முறைச் சட்டம் பிரிவு 17-ன் கீழ், ஒரு பெண் பகிர்ந்த குடும்ப வீட்டில் வசிக்கும் முழு உரிமையைப் பெற்றுள்ளார். சட்ட நடைமுறையின்றி அவரை வெளியேற்ற முடியாது.",
+        "te": "గృహ హింస చట్టం సెక్షన్ 17 ప్రకారం, ఒక మహిళకు ఉమ్మడి నివాస గృహంలో నివసించే సంపూర్ణ హక్కు ఉంది. చట్టబద్ధమైన ఆదేశం లేకుండా ఆమెను ఖాళీ చేయించలేరు.",
+        "mr": "कौटुंबिक हिंसाचार कायदा कलम १७ नुसार, महिलेला सामायिक घरात राहण्याचा कायदेशीर अधिकार आहे. न्यायालयाच्या आदेशाशिवाय तिला घराबाहेर काढता येत नाही.",
+        "bn": "গার্হস্থ্য হিংসা আইনের ১৭ ধারা অনুযায়ী, একজন মহিলার যৌথ পারিবারিক ঘরে বসবাস করার আইনগত অধিকার রয়েছে। আইনানুগ প্রক্রিয়া ছাড়া তাকে উচ্ছেদ করা যাবে না।",
+        "gu": "ઘરેલું હિંસા અધિનિયમ કલમ 17 હેઠળ મહિલાને સંયુક્ત ઘરમાં રહેવાનો કાનૂની હક છે. કાયદાકીય પ્રક્રિયા વિના તેને બહાર કાઢી શકાતી નથી.",
+        "hi": "घरेलू हिंसा अधिनियम की धारा 17 के तहत, महिला को साझे घर में रहने का अधिकार है। उसे कानूनी प्रक्रिया के बिना घर से नहीं निकाला जा सकता।",
+        "kn": "ಗೃಹ ಹಿಂಸಾಚಾರ ಕಾಯ್ದೆಯಡಿ, ಮಹಿಳೆಗೆ ಹಂಚಿಕೆಯ ಮನೆಯಲ್ಲಿ ವಾಸಿಸುವ ಸಂಪೂರ್ಣ ಹಕ್ಕಿದೆ. ಕಾನೂನು ಪ್ರಕ್ರಿಯೆಯಿಲ್ಲದೆ ಆಕೆಯನ್ನು ಹೊರಹಾಕಲಾಗುವುದಿಲ್ಲ."
+    },
+    "RIGHT-005": {
+        "ta": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் கீழ், குறைபாடுள்ள பொருளுக்கு கிரெடிட் நோட்டை ஏற்கும்படி கட்டாயப்படுத்த முடியாது; முழு பணத்தைத் திரும்பப் பெற உரிமை உண்டு.",
+        "te": "వినియోగదారుల రక్షణ చట్టం 2019 ప్రకారం, లోపభూయిష్ట వస్తువులకు క్రెడిట్ నోట్ బలవంతం చేయలేరు; పూర్తి నగదు రీఫండ్ పొందే హక్కు ఉంది.",
+        "mr": "ग्राहक संरक्षण कायदा २०१९ नुसार, सदोष वस्तूसाठी स्टोअर क्रेडिट नोट स्वीकारण्याची सक्ती केली जाऊ शकत नाही; पूर्ण रोख परतावा मिळण्याचा वैधानिक अधिकार आहे.",
+        "bn": "ভোক্তা সুরক্ষা আইন ২০১৯ অনুসারে, ত্রুটিযুক্ত পণ্যের জন্য ক্রেডিট নোট নিতে বাধ্য করা যায় না; সম্পূর্ণ টাকা ফেরত পাওয়ার আইনি অধিকার রয়েছে।",
+        "gu": "ગ્રાહક સુરક્ષા અધિનિયમ 2019 હેઠળ ખામીયુક્ત સામાન માટે ક્રેડિટ નોટ સ્વીકારવાની ફરજ પાડી શકાતી નથી; સંપૂર્ણ રિફંડ મેળવવાનો હક છે.",
+        "hi": "उपभोक्ता संरक्षण कानून के तहत, खराब सामान या सेवा की कमी पर आपको पूरा पैसा वापस (रिफंड) पाने का अधिकार है; दुकानदार क्रेडिट नोट थोप नहीं सकता।",
+        "kn": "ದೋಷಯುಕ್ತ ಸರಕುಗಳಿಗೆ ಹಣ ಮರುಪಾವತಿ ಪಡೆಯಲು ಗ್ರಾಹಕರಿಗೆ ಹಕ್ಕಿದೆ. ಕ್ರೆಡಿಟ್ ನೋಟ್ ತೆಗೆದುಕೊಳ್ಳಲು ಅಂಗಡಿಯವರು ಒತ್ತಾಯಿಸುವಂತಿಲ್ಲ."
+    },
+    "RIGHT-006": {
+        "ta": "ஆன்லைன் வங்கி அல்லது யுபிஐ மோசடியில் பணம் இழந்தால், கோல்டன் ஹவரில் 1930 என்ற எண்ணை டயல் செய்வதன் மூலம் பணப் பரிமாற்றத்தை முடக்கலாம். 3 நாட்களுக்குள் அறிவித்தால் நுகர்வோர் பொறுப்பு பூஜ்ஜியம்.",
+        "te": "ఆన్‌లైన్ లేదా యూపీఐ మోసంలో డబ్బు పోతే, గోల్డెన్ అవర్‌లో 1930 కి కాల్ చేసి నిధులను స్తంభింపజేయవచ్చు. 3 రోజుల్లో బ్యాంకుకు నివేదిస్తే కస్టమర్ బాధ్యత సున్నా.",
+        "mr": "ऑनलाइन सायबर किंवा युपीआय फसवणूक झाल्यास, 'गोल्डन अवर' मध्ये त्वरित 1930 डायल करून पैसे फ्रीज करा. ३ दिवसांत तक्रार केल्यास ग्राहकाचे शून्य दायित्व असते.",
+        "bn": "অনলাইন ব্যাংকিং বা ইউপিআই জালিয়াতিতে টাকা কাটা গেলে, গোল্ডেন আওয়ারের মধ্যে ১৯৩০ নম্বরে কল করে টাকা আটকে দিন। ৩ দিনের মধ্যে জানালে গ্রাহকের কোনো ক্ষতিপূরণ দায় থাকে না।",
+        "gu": "ઓનલાઇન કે યુપીઆઈ ફ્રોડ થાય ત્યારે ગોલ્ડન અવરમાં 1930 ડાયલ કરીને નાણાં ટ્રાન્ઝિટમાં ફ્રીઝ કરાવો. 3 દિવસમાં જાણ કરવાથી ગ્રાહકની જવાબદારી શૂન્ય ગણાય છે.",
+        "hi": "यदि आपके बैंक खाते या UPI से धोखाधड़ी से पैसे कट जाएं, तो गोल्डन ऑवर में 1930 पर कॉल करें। 3 दिन में सूचित करने पर आपकी कोई देनदारी नहीं होती।",
+        "kn": "ಆನ್‌ಲೈನ್ ಅಥವಾ ಯುಪಿಐ ವಂಚನೆಯಲ್ಲಿ ಹಣ ಕಳೆದುಕೊಂಡರೆ, ಗೋಲ್ಡನ್ ಅವರ್‌ನಲ್ಲಿ 1930 ಗೆ ಕರೆ ಮಾಡಿ ಹಣವನ್ನು ಫ್ರೀಜ್ ಮಾಡಬಹುದು. 3 ದಿನದಲ್ಲಿ ತಿಳಿಸಿದರೆ ಗ್ರಾಹಕರ ಹೊಣೆಗಾರಿಕೆ ಶೂನ್ಯ."
+    },
+    "RIGHT-007": {
+        "ta": "போக்சோ (POCSO) சட்டம் மற்றும் சிறார் நீதிச் சட்டத்தின் கீழ், குழந்தைகளுக்கு எதிரான துஷ்பிரயோகங்களை மறைக்காமல் புகாரளிப்பது சட்டபூர்வ கடமையாகும். அவசர உதவிக்கு 1098.",
+        "te": "పోక్సో (POCSO) చట్టం కింద పిల్లలపై వేధింపులను వెంటనే రిపోర్ట్ చేయడం తప్పనిసరి. బాధితులకు ఉచిత న్యాయ సంరక్షణ మరియు చైల్డ్‌లైన్ 1098 మద్దతు లభిస్తుంది.",
+        "mr": "पोक्सो (POCSO) कायद्यांतर्गत बालकांवरील अत्याचाराची माहिती पोलिसांना देणे कायदेशीर बंधनकारक आहे. आपत्कालीन मदतीसाठी चाईल्डलाईन १०९८ उपलब्ध आहे.",
+        "bn": "পোকসো (POCSO) আইনের অধীনে শিশুদের প্রতি নির্যাতনের ঘটনা অবিলম্বে জানানো বাধ্যতামূলক। জরুরি সুরক্ষার জন্য ১০৯৮ চাইল্ডলাইনে যোগাযোগ করুন।",
+        "gu": "પોક્સો (POCSO) એક્ટ હેઠળ બાળકો સામેના અત્યાચારની ફરિયાદ કરવી કાનૂની ફરજ છે. 24 કલાક સહાય માટે ચાઇલ્ડલાઇન 1098 ડાયલ કરો.",
+        "hi": "POCSO और जुवेनाइल जस्टिस एक्ट के तहत बच्चों के खिलाफ दुर्व्यवहार की तुरंत रिपोर्ट करना अनिवार्य है। चौबीसों घंटे मदद के लिए 1098 उपलब्ध है।",
+        "kn": "ಪೋಕ್ಸೊ (POCSO) ಕಾಯ್ದೆಯಡಿ ಮಕ್ಕಳಿಗೆ ರಕ್ಷಣೆ ನೀಡಲಾಗಿದ್ದು, ಯಾವುದೇ ದೌರ್ಜನ್ಯದ ವಿರುದ್ಧ 1098 ಗೆ ಕರೆ ಮಾಡಿ ತಕ್ಷಣ ನೆರವು ಪಡೆಯಬಹುದು."
+    },
+    "RIGHT-008": {
+        "ta": "மூத்த குடிமக்கள் சட்டம் 2007-ன் கீழ், பெற்றோரைக் கவனிக்காத பிள்ளைகளிடமிருந்து ஜீவனாம்சம் பெறவும், ஏமாற்றிப் பெறப்பட்ட சொத்துப் பத்திரங்களை ரத்து செய்யவும் முழு உரிமை உண்டு. (ஹெல்ப்லைன் 14567)",
+        "te": "సీనియర్ సిటిజన్స్ చట్టం 2007 కింద, తల్లిదండ్రులను పోషించని పిల్లల నుంచి భరణం పొందడానికి మరియు మోసంతో బదిలీ చేసిన ఆస్తిని రద్దు చేయడానికి ట్రిబ్యునల్ హక్కు కల్పిస్తుంది. (14567)",
+        "mr": "ज्येष्ठ नागरिक कल्याण कायदा २००७ नुसार, वृद्धांना मुलांकडून पोटगी मिळवण्याचा आणि फसवणुकीने हस्तांतरित केलेली मालमत्ता परत मिळवण्याचा कायदेशीर हक्क आहे. (हेल्पलाईन १४५६७)",
+        "bn": "বরিষ্ঠ নাগরিক আইন ২০০৭ অনুসারে, সন্তানরা দেখাশোনা না করলে ভরণপোষণ দাবি করার এবং হস্তান্তরিত সম্পত্তি বাতিল করার অধিকার পিতা-মাতার রয়েছে। (হেল্পলাইন ১৪৫৬৭)",
+        "gu": "વરિષ્ઠ નાગરિક અધિનિયમ 2007 હેઠળ માતાપિતા ભરણપોષણ મેળવી શકે છે અને છેતરપિંડીથી ટ્રાન્સફર કરેલી મિલકત રદ કરાવી શકે છે. (હેલ્પલાઇન 14567)",
+        "hi": "वरिष्ठ नागरिक अधिनियम 2007 के तहत बुजुर्ग माता-पिता बच्चों से गुजारा भत्ता मांग सकते हैं और उपेक्षा होने पर गिफ्ट की गई संपत्ति का ट्रांसफर रद्द करवा सकते हैं। (14567)",
+        "kn": "ಹಿರಿಯ ನಾಗರಿಕರ ಕಾಯ್ದೆ 2007 ರ ಅಡಿಯಲ್ಲಿ, ಪೋಷಕರನ್ನು ನೋಡಿಕೊಳ್ಳದ ಮಕ್ಕಳಿಂದ ಜೀವನಾಂಶ ಪಡೆಯಲು ಮತ್ತು ಆಸ್ತಿ ವರ್ಗಾವಣೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು ಹಕ್ಕಿದೆ. (14567)"
+    },
+    "RIGHT-009": {
+        "ta": "வேதனக் குறியீடு 2019 மற்றும் ஊதியச் சட்டத்தின்படி, ஒவ்வொரு தொழிலாளிக்கும் அரசு நிர்ணயித்த குறைந்தபட்ச ஊதியத்தைப் பெறவும், சம்பளக் குறைப்புக்கு எதிராகத் தொழிலாளர் ஆணையரிடம் முறையிடவும் உரிமை உண்டு.",
+        "te": "వేతనాల కోడ్ 2019 ప్రకారం, ప్రతి కార్మికుడికి చట్టబద్ధమైన కనీస వేతనం మరియు సకాలంలో జీతం పొందే హక్కు ఉంది. వేతనాల కోత చట్టవిరుద్ధం.",
+        "mr": "वेतन संहितेनुसार, कामगारांना सरकारमान्य किमान वेतन आणि वेळेवर पगार मिळण्याचा कायदेशीर अधिकार आहे. बेकायदेशीर पगार कपात करण्यास बंदी आहे.",
+        "bn": "মজুরি কোড ২০১৯ অনুসারে, সমস্ত শ্রমিকের সরকার নির্ধারিত ন্যূনতম মজুরি এবং সময়মতো বেতন পাওয়ার আইনগত অধিকার রয়েছে।",
+        "gu": "વેતન સંહિતા 2019 હેઠળ દરેક શ્રમિકને વૈધાનિક લઘુત્તમ વેતન મેળવવાનો હક છે. ગેરકાયદે પગાર કપાત સામે મજૂર અદાલતમાં ફરિયાદ કરી શકાય છે.",
+        "hi": "वेतन संहिता (Code on Wages) के तहत हर श्रमिक को वैधानिक न्यूनतम मजदूरी और समय पर वेतन पाने का अधिकार है। अवैध वेतन कटौती पर लेबर कमिश्नर के पास शिकायत कर सकते हैं।",
+        "kn": "ಕನಿಷ್ಠ ವೇತನ ಕಾಯ್ದೆಯ ಪ್ರಕಾರ, ಪ್ರತಿಯೊಬ್ಬ ಕಾರ್ಮಿಕನಿಗೆ ಸರ್ಕಾರ ನಿಗದಿಪಡಿಸಿದ ಕನಿಷ್ಠ ವೇತನವನ್ನು ಪಡೆಯುವ ಹಕ್ಕಿದೆ."
+    },
+    "RIGHT-010": {
+        "ta": "கல்வி உரிமைச் சட்டம் 2009 பிரிவு 12(1)(c)-ன் கீழ், அனைத்து தனியார் பள்ளிகளும் நலிந்த பிரிவைச் சேர்ந்த குழந்தைகளுக்கு 25% இடங்களை முற்றிலும் இலவசமாக ஒதுக்க வேண்டும்.",
+        "te": "విద్యా హక్కు చట్టం (RTE) 2009 సెక్షన్ 12(1)(c) ప్రకారం, ప్రైవేట్ పాఠశాలలు బలహీన వర్గాల పిల్లలకు 25% సీట్లను ఉచితంగా కేటాయించాలి.",
+        "mr": "मोफत व सक्तीच्या शिक्षणाचा अधिकार (RTE) २००९ नुसार, खासगी शाळांमध्ये वंचित घटकांतील बालकांसाठी २५% जागा मोफत राखीव ठेवणे बंधनकारक आहे.",
+        "bn": "শিক্ষা অধিকার আইন (RTE) ২০০৯-এর ধারা ১২(১)(গ) অনুসারে, সমস্ত বেসরকারি স্কুলে অর্থনৈতিকভাবে দুর্বল পরিবারের শিশুদের জন্য ২৫% আসন বিনামূল্যে সংরক্ষিত রাখতে হবে।",
+        "gu": "શિક્ષણ અધિકાર અધિનિયમ (RTE) 2009 હેઠળ ખાનગી શાળાઓમાં નબળા વર્ગના બાળકો માટે 25% બેઠકો મફત શિક્ષણ માટે અનામત રાખવી ફરજિયાત છે.",
+        "hi": "शिक्षा का अधिकार (RTE) कानून 2009 की धारा 12(1)(c) के तहत, सभी निजी स्कूलों को पहली कक्षा में कमजोर वर्ग के बच्चों के लिए 25% सीटें मुफ्त आरक्षित करनी होंगी।",
+        "kn": "ಶಿಕ್ಷಣ ಹಕ್ಕು ಕಾಯ್ದೆ (RTE) 2009 ರ ಪ್ರಕಾರ, ಖಾಸಗಿ ಶಾಲೆಗಳಲ್ಲಿ ಬಡ ಮತ್ತು ಹಿಂದುಳಿದ ವರ್ಗಗಳ ಮಕ್ಕಳಿಗೆ ಶೇ. 25 ರಷ್ಟು ಉಚಿತ ಸೀಟುಗಳನ್ನು ಮೀಸಲಿಡುವುದು ಕಡ್ಡಾಯವಾಗಿದೆ."
+    }
+}
+
+# National Legal Aid & DLSA Directory (Pan-India Coverage across States & UTs)
+NATIONAL_LEGAL_AID_DIRECTORY = [
+    # ---------- DELHI (NATIONAL CAPITAL TERRITORY) ----------
     {
+        "id": "DL-01",
+        "state": "Delhi (NCT)",
+        "district": "Central Delhi (Tis Hazari Courts)",
+        "office": "Delhi State Legal Services Authority (Central DLSA)",
+        "address": "Room No. 287, Tis Hazari Court Complex, Delhi - 110054",
+        "helpline": "011-23968052 / 15100",
+        "services": "Free court advocates, pre-institution commercial mediation, Lok Adalat, victim compensation",
+        "maps_query": "Tis Hazari Court Complex Delhi",
+        "slsa_portal": "https://dslsa.org"
+    },
+    {
+        "id": "DL-02",
+        "state": "Delhi (NCT)",
+        "district": "New Delhi (Patiala House Courts)",
+        "office": "New Delhi DLSA, Patiala House",
+        "address": "Patiala House Court Complex, India Gate, New Delhi - 110001",
+        "helpline": "011-23072551 / 15100",
+        "services": "Free legal representation, constitutional petition assistance, legal literacy clinics",
+        "maps_query": "Patiala House Court Complex New Delhi",
+        "slsa_portal": "https://dslsa.org"
+    },
+    {
+        "id": "DL-03",
+        "state": "Delhi (NCT)",
+        "district": "South Delhi (Saket Courts)",
+        "office": "South DLSA, Saket Court Complex",
+        "address": "Ground Floor, Administrative Block, Saket District Court, New Delhi - 110017",
+        "helpline": "011-29562451 / 15100",
+        "services": "Free women legal counsel, matrimonial mediation, cybercrime legal aid",
+        "maps_query": "Saket District Court Complex New Delhi",
+        "slsa_portal": "https://dslsa.org"
+    },
+    {
+        "id": "DL-04",
+        "state": "Delhi (NCT)",
+        "district": "East Delhi (Karkardooma Courts)",
+        "office": "East DLSA, Karkardooma Court Complex",
+        "address": "Karkardooma Court Complex, Vishwas Nagar, Shahdara, Delhi - 110032",
+        "helpline": "011-22384721 / 15100",
+        "services": "Labor dispute assistance, free defense advocate, Lok Adalat settlement",
+        "maps_query": "Karkardooma Court Complex Delhi",
+        "slsa_portal": "https://dslsa.org"
+    },
+
+    # ---------- MAHARASHTRA ----------
+    {
+        "id": "MH-01",
+        "state": "Maharashtra",
+        "district": "Mumbai City (Fort)",
+        "office": "Mumbai City District Legal Services Authority",
+        "address": "City Civil & Sessions Court Premises, Old Secretariat Building, Fort, Mumbai - 400032",
+        "helpline": "022-22676066 / 15100",
+        "services": "Free court representation, Bombay High Court legal aid panel, Lok Adalat arbitration",
+        "maps_query": "City Civil Court Fort Mumbai",
+        "slsa_portal": "https://legalservices.maharashtra.gov.in"
+    },
+    {
+        "id": "MH-02",
+        "state": "Maharashtra",
+        "district": "Mumbai Suburban (Bandra)",
+        "office": "Mumbai Suburban DLSA, Bandra",
+        "address": "Family Court & District Court Building, Bandra-Kurla Complex (BKC), Mumbai - 400051",
+        "helpline": "022-26591782 / 15100",
+        "services": "Matrimonial mediation, child custody legal aid, domestic violence protection orders",
+        "maps_query": "Bandra Kurla Complex District Court Mumbai",
+        "slsa_portal": "https://legalservices.maharashtra.gov.in"
+    },
+    {
+        "id": "MH-03",
+        "state": "Maharashtra",
+        "district": "Pune",
+        "office": "District Legal Services Authority, Pune",
+        "address": "Shivajinagar District and Sessions Court Complex, Pune - 411005",
+        "helpline": "020-25534884 / 15100",
+        "services": "Free advocate assignment, consumer court legal aid, rural taluka mobile clinics",
+        "maps_query": "District Court Shivajinagar Pune",
+        "slsa_portal": "https://legalservices.maharashtra.gov.in"
+    },
+    {
+        "id": "MH-04",
+        "state": "Maharashtra",
+        "district": "Nagpur",
+        "office": "District Legal Services Authority, Nagpur",
+        "address": "District Court Complex, Civil Lines, Nagpur - 440001",
+        "helpline": "0712-2565147 / 15100",
+        "services": "Free legal counseling, Vidarbha agricultural legal aid, victim assistance",
+        "maps_query": "District Court Civil Lines Nagpur",
+        "slsa_portal": "https://legalservices.maharashtra.gov.in"
+    },
+
+    # ---------- KARNATAKA ----------
+    {
+        "id": "KA-01",
+        "state": "Karnataka",
         "district": "Bengaluru Urban",
         "office": "District Legal Services Authority, Bengaluru Urban",
         "address": "Ground Floor, City Civil Court Complex, Opp. Mysore Bank, K.G. Road, Bengaluru - 560009",
-        "helpline": "080-22111714 / Toll-Free 15100",
+        "helpline": "080-22111714 / 15100",
         "services": "Free court advocates, Lok Adalat settlement, victim compensation assistance",
-        "maps_query": "City Civil Court Complex, KG Road Bengaluru"
+        "maps_query": "City Civil Court Complex, KG Road Bengaluru",
+        "slsa_portal": "https://kslsa.kar.nic.in"
     },
     {
+        "id": "KA-02",
+        "state": "Karnataka",
         "district": "Bengaluru Rural",
         "office": "District Legal Services Authority, Bengaluru Rural",
         "address": "District & Sessions Court Premises, Ring Road, Marathahalli/Yelahanka, Bengaluru",
-        "helpline": "080-22111715 / Toll-Free 15100",
+        "helpline": "080-22111715 / 15100",
         "services": "Free advocate representation for rural litigants, taluk legal clinics",
-        "maps_query": "District Court Bengaluru Rural"
+        "maps_query": "District Court Bengaluru Rural",
+        "slsa_portal": "https://kslsa.kar.nic.in"
     },
     {
+        "id": "KA-03",
+        "state": "Karnataka",
         "district": "Mysuru",
         "office": "District Legal Services Authority, Mysuru",
         "address": "Law Courts Building, Malalavadi, Jayanagar, Mysuru - 570014",
-        "helpline": "0821-2330130 / Toll-Free 15100",
+        "helpline": "0821-2330130 / 15100",
         "services": "Free legal counsel, women legal literacy clinics, mediation",
-        "maps_query": "Law Courts Building Jayanagar Mysuru"
+        "maps_query": "Law Courts Building Jayanagar Mysuru",
+        "slsa_portal": "https://kslsa.kar.nic.in"
     },
     {
+        "id": "KA-04",
+        "state": "Karnataka",
         "district": "Belagavi",
         "office": "District Legal Services Authority, Belagavi",
         "address": "District Court Premises, Court Road, Belagavi - 590001",
-        "helpline": "0831-2407223 / Toll-Free 15100",
+        "helpline": "0831-2407223 / 15100",
         "services": "Free lawyer representation, rural dispute legal aid",
-        "maps_query": "District Court Belagavi"
+        "maps_query": "District Court Belagavi",
+        "slsa_portal": "https://kslsa.kar.nic.in"
     },
     {
+        "id": "KA-05",
+        "state": "Karnataka",
         "district": "Dharwad / Hubballi",
         "office": "District Legal Services Authority, Dharwad",
         "address": "District Court Complex, PB Road, Dharwad - 580001",
-        "helpline": "0836-2448460 / Toll-Free 15100",
+        "helpline": "0836-2448460 / 15100",
         "services": "Free legal counseling, labor welfare legal clinics",
-        "maps_query": "District Court Complex Dharwad"
+        "maps_query": "District Court Complex Dharwad",
+        "slsa_portal": "https://kslsa.kar.nic.in"
     },
     {
+        "id": "KA-06",
+        "state": "Karnataka",
         "district": "Dakshina Kannada (Mangaluru)",
         "office": "District Legal Services Authority, Mangaluru",
         "address": "District Court Complex, Court Hill, Mangaluru - 575003",
-        "helpline": "0824-2448111 / Toll-Free 15100",
+        "helpline": "0824-2448111 / 15100",
         "services": "Free court counsel, coastal worker legal protection",
-        "maps_query": "District Court Complex Mangaluru"
+        "maps_query": "District Court Complex Mangaluru",
+        "slsa_portal": "https://kslsa.kar.nic.in"
+    },
+
+    # ---------- TAMIL NADU ----------
+    {
+        "id": "TN-01",
+        "state": "Tamil Nadu",
+        "district": "Chennai (Madras High Court)",
+        "office": "Tamil Nadu State Legal Services Authority (TNSLSA)",
+        "address": "North Fort Road, High Court Campus, Chennai - 600104",
+        "helpline": "044-25342834 / 15100",
+        "services": "Free High Court & City Civil Court lawyers, mediation, prison legal aid clinics",
+        "maps_query": "Madras High Court Complex Chennai",
+        "slsa_portal": "https://tnlegalservices.tn.gov.in"
+    },
+    {
+        "id": "TN-02",
+        "state": "Tamil Nadu",
+        "district": "Coimbatore",
+        "office": "District Legal Services Authority, Coimbatore",
+        "address": "Combined Court Buildings, Gopalapuram, Coimbatore - 641018",
+        "helpline": "0422-2303533 / 15100",
+        "services": "Industrial labor legal aid, consumer rights dispute resolution, Lok Adalat",
+        "maps_query": "Combined Court Buildings Coimbatore",
+        "slsa_portal": "https://tnlegalservices.tn.gov.in"
+    },
+    {
+        "id": "TN-03",
+        "state": "Tamil Nadu",
+        "district": "Madurai",
+        "office": "District Legal Services Authority, Madurai",
+        "address": "District Court Complex, Melur Road, K.K. Nagar, Madurai - 625020",
+        "helpline": "0452-2531090 / 15100",
+        "services": "Madurai High Court Bench legal aid, agricultural worker rights, free counseling",
+        "maps_query": "District Court Complex Madurai",
+        "slsa_portal": "https://tnlegalservices.tn.gov.in"
+    },
+
+    # ---------- TELANGANA ----------
+    {
+        "id": "TG-01",
+        "state": "Telangana",
+        "district": "Hyderabad",
+        "office": "Telangana State Legal Services Authority & Metropolitan DLSA",
+        "address": "Nyaya Seva Sadan, City Civil Court Complex, Purani Haveli, Hyderabad - 500002",
+        "helpline": "040-23446704 / 15100",
+        "services": "Free defense lawyers, Telangana High Court legal aid committee, Lok Adalat",
+        "maps_query": "City Civil Court Purani Haveli Hyderabad",
+        "slsa_portal": "https://tgslsa.telangana.gov.in"
+    },
+    {
+        "id": "TG-02",
+        "state": "Telangana",
+        "district": "Ranga Reddy",
+        "office": "District Legal Services Authority, Ranga Reddy",
+        "address": "District Court Complex, L.B. Nagar, Hyderabad - 500074",
+        "helpline": "040-24032155 / 15100",
+        "services": "Cybercrime legal consultation, suburban family dispute resolution",
+        "maps_query": "District Court Complex LB Nagar Hyderabad",
+        "slsa_portal": "https://tgslsa.telangana.gov.in"
+    },
+
+    # ---------- UTTAR PRADESH ----------
+    {
+        "id": "UP-01",
+        "state": "Uttar Pradesh",
+        "district": "Lucknow",
+        "office": "UP State Legal Services Authority & DLSA Lucknow",
+        "address": "District Court Complex, Kaiserbagh, Lucknow - 226001",
+        "helpline": "0522-2611182 / 15100",
+        "services": "Free court defense advocates, Lucknow High Court bench legal services, Lok Adalat",
+        "maps_query": "District Court Kaiserbagh Lucknow",
+        "slsa_portal": "https://upslsa.up.nic.in"
+    },
+    {
+        "id": "UP-02",
+        "state": "Uttar Pradesh",
+        "district": "Prayagraj (Allahabad)",
+        "office": "District Legal Services Authority, Prayagraj",
+        "address": "District Court Compound & High Court of Judicature, Prayagraj - 211001",
+        "helpline": "0532-2420140 / 15100",
+        "services": "Allahabad High Court legal aid panel, civil petition support, undertrial relief",
+        "maps_query": "District Court Compound Prayagraj",
+        "slsa_portal": "https://upslsa.up.nic.in"
+    },
+    {
+        "id": "UP-03",
+        "state": "Uttar Pradesh",
+        "district": "Gautam Buddha Nagar (Noida / Greater Noida)",
+        "office": "District Legal Services Authority, GB Nagar",
+        "address": "District Court Complex, Surajpur, Greater Noida - 201306",
+        "helpline": "0120-2560041 / 15100",
+        "services": "Consumer dispute guidance, flat-buyer legal aid, cyber harassment support",
+        "maps_query": "District Court Surajpur Greater Noida",
+        "slsa_portal": "https://upslsa.up.nic.in"
+    },
+
+    # ---------- WEST BENGAL ----------
+    {
+        "id": "WB-01",
+        "state": "West Bengal",
+        "district": "Kolkata",
+        "office": "West Bengal State Legal Services Authority (WBSLSA)",
+        "address": "City Civil Court Building, 2 & 3 Kiran Sankar Roy Road, Kolkata - 700001",
+        "helpline": "033-22483892 / 15100",
+        "services": "Calcutta High Court legal services, free court counsel, human rights legal clinics",
+        "maps_query": "City Civil Court Kiran Sankar Roy Road Kolkata",
+        "slsa_portal": "https://wbslsa.wb.gov.in"
+    },
+    {
+        "id": "WB-02",
+        "state": "West Bengal",
+        "district": "North 24 Parganas (Barasat)",
+        "office": "District Legal Services Authority, Barasat",
+        "address": "District Court Complex, Barasat, Kolkata - 700124",
+        "helpline": "033-25841280 / 15100",
+        "services": "Women rights legal aid, child welfare counseling, Lok Adalat settlement",
+        "maps_query": "District Court Complex Barasat Kolkata",
+        "slsa_portal": "https://wbslsa.wb.gov.in"
+    },
+
+    # ---------- GUJARAT ----------
+    {
+        "id": "GJ-01",
+        "state": "Gujarat",
+        "district": "Ahmedabad",
+        "office": "Gujarat State Legal Services Authority (GSLSA)",
+        "address": "Old High Court Building, Mirzapur & Sola High Court Campus, Ahmedabad - 380060",
+        "helpline": "079-27664966 / 15100",
+        "services": "Free defense advocates, Gujarat High Court legal services committee, Lok Adalat",
+        "maps_query": "Gujarat High Court Complex Sola Ahmedabad",
+        "slsa_portal": "https://gslsa.gujarat.gov.in"
+    },
+    {
+        "id": "GJ-02",
+        "state": "Gujarat",
+        "district": "Surat",
+        "office": "District Legal Services Authority, Surat",
+        "address": "District & Sessions Court, Athwalines, Surat - 395001",
+        "helpline": "0261-2661500 / 15100",
+        "services": "Textile & industrial labor legal aid, commercial mediation, consumer remedies",
+        "maps_query": "District Court Athwalines Surat",
+        "slsa_portal": "https://gslsa.gujarat.gov.in"
+    },
+
+    # ---------- KERALA ----------
+    {
+        "id": "KL-01",
+        "state": "Kerala",
+        "district": "Ernakulam (Kochi)",
+        "office": "Kerala State Legal Services Authority (KeLSA)",
+        "address": "Niyama Sahaya Bhavan, High Court Compound, Kochi - 682031",
+        "helpline": "0484-2562919 / 15100",
+        "services": "Kerala High Court legal services, coastal community legal aid, family mediation",
+        "maps_query": "Kerala High Court Compound Kochi",
+        "slsa_portal": "https://kelsa.nic.in"
+    },
+    {
+        "id": "KL-02",
+        "state": "Kerala",
+        "district": "Thiruvananthapuram",
+        "office": "District Legal Services Authority, Thiruvananthapuram",
+        "address": "District Court Complex, Vanchiyoor, Thiruvananthapuram - 695035",
+        "helpline": "0471-2476998 / 15100",
+        "services": "Free advocate assignment, government employee grievance clinics, Lok Adalat",
+        "maps_query": "District Court Vanchiyoor Thiruvananthapuram",
+        "slsa_portal": "https://kelsa.nic.in"
+    },
+
+    # ---------- RAJASTHAN ----------
+    {
+        "id": "RJ-01",
+        "state": "Rajasthan",
+        "district": "Jaipur",
+        "office": "Rajasthan State Legal Services Authority (RSLSA)",
+        "address": "Rajasthan High Court Bench Campus, Near Collectorate, Bani Park, Jaipur - 302016",
+        "helpline": "0141-2227481 / 15100",
+        "services": "Free court defense lawyers, mobile legal aid vans for rural tehsils, Lok Adalat",
+        "maps_query": "Rajasthan High Court Bench Bani Park Jaipur",
+        "slsa_portal": "https://rlsa.gov.in"
+    },
+    {
+        "id": "RJ-02",
+        "state": "Rajasthan",
+        "district": "Jodhpur",
+        "office": "District Legal Services Authority, Jodhpur",
+        "address": "Main Rajasthan High Court Building, Paota, Jodhpur - 342006",
+        "helpline": "0291-2544268 / 15100",
+        "services": "Principal High Court seat legal aid, desert region mobile justice clinics",
+        "maps_query": "Rajasthan High Court Paota Jodhpur",
+        "slsa_portal": "https://rlsa.gov.in"
+    },
+
+    # ---------- PUNJAB, HARYANA & CHANDIGARH ----------
+    {
+        "id": "PB-01",
+        "state": "Punjab & Chandigarh",
+        "district": "Chandigarh (UT)",
+        "office": "State Legal Services Authority, UT Chandigarh",
+        "address": "District Courts Complex, Sector 43, Chandigarh - 160043",
+        "helpline": "0172-2742999 / 15100",
+        "services": "Punjab & Haryana High Court legal aid panel, tricity citizen legal advice",
+        "maps_query": "District Courts Complex Sector 43 Chandigarh",
+        "slsa_portal": "https://chdslsa.gov.in"
+    },
+    {
+        "id": "HR-01",
+        "state": "Haryana",
+        "district": "Gurugram",
+        "office": "District Legal Services Authority, Gurugram",
+        "address": "District Court Complex, Near Rajiv Chowk, Sector 15, Gurugram - 122001",
+        "helpline": "0124-2221501 / 15100",
+        "services": "Corporate workforce grievance aid, cybercrime victim legal assistance, Lok Adalat",
+        "maps_query": "District Court Sector 15 Gurugram",
+        "slsa_portal": "https://hslsa.gov.in"
+    },
+
+    # ---------- BIHAR ----------
+    {
+        "id": "BR-01",
+        "state": "Bihar",
+        "district": "Patna",
+        "office": "Bihar State Legal Services Authority (BSLSA)",
+        "address": "Bar Council Bhawan, Patna High Court Campus, Patna - 800001",
+        "helpline": "0612-2508581 / 15100",
+        "services": "Patna High Court legal aid, marginalized farmer legal support, Lok Adalat mediation",
+        "maps_query": "Patna High Court Campus Patna",
+        "slsa_portal": "https://bslsa.bih.nic.in"
+    },
+
+    # ---------- MADHYA PRADESH ----------
+    {
+        "id": "MP-01",
+        "state": "Madhya Pradesh",
+        "district": "Bhopal",
+        "office": "District Legal Services Authority, Bhopal",
+        "address": "District Court Complex, Zone-I, M.P. Nagar, Bhopal - 462011",
+        "helpline": "0755-2550183 / 15100",
+        "services": "Free panel advocates, disaster relief victim legal aid, family dispute settlement",
+        "maps_query": "District Court MP Nagar Bhopal",
+        "slsa_portal": "https://mpslsa.gov.in"
+    },
+
+    # ---------- ANDHRA PRADESH ----------
+    {
+        "id": "AP-01",
+        "state": "Andhra Pradesh",
+        "district": "Visakhapatnam",
+        "office": "District Legal Services Authority, Visakhapatnam",
+        "address": "District Court Complex, Suryabagh, Visakhapatnam - 530002",
+        "helpline": "0891-2563344 / 15100",
+        "services": "Free coastal community legal support, Lok Adalat arbitration, women legal clinics",
+        "maps_query": "District Court Suryabagh Visakhapatnam",
+        "slsa_portal": "https://apslsa.ap.nic.in"
+    },
+
+    # ---------- ODISHA ----------
+    {
+        "id": "OD-01",
+        "state": "Odisha",
+        "district": "Cuttack (Orissa High Court)",
+        "office": "Odisha State Legal Services Authority (OSLSA)",
+        "address": "Near Orissa High Court, Cantonment Road, Cuttack - 753001",
+        "helpline": "0671-2304389 / 15100",
+        "services": "Orissa High Court legal aid, tribal rights protection clinics, disaster victim aid",
+        "maps_query": "Orissa High Court Cantonment Road Cuttack",
+        "slsa_portal": "https://oslsa.odisha.gov.in"
+    },
+
+    # ---------- ASSAM & NORTH EAST ----------
+    {
+        "id": "AS-01",
+        "state": "Assam & North East",
+        "district": "Kamrup Metropolitan (Guwahati)",
+        "office": "Assam State Legal Services Authority (ASLSA)",
+        "address": "Gauhati High Court Complex, MG Road, Guwahati - 781001",
+        "helpline": "0361-2601843 / 15100",
+        "services": "Gauhati High Court legal services (Assam, Nagaland, Mizoram, Arunachal Pradesh)",
+        "maps_query": "Gauhati High Court MG Road Guwahati",
+        "slsa_portal": "https://aslsa.assam.gov.in"
+    },
+
+    # ---------- JAMMU & KASHMIR / LADAKH ----------
+    {
+        "id": "JK-01",
+        "state": "Jammu & Kashmir",
+        "district": "Srinagar",
+        "office": "J&K Legal Services Authority, Srinagar",
+        "address": "District Court Complex, Mominabad, Batamaloo, Srinagar - 190010",
+        "helpline": "0194-2490133 / 15100",
+        "services": "High Court legal aid, remote hilly region legal awareness, Lok Adalat",
+        "maps_query": "District Court Complex Mominabad Srinagar",
+        "slsa_portal": "https://jkslsa.gov.in"
     }
 ]
+
+# Backward compatibility alias
+KARNATAKA_DLSA_LOCATIONS = [d for d in NATIONAL_LEGAL_AID_DIRECTORY if d["state"] == "Karnataka"]
+PAN_INDIA_STATES = sorted(list({d["state"] for d in NATIONAL_LEGAL_AID_DIRECTORY}))
 
 FALLBACK_RESPONSE = {
     "status": "unverified",
@@ -554,9 +1054,25 @@ def generate_response(
 
     record, score = match_result
 
-    if language == "Kannada (ಕನ್ನಡ)" and record.get("summary_kn"):
+    lang_code_map = {
+        "Kannada (ಕನ್ನಡ)": "kn",
+        "Hindi (हिंदी)": "hi",
+        "Tamil (தமிழ்)": "ta",
+        "Telugu (తెలుగు)": "te",
+        "Marathi (मराठी)": "mr",
+        "Bengali (বাংলা)": "bn",
+        "Gujarati (ગુજરાતી)": "gu",
+        "English": "en"
+    }
+    lang_code = lang_code_map.get(language, "en")
+    rec_id = record.get("id")
+    loc_entry = LOCALIZED_SUMMARIES.get(rec_id, {})
+
+    if lang_code in loc_entry:
+        explanation = loc_entry[lang_code]
+    elif lang_code == "kn" and record.get("summary_kn"):
         explanation = record.get("summary_kn")
-    elif language == "Hindi (हिंदी)" and record.get("summary_hi"):
+    elif lang_code == "hi" and record.get("summary_hi"):
         explanation = record.get("summary_hi")
     else:
         explanation = record.get("summary")

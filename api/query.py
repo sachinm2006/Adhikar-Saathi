@@ -1,11 +1,8 @@
 """
 Adhikar Saathi (अधिकार साथी) - Vercel Serverless Function Entrypoint (query)
 Direct endpoint for citizen rights inquiries.
+Republic of India • National Statutory Guidance & Legal Literacy Platform
 Motto: "Know your rights. Find your next step."
-
-Academic Context:
-RV Institute of Technology and Management (RVITM), Bengaluru
-Department of Electronics and Communication Engineering (ECE)
 """
 
 import os

@@ -2,9 +2,9 @@
 ### *“Know your rights. Find your next step.”*
 
 **Project Title:** Know Your Rights: An AI-Powered Human Rights & Legal Support Guide  
-**Academic Context:** Community Project Presentation, Semester III  
+**Context:** National Statutory Guidance & Legal Literacy Platform  
 **Department:** Electronics and Communication Engineering (ECE)  
-**Institution:** RV Institute of Technology and Management (RVITM), Bengaluru  
+**Jurisdiction:** Republic of India (All 28 States & 8 Union Territories)  
 
 ---
 
@@ -169,12 +169,12 @@ flowchart LR
 * **Phase 3 (Model Selection & Integration):**
   - [ ] Integrate Gemini Flash API using `google-genai` / `google-generativeai` with strict grounding prompts.
 * **Phase 4 (Final Presentation & Report):**
-  - [ ] Prepare slide deck using RVITM ECE template.
+  - [ ] Prepare slide deck using National Civic System format.
   - [ ] Document project report and live demonstration recording.
 
 ---
 
-## 8. Presentation Slide Deck Structure (Aligned with RVITM ECE Format)
+## 8. Presentation Slide Deck Structure (Aligned with Public System Architecture)
 
 1. **Title Slide:**
    * Project Title: *Know Your Rights: An AI-Powered Human Rights & Legal Support Guide*

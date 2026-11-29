@@ -1,10 +1,7 @@
 """
 Adhikar Saathi (अधिकार साथी) - Web Application & Vercel WSGI Entrypoint
+Republic of India • National Statutory Guidance & Legal Literacy Platform
 Motto: "Know your rights. Find your next step."
-
-Academic Context:
-RV Institute of Technology and Management (RVITM), Bengaluru
-Department of Electronics and Communication Engineering (ECE)
 """
 
 import os
@@ -17,6 +14,8 @@ from adhikar_core import (
     MYTHS_DATA,
     QUIZ_ROUNDS,
     QUIZ_QUESTIONS,
+    NATIONAL_LEGAL_AID_DIRECTORY,
+    PAN_INDIA_STATES,
     KARNATAKA_DLSA_LOCATIONS,
     FALLBACK_RESPONSE
 )
@@ -70,7 +69,8 @@ def home():
         myths=MYTHS_DATA,
         quiz_rounds=QUIZ_ROUNDS,
         quiz=QUIZ_QUESTIONS,
-        dlsa_locations=KARNATAKA_DLSA_LOCATIONS
+        dlsa_locations=NATIONAL_LEGAL_AID_DIRECTORY,
+        pan_india_states=PAN_INDIA_STATES
     )
 
 
@@ -143,8 +143,12 @@ def get_quiz():
 @app.route("/api/dlsa", methods=["GET"])
 @app.route("/api/index/api/dlsa", methods=["GET"])
 def get_dlsa():
-    """Return Karnataka DLSA locations directory."""
-    return jsonify(KARNATAKA_DLSA_LOCATIONS)
+    """Return Pan-India National Legal Aid and DLSA locations directory."""
+    return jsonify({
+        "states": PAN_INDIA_STATES,
+        "locations": NATIONAL_LEGAL_AID_DIRECTORY,
+        "total_centers": len(NATIONAL_LEGAL_AID_DIRECTORY)
+    })
 
 
 if __name__ == "__main__":
