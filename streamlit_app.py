@@ -316,4 +316,4 @@ with tab_survey:
             "Percentage (%)": [50.0, 43.8, 29.2, 20.8]
         })
         st.dataframe(format_data, hide_index=True, use_container_width=True)
-        st.metric(label="Citizens who voted YES for simple guide", value="87.5%", delta="42 out of 48 responses")
+        st.metric(label="Citizens who voted YES for simple guide", value="87.5%")
