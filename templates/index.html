@@ -104,8 +104,8 @@
             min-width: 0;
         }
 
-        /* Unified High-Compatibility Select Inputs (Guaranteed Uniform 42px Height) */
-        .form-select, select.form-select, .form-select.form-select-sm {
+        /* Unified High-Compatibility Select Inputs (Guaranteed Uniform 42px Height & Clean Chevron) */
+        select, .form-select, select.form-select, .form-select.form-select-sm {
             height: 42px !important;
             min-height: 42px !important;
             max-height: 42px !important;
@@ -114,13 +114,20 @@
             border: 1.5px solid #CBD5E1 !important;
             border-radius: 10px !important;
             background-color: #FFFFFF !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23475569' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 0.85rem center !important;
+            background-size: 13px 9px !important;
             transition: all 0.2s ease !important;
             box-shadow: 0 1px 2px rgba(0,0,0,0.02) !important;
         }
         select::-ms-expand {
             display: none !important;
         }
-        .form-select:focus, select.form-select:focus {
+        select:focus, .form-select:focus, select.form-select:focus {
             border-color: var(--brand-blue) !important;
             box-shadow: 0 0 0 3px rgba(37,99,235,0.15) !important;
             background-color: #FFFFFF !important;
@@ -261,34 +268,35 @@
         .desktop-nav {
             width: 100%;
         }
-        @media (min-width: 992px) {
-            .desktop-nav {
-                display: flex !important;
-                justify-content: space-between;
-            }
-            .desktop-nav .nav-item {
-                flex: 1 1 0px;
-                text-align: center;
-            }
-            .desktop-nav .nav-link {
-                width: 100%;
-                justify-content: center;
-                padding: 9px 8px !important;
-                font-size: 0.82rem !important;
-            }
-        }
         .desktop-nav .nav-link {
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: #475569;
-            padding: 9px 14px;
+            padding: 9px 10px;
             white-space: nowrap;
             border: none;
             border-radius: 10px;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
+        }
+        @media (min-width: 992px) {
+            .desktop-nav {
+                display: flex !important;
+                justify-content: space-between !important;
+            }
+            .desktop-nav .nav-item {
+                flex: 1 1 0px !important;
+                text-align: center;
+            }
+            .desktop-nav .nav-link {
+                width: 100% !important;
+                justify-content: center !important;
+                padding: 9px 6px !important;
+                font-size: 0.81rem !important;
+            }
         }
 
         .desktop-nav .nav-link:hover {
@@ -756,7 +764,7 @@
             <span class="d-sm-none text-wrap text-center" style="font-size: 0.70rem; line-height: 1.25;">National Citizen Statutory Guidance Platform • Republic of India</span>
         </div>
         <div class="d-none d-sm-block text-truncate">
-            <span>Uniform Statutory Guidance Across India • 100% Free Public Access</span>
+            <span>28 States & UTs Covered • 100% Free Access</span>
         </div>
     </div>
 </div>
@@ -798,32 +806,32 @@
     <ul class="nav desktop-nav mb-4" id="adhikarDesktopTabs" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active" id="desk-ask-tab" data-bs-toggle="tab" data-bs-target="#ask-content" type="button" role="tab" onclick="syncTab('ask')">
-                <i class="bi bi-compass-fill me-1"></i> Citizen Rights Navigator
+                <i class="bi bi-compass-fill me-1"></i> Rights Guide
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-myths-tab" data-bs-toggle="tab" data-bs-target="#myths-content" type="button" role="tab" onclick="syncTab('myths')">
-                <i class="bi bi-shield-shaded me-1"></i> Statutory Clarifications
+                <i class="bi bi-shield-shaded me-1"></i> Myth Busters
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-quiz-tab" data-bs-toggle="tab" data-bs-target="#quiz-content" type="button" role="tab" onclick="syncTab('quiz')">
-                <i class="bi bi-mortarboard-fill me-1"></i> Literacy Assessment <span class="badge bg-primary-subtle text-primary ms-1 px-2 py-0.5 rounded-pill small fw-bold" style="font-size: 0.68rem;">4 Rounds</span>
+                <i class="bi bi-mortarboard-fill me-1"></i> Rights IQ Quiz <span class="badge bg-primary-subtle text-primary ms-1 px-1.5 py-0.5 rounded-pill fw-bold" style="font-size: 0.68rem;">4 Rounds</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-dlsa-tab" data-bs-toggle="tab" data-bs-target="#dlsa-content" type="button" role="tab" onclick="syncTab('dlsa')">
-                <i class="bi bi-building-check me-1"></i> Legal Aid & DLSA Directory
+                <i class="bi bi-building-check me-1"></i> Legal Aid & DLSA
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-browse-tab" data-bs-toggle="tab" data-bs-target="#browse-content" type="button" role="tab" onclick="syncTab('browse')">
-                <i class="bi bi-journal-bookmark-fill me-1"></i> Statutory Repository
+                <i class="bi bi-journal-bookmark-fill me-1"></i> Statutory Library
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-survey-tab" data-bs-toggle="tab" data-bs-target="#survey-content" type="button" role="tab" onclick="syncTab('survey')">
-                <i class="bi bi-bar-chart-steps me-1"></i> Civic Survey Insights
+                <i class="bi bi-bar-chart-steps me-1"></i> Survey Insights
             </button>
         </li>
     </ul>
@@ -1872,7 +1880,9 @@ function resetQuiz() {
 let currentUtterance = null;
 function speakExplanation(text, language) {
     if (!('speechSynthesis' in window)) {
-        alert('Text-to-speech audio playback is not supported on this device/browser.');
+        console.warn('Text-to-speech audio playback is not supported on this device/browser.');
+        const btn = document.getElementById('audioBtnText');
+        if (btn) btn.innerText = 'Audio Not Supported';
         return;
     }
 
