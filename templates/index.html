@@ -81,18 +81,33 @@
             line-height: 1.35 !important;
             border: 1.5px solid #CBD5E1 !important;
             border-radius: 8px !important;
-            background-color: #FFFFFF !important;
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
-            background-repeat: no-repeat !important;
-            background-position: right 0.75rem center !important;
-            background-size: 13px 9px !important;
+            background: #FFFFFF url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat right 0.75rem center / 13px 9px !important;
             white-space: nowrap !important;
             overflow: hidden !important;
             text-overflow: ellipsis !important;
         }
+        select::-ms-expand {
+            display: none !important;
+        }
         .form-select:focus, select.form-select:focus {
             border-color: var(--brand-blue) !important;
             box-shadow: 0 0 0 3px rgba(37,99,235,0.12) !important;
+        }
+
+        /* Quiz Header Pills (100% Fit on 360px) */
+        .quiz-header-pill {
+            font-size: 0.88rem;
+            padding: 6px 14px;
+            white-space: normal;
+            text-align: center;
+            max-width: 100%;
+        }
+        @media (max-width: 576px) {
+            .quiz-header-pill {
+                font-size: 0.76rem !important;
+                padding: 4px 10px !important;
+                line-height: 1.25 !important;
+            }
         }
 
         /* Header */
@@ -498,11 +513,11 @@
             justify-content: center;
         }
 
-        /* High-Contrast Footer (100% Readable on Dark Navy) */
+        /* High-Contrast Institutional Footer (100% Readable on Dark Navy) */
         .footer-section {
             background-color: #0F172A;
-            color: #CBD5E1 !important;
-            font-size: 0.85rem;
+            color: #E2E8F0 !important;
+            font-size: 0.88rem;
             padding: 36px 0 24px;
             border-top: 3px solid var(--accent-amber);
             margin-top: 40px;
@@ -513,14 +528,14 @@
         .footer-section li,
         .footer-section .text-muted, 
         .footer-section span:not(.text-warning):not(.text-white) {
-            color: #CBD5E1 !important;
+            color: #E2E8F0 !important;
         }
         .footer-section h1, .footer-section h2, .footer-section h3, .footer-section h4, .footer-section h5, .footer-section h6,
         .footer-section .text-white, .footer-section strong, .footer-section b {
             color: #FFFFFF !important;
         }
         .footer-section .footer-subtext {
-            color: #94A3B8 !important;
+            color: #CBD5E1 !important;
         }
         .footer-section a {
             color: #38BDF8 !important;
@@ -806,10 +821,10 @@
                         <p class="text-muted small mb-0">Evaluate your practical understanding of fundamental constitutional protections, arrest procedures, court access, consumer remedies, and welfare laws.</p>
                     </div>
                     <div class="d-flex flex-wrap gap-2 align-items-center">
-                        <div id="quizScoreBadge" class="badge bg-primary fs-6 px-3 py-2 rounded-pill shadow-sm">
+                        <div id="quizScoreBadge" class="badge bg-primary quiz-header-pill rounded-pill shadow-sm">
                             Overall: 0 / 20 Answered (0 Correct)
                         </div>
-                        <span id="rankBadge" class="badge bg-dark fs-6 px-3 py-2 rounded-pill">
+                        <span id="rankBadge" class="badge bg-dark quiz-header-pill rounded-pill">
                             Rank: Citizen Explorer
                         </span>
                     </div>
@@ -1285,10 +1300,10 @@
                     <span class="fs-4 me-2 text-warning"><i class="bi bi-bank"></i></span>
                     <span class="fw-bold text-white fs-5">Adhikar Saathi</span>
                 </div>
-                <p class="small mb-2" style="color: #CBD5E1 !important; line-height: 1.6;">
+                <p class="small mb-2" style="color: #E2E8F0 !important; line-height: 1.6;">
                     National Citizen Legal Literacy & Statutory Guidance System. Built to bridge the critical gap between complex statutory language and citizen legal awareness.
                 </p>
-                <div class="small footer-subtext" style="color: #94A3B8 !important; line-height: 1.5;">
+                <div class="small footer-subtext" style="color: #CBD5E1 !important; line-height: 1.5;">
                     National Statutory Literacy & Legal Aid System<br>
                     Curated from Gazette Statutes of the Republic of India • Verified against India Code, NALSA & NHRC
                 </div>
@@ -1304,12 +1319,12 @@
             </div>
             <div class="col-12 col-sm-6 col-md-4">
                 <div class="fw-bold text-white small mb-2 text-uppercase tracking-wider">Public Legal Disclaimer</div>
-                <p class="small mb-0" style="color: #CBD5E1 !important; line-height: 1.6;">
+                <p class="small mb-0" style="color: #E2E8F0 !important; line-height: 1.6;">
                     Adhikar Saathi provides verified statutory information and procedural navigation for educational and literacy purposes. It does not constitute formal attorney-client counsel. For active legal proceedings, consult a licensed advocate or visit your local District Legal Services Authority.
                 </p>
             </div>
         </div>
-        <div class="border-top border-secondary pt-3 text-center small footer-subtext" style="color: #94A3B8 !important;">
+        <div class="border-top border-secondary pt-3 text-center small footer-subtext" style="color: #CBD5E1 !important;">
             Adhikar Saathi • National Citizen Statutory Guidance & Legal Literacy Platform • Republic of India
         </div>
     </div>
@@ -1553,7 +1568,7 @@ function selectAnswer(questionId, selectedIdx, correctIdx, explanation, round) {
 
     const rank = getRank(totalCorrectScore);
     const rankBadge = document.getElementById('rankBadge');
-    rankBadge.className = `badge ${rank.badgeClass} fs-6 px-3 py-2 rounded-pill`;
+    rankBadge.className = `badge ${rank.badgeClass} quiz-header-pill rounded-pill`;
     rankBadge.innerText = `Rank: ${rank.title}`;
 
     // Check if entire assessment (all 20 questions) is completed
@@ -1626,7 +1641,7 @@ function resetQuiz() {
     document.getElementById('quizScoreBadge').innerText = `Overall: 0 / ${totalQuestions} Answered (0 Correct)`;
     
     const rankBadge = document.getElementById('rankBadge');
-    rankBadge.className = 'badge bg-dark fs-6 px-3 py-2 rounded-pill';
+    rankBadge.className = 'badge bg-dark quiz-header-pill rounded-pill';
     rankBadge.innerText = 'Rank: Citizen Explorer';
 
     document.getElementById('quizCompletionCard').classList.add('d-none');
@@ -1871,13 +1886,13 @@ function localStatutorySearch(query, category, language) {
     };
 }
 
-// Search Query Handler
-async // Initialize DLSA state filtering on script execution
+// Initialize DLSA state filtering on script execution
 if (typeof filterDistrictsByState === 'function') {
     filterDistrictsByState();
 }
 
-function submitQuery() {
+// Search Query Handler
+async function submitQuery() {
     const inputEl = document.getElementById('userQuery');
     const query = inputEl ? inputEl.value.trim() : '';
     if (!query) {
