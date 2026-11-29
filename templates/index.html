@@ -359,6 +359,35 @@
             color: #991B1B !important;
         }
 
+        /* Quiz Rounds UI Styling */
+        .quiz-round-btn {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            flex: 1 1 0;
+            min-width: 175px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .quiz-round-btn:hover {
+            border-color: #93C5FD;
+            background: #F8FAFC;
+        }
+        .quiz-round-btn.active {
+            border-color: var(--brand-blue) !important;
+            background: #EFF6FF !important;
+            box-shadow: 0 2px 6px rgba(37,99,235,0.1) !important;
+        }
+        .quiz-round-badge {
+            font-size: 0.70rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
         /* Touch-Friendly Input */
         .search-input-box {
             font-size: 0.98rem;
@@ -700,29 +729,97 @@
             </div>
         </div>
 
-        <!-- ================= TAB 3: LITERACY ASSESSMENT ================= -->
+        <!-- ================= TAB 3: LITERACY ASSESSMENT (MULTI-ROUND) ================= -->
         <div class="tab-pane fade" id="quiz-content" role="tabpanel">
             <div class="pro-card p-3 p-md-4 mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                
+                <!-- Assessment Main Header -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 gap-2">
                     <div>
-                        <h5 class="fw-bold mb-0">Citizen Legal Rights Literacy Assessment</h5>
-                        <p class="text-muted small mb-0">Evaluate your practical understanding of fundamental constitutional protections, arrest procedures, and consumer remedies.</p>
+                        <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill small fw-bold">
+                                <i class="bi bi-layers-fill me-1"></i> 4 Thematic Evaluation Rounds
+                            </span>
+                            <span class="badge bg-light text-dark border px-2 py-1 rounded-pill small fw-semibold">
+                                <i class="bi bi-patch-question-fill text-warning me-1"></i> 20 Verified Statutory Questions
+                            </span>
+                        </div>
+                        <h4 class="fw-bold mb-1 text-dark">Citizen Legal Rights Literacy Assessment</h4>
+                        <p class="text-muted small mb-0">Evaluate your practical understanding of fundamental constitutional protections, arrest procedures, court access, consumer remedies, and welfare laws.</p>
                     </div>
-                    <div id="quizScoreBadge" class="badge bg-primary fs-6 px-3 py-2 rounded-pill">Progress: 0 / 5 Answered</div>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <div id="quizScoreBadge" class="badge bg-primary fs-6 px-3 py-2 rounded-pill shadow-sm">
+                            Overall: 0 / 20 Answered (0 Correct)
+                        </div>
+                        <span id="rankBadge" class="badge bg-dark fs-6 px-3 py-2 rounded-pill">
+                            Rank: Citizen Explorer
+                        </span>
+                    </div>
                 </div>
 
+                <!-- Cumulative Assessment Progress Bar -->
+                <div class="mb-3 p-2 bg-light rounded-3 border">
+                    <div class="d-flex justify-content-between small text-muted mb-1">
+                        <span><i class="bi bi-bar-chart-fill text-primary me-1"></i> Cumulative Assessment Progress</span>
+                        <span id="overallProgressText" class="fw-semibold text-dark">0 of 20 Questions Completed</span>
+                    </div>
+                    <div class="progress" style="height: 10px; border-radius: 6px;">
+                        <div id="overallProgressBar" class="progress-bar bg-success progress-bar-striped" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- 4 Thematic Rounds Selector Pills -->
+                <div class="mb-2">
+                    <label class="small fw-semibold text-muted text-uppercase tracking-wider">Select Assessment Round:</label>
+                </div>
+                <div class="d-flex gap-2 overflow-x-auto pb-2 mb-3 chips-scroll-container" id="roundsSelectorContainer">
+                    {% for r in quiz_rounds %}
+                    <button type="button" class="quiz-round-btn {% if loop.first %}active{% endif %}" id="roundTabBtn{{ r.id }}" onclick="switchQuizRound({{ r.id }})">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="quiz-round-badge text-primary">{{ r.badge }}</span>
+                            <span class="badge bg-light text-muted border small rounded-pill" id="roundStatusBadge{{ r.id }}">0 / 5</span>
+                        </div>
+                        <div class="fw-bold text-dark small text-truncate">
+                            <i class="bi {{ r.icon }} me-1 text-primary"></i> {{ r.short_title }}
+                        </div>
+                    </button>
+                    {% endfor %}
+                </div>
+
+                <!-- Active Round Information Banner -->
+                <div class="p-3 bg-light rounded-3 border mb-3" id="activeRoundBanner">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <span class="badge bg-primary text-white fw-bold me-2" id="currentRoundBadge">Round 1</span>
+                            <strong class="text-dark fs-6" id="currentRoundTitle">{{ quiz_rounds[0].title }}</strong>
+                            <div class="small text-muted mt-1" id="currentRoundDesc">{{ quiz_rounds[0].description }}</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="small fw-semibold text-muted">Round Score:</div>
+                            <span class="h5 fw-bold text-primary mb-0" id="currentRoundScore">0 / 5 Correct</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questions Container (All 20 Questions, Filtered by Round) -->
                 <div id="quizContainer">
                     {% for q in quiz %}
-                    <div class="card p-3 mb-3 border rounded-3 bg-white" id="questionCard{{ q.id }}">
+                    <div class="card p-3 mb-3 border rounded-3 bg-white quiz-question-card" id="questionCard{{ q.id }}" data-round="{{ q.round }}" style="{% if q.round != 1 %}display: none;{% endif %}">
                         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-1 mb-2">
-                            <span class="badge bg-light text-dark border small fw-semibold">Question {{ q.id }} of 5</span>
-                            <span class="text-muted small">Reference: {{ q.legal_basis }}</span>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle small fw-bold">Question {{ loop.index }} of 20</span>
+                                <span class="badge bg-light text-secondary border small">Round {{ q.round }}</span>
+                            </div>
+                            <span class="text-muted small"><i class="bi bi-book-half me-1"></i>Reference: <strong>{{ q.legal_basis }}</strong></span>
                         </div>
-                        <h6 class="fw-bold mb-3 text-dark">{{ q.question }}</h6>
+                        <h6 class="fw-bold mb-3 text-dark lh-base">{{ q.question }}</h6>
                         <div class="options-group" id="optionsGroup{{ q.id }}">
                             {% for opt in q.options %}
-                            <div class="quiz-option" onclick="selectAnswer('{{ q.id }}', '{{ loop.index0 }}', '{{ q.correct }}', '{{ q.explanation | escape }}')">
-                                {{ opt }}
+                            <div class="quiz-option" onclick="selectAnswer({{ q.id }}, {{ loop.index0 }}, {{ q.correct }}, '{{ q.explanation | escape }}', {{ q.round }})">
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-light text-dark border me-2 flex-shrink-0" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;">{{ ['A', 'B', 'C', 'D'][loop.index0] }}</span>
+                                    <span>{{ opt }}</span>
+                                </div>
                             </div>
                             {% endfor %}
                         </div>
@@ -731,19 +828,60 @@
                     {% endfor %}
                 </div>
 
-                <div id="quizCompletionCard" class="card p-4 text-center border-0 shadow-sm rounded-3 bg-light d-none">
-                    <h5 class="fw-bold text-primary mb-2">Assessment Completed</h5>
-                    <div class="h3 fw-bold my-2 text-dark" id="finalScoreText">Score: 5 / 5</div>
-                    <p class="text-muted small mb-3" id="finalScoreMsg">You demonstrate commendable awareness of constitutional and statutory citizen rights.</p>
-                    <div class="d-flex justify-content-center gap-2">
+                <!-- Round Navigation Controls (Previous / Next Round) -->
+                <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded-3 border mt-3 flex-wrap gap-2" id="roundNavFooter">
+                    <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="prevRoundBtn" onclick="navigateRound(-1)" disabled>
+                        <i class="bi bi-arrow-left me-1"></i> Previous Round
+                    </button>
+                    <div class="small fw-semibold text-muted" id="roundNavIndicator">Round 1 of 4: Police & Constitutional Safeguards</div>
+                    <button type="button" class="btn btn-primary btn-sm px-3" id="nextRoundBtn" onclick="navigateRound(1)">
+                        Next Round <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </div>
+
+                <!-- Comprehensive Completion Card -->
+                <div id="quizCompletionCard" class="card p-4 text-center border-0 shadow-sm rounded-3 bg-light mt-3 d-none">
+                    <div class="mb-2">
+                        <i class="bi bi-award-fill text-warning fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold text-primary mb-1">National Rights Literacy Assessment Completed</h4>
+                    <div class="h3 fw-bold my-2 text-dark" id="finalScoreText">Final Evaluation: 20 / 20 (100%)</div>
+                    <div class="mb-3">
+                        <span class="badge bg-success fs-6 px-3 py-2 rounded-pill" id="finalRankBadge">Rank: Master Citizen Rights Champion</span>
+                    </div>
+                    <p class="text-muted small mb-3 mx-auto" style="max-width: 650px;" id="finalScoreMsg">
+                        You have comprehensively mastered all 4 assessment rounds spanning police custody procedures, legal aid entitlements, digital fraud protections, and social welfare statutes.
+                    </p>
+                    
+                    <!-- Round-by-Round Breakdown Table -->
+                    <div class="table-responsive mb-3 mx-auto" style="max-width: 520px;">
+                        <table class="table table-bordered table-sm small bg-white text-start shadow-sm rounded-2 overflow-hidden">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Assessment Round</th>
+                                    <th class="text-center">Score</th>
+                                    <th class="text-center">Evaluation</th>
+                                </tr>
+                            </thead>
+                            <tbody id="roundBreakdownBody">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
                         <button class="btn btn-whatsapp fw-semibold px-4" onclick="shareQuizScore()">
-                            <i class="bi bi-whatsapp me-1"></i> Share Assessment Result
+                            <i class="bi bi-whatsapp me-1"></i> Share Score & Badge
                         </button>
-                        <button class="btn btn-outline-secondary" onclick="resetQuiz()">
+                        <button class="btn btn-outline-primary px-3" onclick="reviewAllAnswers()">
+                            <i class="bi bi-journal-text me-1"></i> Review All 20 Statutory Citations
+                        </button>
+                        <button class="btn btn-outline-secondary px-3" onclick="resetQuiz()">
                             <i class="bi bi-arrow-counterclockwise me-1"></i> Retake Assessment
                         </button>
                     </div>
                 </div>
+
             </div>
         </div>
 
@@ -1102,6 +1240,8 @@
 <script>
 const dlsaData = {{ dlsa_locations | tojson }};
 const statutoryTopics = {{ topics | tojson }};
+const quizRoundsData = {{ quiz_rounds | tojson }};
+const quizQuestionsData = {{ quiz | tojson }};
 
 // Tab Switching & Sync
 function syncTab(target) {
@@ -1161,22 +1301,80 @@ function updateDistrictInfo() {
     document.getElementById('dlsaMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.maps_query)}`;
 }
 
-// Rights Literacy Assessment Logic
-let userScore = 0;
-let answeredQuestions = new Set();
-const totalQuestions = 5;
+// Multi-Round Rights Literacy Assessment Engine
+let currentRound = 1;
+const totalRounds = 4;
+const totalQuestions = 20;
+const questionsPerRound = 5;
 
-function selectAnswer(questionId, selectedIdx, correctIdx, explanation) {
-    if (answeredQuestions.has(questionId)) return;
-    answeredQuestions.add(questionId);
+let roundScores = {1: 0, 2: 0, 3: 0, 4: 0};
+let roundAnswered = {1: 0, 2: 0, 3: 0, 4: 0};
+let userAnswers = {}; // questionId -> { selectedIdx, isCorrect, round }
 
+function getRank(score) {
+    if (score >= 18) return { title: "Master Citizen Rights Champion", badgeClass: "bg-success text-white" };
+    if (score >= 14) return { title: "Statutory Knowledge Advocate", badgeClass: "bg-primary text-white" };
+    if (score >= 9) return { title: "Civic Rights Practitioner", badgeClass: "bg-info text-dark" };
+    return { title: "Citizen Rights Explorer", badgeClass: "bg-dark text-white" };
+}
+
+function switchQuizRound(roundId) {
+    currentRound = roundId;
+    
+    // Update active state on round tab buttons
+    for (let r = 1; r <= totalRounds; r++) {
+        const btn = document.getElementById(`roundTabBtn${r}`);
+        if (btn) btn.classList.toggle('active', r === roundId);
+    }
+
+    // Update banner metadata
+    const rData = (quizRoundsData && quizRoundsData.find(r => r.id === roundId)) || (quizRoundsData && quizRoundsData[roundId - 1]);
+    if (rData) {
+        document.getElementById('currentRoundBadge').innerText = rData.badge;
+        document.getElementById('currentRoundTitle').innerText = rData.title;
+        document.getElementById('currentRoundDesc').innerText = rData.description;
+    }
+    document.getElementById('currentRoundScore').innerText = `${roundScores[roundId] || 0} / ${questionsPerRound} Correct`;
+
+    // Filter question cards to display only active round questions
+    const cards = document.querySelectorAll('.quiz-question-card');
+    cards.forEach(card => {
+        const cRound = parseInt(card.getAttribute('data-round'));
+        card.style.display = (cRound === roundId) ? 'block' : 'none';
+    });
+
+    // Update round nav footer buttons
+    document.getElementById('prevRoundBtn').disabled = (roundId === 1);
+    document.getElementById('nextRoundBtn').disabled = (roundId === totalRounds);
+    document.getElementById('roundNavIndicator').innerText = `Round ${roundId} of ${totalRounds}: ${rData ? rData.title : ''}`;
+}
+
+function navigateRound(delta) {
+    const targetRound = currentRound + delta;
+    if (targetRound >= 1 && targetRound <= totalRounds) {
+        switchQuizRound(targetRound);
+        const banner = document.getElementById('activeRoundBanner');
+        if (banner) banner.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    }
+}
+
+function selectAnswer(questionId, selectedIdx, correctIdx, explanation, round) {
+    if (userAnswers[questionId] !== undefined) return;
+
+    const isCorrect = parseInt(selectedIdx) === parseInt(correctIdx);
+    userAnswers[questionId] = { selectedIdx, isCorrect, round };
+
+    roundAnswered[round] = (roundAnswered[round] || 0) + 1;
+    if (isCorrect) {
+        roundScores[round] = (roundScores[round] || 0) + 1;
+    }
+
+    // Highlight options & feedback
     const group = document.getElementById(`optionsGroup${questionId}`);
     const options = group.getElementsByClassName('quiz-option');
     const feedback = document.getElementById(`feedback${questionId}`);
 
-    const isCorrect = parseInt(selectedIdx) === parseInt(correctIdx);
     if (isCorrect) {
-        userScore++;
         options[selectedIdx].classList.add('correct');
         feedback.className = 'quiz-feedback mt-2 p-3 rounded-3 small bg-success-subtle text-success border border-success d-block';
         feedback.innerHTML = `<strong><i class="bi bi-check-circle-fill me-1"></i> Correct:</strong> ${explanation}`;
@@ -1187,40 +1385,134 @@ function selectAnswer(questionId, selectedIdx, correctIdx, explanation) {
         feedback.innerHTML = `<strong><i class="bi bi-x-circle-fill me-1"></i> Incorrect:</strong> ${explanation}`;
     }
 
-    document.getElementById('quizScoreBadge').innerText = `Progress: ${answeredQuestions.size} / ${totalQuestions} Answered (${userScore} Correct)`;
+    // Update Round Tab Badge
+    const roundBtnBadge = document.getElementById(`roundStatusBadge${round}`);
+    if (roundBtnBadge) {
+        const isFinished = roundAnswered[round] === questionsPerRound;
+        roundBtnBadge.innerText = isFinished ? `✓ ${roundScores[round]}/${questionsPerRound}` : `${roundAnswered[round]}/${questionsPerRound}`;
+        if (isFinished) {
+            roundBtnBadge.className = 'badge bg-success text-white small rounded-pill';
+        }
+    }
 
-    if (answeredQuestions.size === totalQuestions) {
-        document.getElementById('quizCompletionCard').classList.remove('d-none');
-        document.getElementById('finalScoreText').innerText = `Evaluation: ${userScore} / ${totalQuestions} Correct (${(userScore/totalQuestions*100).toFixed(0)}%)`;
-        let msg = "Assessment complete. Keep referencing the statutory compendium to understand your legal rights.";
-        if (userScore === 5) msg = "Exemplary Citizen Legal Literacy. You demonstrate comprehensive understanding of fundamental constitutional protections.";
-        else if (userScore >= 3) msg = "Strong Legal Awareness. You have a solid grasp of core procedural rights and citizen helplines.";
-        document.getElementById('finalScoreMsg').innerText = msg;
+    // Update Current Round Banner score
+    if (round === currentRound) {
+        document.getElementById('currentRoundScore').innerText = `${roundScores[round]} / ${questionsPerRound} Correct`;
+    }
+
+    // Calculate totals across all 4 rounds
+    const totalAnsweredCount = Object.keys(userAnswers).length;
+    const totalCorrectScore = Object.values(userAnswers).filter(a => a.isCorrect).length;
+    const pct = Math.round((totalAnsweredCount / totalQuestions) * 100);
+
+    // Update Cumulative Progress Bar & Overall Badges
+    document.getElementById('overallProgressBar').style.width = `${pct}%`;
+    document.getElementById('overallProgressText').innerText = `${totalAnsweredCount} of ${totalQuestions} Questions Completed (${pct}%)`;
+    document.getElementById('quizScoreBadge').innerText = `Overall: ${totalAnsweredCount} / ${totalQuestions} Answered (${totalCorrectScore} Correct)`;
+
+    const rank = getRank(totalCorrectScore);
+    const rankBadge = document.getElementById('rankBadge');
+    rankBadge.className = `badge ${rank.badgeClass} fs-6 px-3 py-2 rounded-pill`;
+    rankBadge.innerText = `Rank: ${rank.title}`;
+
+    // Check if entire assessment (all 20 questions) is completed
+    if (totalAnsweredCount === totalQuestions) {
+        showFinalCompletionCard(totalCorrectScore);
     }
 }
 
+function showFinalCompletionCard(totalCorrect) {
+    const card = document.getElementById('quizCompletionCard');
+    card.classList.remove('d-none');
+    
+    const pct = Math.round((totalCorrect / totalQuestions) * 100);
+    document.getElementById('finalScoreText').innerText = `Final Evaluation: ${totalCorrect} / ${totalQuestions} Correct (${pct}%)`;
+
+    const rank = getRank(totalCorrect);
+    const fRankBadge = document.getElementById('finalRankBadge');
+    fRankBadge.className = `badge ${rank.badgeClass} fs-6 px-3 py-2 rounded-pill`;
+    fRankBadge.innerText = `Rank: ${rank.title}`;
+
+    let msg = `You completed all 4 rounds of the National Citizen Rights Assessment. `;
+    if (totalCorrect >= 18) {
+        msg += "Exceptional legal literacy! You demonstrate comprehensive understanding of constitutional safeguards, arrest protocols, free legal aid, cyber fraud protection, and welfare statutes.";
+    } else if (totalCorrect >= 14) {
+        msg += "Commendable legal awareness. You have a strong grasp of fundamental statutory protections and citizen grievance redressal mechanisms.";
+    } else {
+        msg += "Good foundational effort. Review the official statutory compendium and legal citations below to further strengthen your citizen rights knowledge.";
+    }
+    document.getElementById('finalScoreMsg').innerText = msg;
+
+    // Populate Round Breakdown Table
+    const tbody = document.getElementById('roundBreakdownBody');
+    if (tbody && quizRoundsData) {
+        tbody.innerHTML = quizRoundsData.map(r => {
+            const sc = roundScores[r.id] || 0;
+            const statusLabel = sc >= 4 ? '<span class="text-success fw-bold"><i class="bi bi-patch-check-fill me-1"></i>Distinction</span>' : (sc >= 3 ? '<span class="text-primary fw-bold"><i class="bi bi-check-circle me-1"></i>Proficient</span>' : '<span class="text-warning fw-bold"><i class="bi bi-info-circle me-1"></i>Needs Review</span>');
+            return `
+                <tr>
+                    <td><strong>${r.badge}:</strong> ${r.title}</td>
+                    <td class="text-center fw-bold">${sc} / 5</td>
+                    <td class="text-center">${statusLabel}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    card.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+
+function reviewAllAnswers() {
+    const cards = document.querySelectorAll('.quiz-question-card');
+    cards.forEach(card => card.style.display = 'block');
+    document.getElementById('quizContainer').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
 function shareQuizScore() {
-    const text = `I evaluated my citizen rights literacy on *Adhikar Saathi* and scored *${userScore}/${totalQuestions}*! ⚖️\nVerify your knowledge of citizen protections: ${window.location.origin}`;
+    const totalCorrect = Object.values(userAnswers).filter(a => a.isCorrect).length;
+    const rank = getRank(totalCorrect);
+    const text = `*Adhikar Saathi | Citizen Legal Rights Assessment* ⚖️\n\n🏆 *Final Rank:* ${rank.title}\n📊 *Overall Score:* ${totalCorrect}/20 (${Math.round(totalCorrect/20*100)}%)\n\n• Round 1 (Police & Constitution): ${roundScores[1] || 0}/5\n• Round 2 (Legal Aid & Courts): ${roundScores[2] || 0}/5\n• Round 3 (Cyber & Consumer Rights): ${roundScores[3] || 0}/5\n• Round 4 (Women & Social Welfare): ${roundScores[4] || 0}/5\n\nEvaluate your citizen rights knowledge on Adhikar Saathi: ${window.location.origin}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
 }
 
 function resetQuiz() {
-    userScore = 0;
-    answeredQuestions.clear();
-    document.getElementById('quizScoreBadge').innerText = `Progress: 0 / ${totalQuestions} Answered`;
-    document.getElementById('quizCompletionCard').classList.add('d-none');
+    userAnswers = {};
+    roundScores = {1: 0, 2: 0, 3: 0, 4: 0};
+    roundAnswered = {1: 0, 2: 0, 3: 0, 4: 0};
     
-    for (let i = 1; i <= totalQuestions; i++) {
-        const group = document.getElementById(`optionsGroup${i}`);
+    document.getElementById('overallProgressBar').style.width = '0%';
+    document.getElementById('overallProgressText').innerText = `0 of ${totalQuestions} Questions Completed (0%)`;
+    document.getElementById('quizScoreBadge').innerText = `Overall: 0 / ${totalQuestions} Answered (0 Correct)`;
+    
+    const rankBadge = document.getElementById('rankBadge');
+    rankBadge.className = 'badge bg-dark fs-6 px-3 py-2 rounded-pill';
+    rankBadge.innerText = 'Rank: Citizen Explorer';
+
+    document.getElementById('quizCompletionCard').classList.add('d-none');
+
+    for (let r = 1; r <= totalRounds; r++) {
+        const b = document.getElementById(`roundStatusBadge${r}`);
+        if (b) {
+            b.innerText = `0 / 5`;
+            b.className = 'badge bg-light text-muted border small rounded-pill';
+        }
+    }
+
+    const cards = document.querySelectorAll('.quiz-question-card');
+    cards.forEach(card => {
+        const qId = card.id.replace('questionCard', '');
+        const group = document.getElementById(`optionsGroup${qId}`);
         if (group) {
             const options = group.getElementsByClassName('quiz-option');
             for (let opt of options) {
                 opt.classList.remove('correct', 'incorrect');
             }
         }
-        const feedback = document.getElementById(`feedback${i}`);
-        if (feedback) feedback.classList.add('d-none');
-    }
+        const feedback = document.getElementById(`feedback${qId}`);
+        if (feedback) feedback.className = 'quiz-feedback mt-2 d-none p-3 rounded-3 small';
+    });
+
+    switchQuizRound(1);
 }
 
 // Voice Read-Aloud (Text-to-Speech)

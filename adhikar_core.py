@@ -92,47 +92,305 @@ MYTHS_DATA = [
     }
 ]
 
-# Verified Legal Literacy Quiz
-QUIZ_QUESTIONS = [
+# Verified Legal Literacy Quiz Rounds Metadata
+QUIZ_ROUNDS = [
     {
         "id": 1,
+        "title": "Police & Constitutional Safeguards",
+        "short_title": "Police & Constitution",
+        "description": "Fundamental constitutional rights under Articles 20-22, arrest memo procedures, zero FIR, and custody protections.",
+        "icon": "bi-shield-shaded",
+        "badge": "Round 1"
+    },
+    {
+        "id": 2,
+        "title": "Free Legal Aid & Court Access",
+        "short_title": "Legal Aid & Courts",
+        "description": "NALSA statutory eligibility, Lok Adalat settlement finality, RTI emergency timelines, and indigent court filing.",
+        "icon": "bi-building-check",
+        "badge": "Round 2"
+    },
+    {
+        "id": 3,
+        "title": "Digital Security & Consumer Protections",
+        "short_title": "Cyber & Consumer",
+        "description": "National cyber fraud helpline 1930, zero bank liability rules, e-Daakhil online portal, and refund guarantees.",
+        "icon": "bi-shield-lock-fill",
+        "badge": "Round 3"
+    },
+    {
+        "id": 4,
+        "title": "Women, Child & Social Welfare Entitlements",
+        "short_title": "Women & Social Welfare",
+        "description": "Domestic violence shared residence rights, RTE 25% admission quota, maternity leave, and POCSO reporting duties.",
+        "icon": "bi-people-fill",
+        "badge": "Round 4"
+    }
+]
+
+# Verified Legal Literacy Assessment Questions (4 Thematic Rounds, 20 Verified Statutory Questions)
+QUIZ_QUESTIONS = [
+    # ---------- ROUND 1: POLICE & CONSTITUTIONAL SAFEGUARDS ----------
+    {
+        "id": 1,
+        "round": 1,
         "question": "Under Indian law, within how many hours must an arrested individual be produced before a Judicial Magistrate?",
         "options": ["12 Hours", "24 Hours (excluding travel time)", "48 Hours", "72 Hours"],
         "correct": 1,
         "explanation": "Article 22(2) of the Constitution and Section 57 of BNSS/CrPC mandate production before the nearest magistrate within 24 hours.",
-        "legal_basis": "Constitution of India, Article 22(2)"
+        "legal_basis": "Constitution of India, Article 22(2) & BNSS Section 57"
     },
     {
         "id": 2,
+        "round": 1,
+        "question": "Can a woman be arrested by police between sunset and sunrise in ordinary circumstances?",
+        "options": [
+            "Yes, at any time of night without special permission",
+            "No, except in exceptional circumstances with prior written permission of a Judicial Magistrate",
+            "Only if female constables are present without magistrate permission",
+            "Only on public holidays"
+        ],
+        "correct": 1,
+        "explanation": "Except in exceptional circumstances, no woman can be arrested between sunset and sunrise without prior written permission of a Judicial Magistrate.",
+        "legal_basis": "Code of Criminal Procedure Section 46(4) / BNSS Section 43(5)"
+    },
+    {
+        "id": 3,
+        "round": 1,
+        "question": "What is an 'Arrest Memo' that police officers are statutorily required to prepare during an arrest?",
+        "options": [
+            "An informal internal police diary note",
+            "A mandatory formal document countersigned by at least one witness/family member and the arrested person",
+            "A cash bail bond deposited in court",
+            "A public media press release"
+        ],
+        "correct": 1,
+        "explanation": "Under the Supreme Court D.K. Basu guidelines, police must prepare an arrest memo specifying time and date, countersigned by a witness and the arrestee.",
+        "legal_basis": "Supreme Court of India (D.K. Basu v. State of West Bengal) & BNSS Section 47"
+    },
+    {
+        "id": 4,
+        "round": 1,
+        "question": "What is a 'Zero FIR' under Indian criminal jurisprudence?",
+        "options": [
+            "An FIR with zero named accused persons",
+            "An FIR registered at any police station regardless of territorial jurisdiction, later transferred to the appropriate jurisdiction",
+            "An FIR automatically quashed by the magistrate",
+            "A private civil court petition"
+        ],
+        "correct": 1,
+        "explanation": "A Zero FIR allows a victim to register a cognizable offense at ANY police station irrespective of territorial jurisdiction to prevent delay in investigation.",
+        "legal_basis": "Ministry of Home Affairs Advisory & Supreme Court Guidelines"
+    },
+    {
+        "id": 5,
+        "round": 1,
+        "question": "Under Article 20(3) of the Indian Constitution, what fundamental protection is guaranteed to an accused individual?",
+        "options": [
+            "Right to free private hospital care",
+            "Protection against being compelled to be a witness against oneself (Right against Self-Incrimination)",
+            "Automatic permanent exemption from court appearances",
+            "Right to choose one's own trial judge"
+        ],
+        "correct": 1,
+        "explanation": "Article 20(3) establishes the fundamental protection against self-incrimination: no person accused of any offense can be compelled to be a witness against themselves.",
+        "legal_basis": "Constitution of India, Article 20(3)"
+    },
+
+    # ---------- ROUND 2: FREE LEGAL AID & COURT ACCESS ----------
+    {
+        "id": 6,
+        "round": 2,
         "question": "Who among the following qualifies for FREE legal aid counsel in court, regardless of annual income?",
-        "options": ["Corporate business executives", "All women and children", "Government officers only", "Commercial landlords"],
+        "options": [
+            "Corporate executives and company directors",
+            "All women and children",
+            "Government officers and public servants only",
+            "Commercial property landlords"
+        ],
         "correct": 1,
         "explanation": "Under Section 12(c) of the Legal Services Authorities Act 1987, all women and children in India qualify for free legal aid irrespective of their income.",
         "legal_basis": "Legal Services Authorities Act, 1987 (Section 12(c))"
     },
     {
-        "id": 3,
-        "question": "What is the national toll-free helpline number to report online financial cyber fraud within the Golden Hour?",
-        "options": ["100", "1930", "1098", "1915"],
+        "id": 7,
+        "round": 2,
+        "question": "What is the nationwide toll-free citizen helpline operated by NALSA to access 24/7 free legal assistance?",
+        "options": ["100", "15100", "1098", "1930"],
         "correct": 1,
-        "explanation": "Dialing 1930 connects directly to the Citizen Financial Cyber Fraud Reporting System to freeze defrauded funds in transit.",
-        "legal_basis": "Ministry of Home Affairs & I4C"
+        "explanation": "15100 is the official nationwide toll-free citizen helpline operated by NALSA to connect citizens with District Legal Services Authorities.",
+        "legal_basis": "National Legal Services Authority (NALSA)"
     },
     {
-        "id": 4,
-        "question": "If an RTI query concerns the 'life or liberty' of an individual, within how much time must the officer respond?",
+        "id": 8,
+        "round": 2,
+        "question": "What is the legal status of an award or settlement decree passed by a Lok Adalat?",
+        "options": [
+            "It is an interim recommendation that can be appealed in High Court",
+            "It is deemed a final decree of a Civil Court and NO appeal lies against it",
+            "It is non-binding and either party can cancel it within 10 days",
+            "It requires formal ratification from the State Governor"
+        ],
+        "correct": 1,
+        "explanation": "Under Section 21 of the LSA Act, every award of a Lok Adalat is deemed a final decree of a civil court, and no appeal lies against it in any court.",
+        "legal_basis": "Legal Services Authorities Act, 1987 (Section 21)"
+    },
+    {
+        "id": 9,
+        "round": 2,
+        "question": "If an RTI query concerns the 'life or liberty' of an individual, within what statutory timeframe must the Public Information Officer respond?",
         "options": ["30 Days", "7 Days", "48 Hours", "24 Hours"],
         "correct": 2,
         "explanation": "Section 7(1) of the RTI Act mandates that if the information sought concerns the life or liberty of a person, it must be provided within 48 hours.",
-        "legal_basis": "RTI Act, 2005 (Section 7(1))"
+        "legal_basis": "Right to Information Act, 2005 (Section 7(1))"
     },
     {
-        "id": 5,
-        "question": "What percentage of entry-level seats must private unaided schools reserve for disadvantaged children under the RTE Act?",
+        "id": 10,
+        "round": 2,
+        "question": "Can an indigent (economically distressed) citizen institute a civil court suit without paying initial court fees?",
+        "options": [
+            "No, court fees can never be waived under any circumstance",
+            "Yes, under Order 33 of the Code of Civil Procedure (Suit by Indigent Persons)",
+            "Only if approved by the State Chief Minister",
+            "Only for motor vehicle accident claims"
+        ],
+        "correct": 1,
+        "explanation": "Order 33 of CPC allows persons who do not possess sufficient means to pay prescribed court fees to institute suits as indigent persons.",
+        "legal_basis": "Code of Civil Procedure, 1908 (Order 33)"
+    },
+
+    # ---------- ROUND 3: DIGITAL SECURITY & CONSUMER RIGHTS ----------
+    {
+        "id": 11,
+        "round": 3,
+        "question": "What is the national emergency citizen helpline to report online financial cyber fraud within the crucial 'Golden Hour'?",
+        "options": ["100", "1930", "1091", "181"],
+        "correct": 1,
+        "explanation": "Dialing 1930 connects directly to the Citizen Financial Cyber Fraud Reporting System to freeze defrauded funds in transit across banking channels.",
+        "legal_basis": "Ministry of Home Affairs & Indian Cybercrime Coordination Centre (I4C)"
+    },
+    {
+        "id": 12,
+        "round": 3,
+        "question": "Under Reserve Bank of India (RBI) circulars, what is a customer's liability if an unauthorized electronic banking fraud is reported within 3 working days?",
+        "options": [
+            "100% liability of the lost amount",
+            "Zero Liability (Nil)",
+            "Fixed penalty of ₹5,000",
+            "50% liability shared with the merchant"
+        ],
+        "correct": 1,
+        "explanation": "Under RBI circular DBR.No.Leg.BC.78/2017-18, if an unauthorized electronic transaction occurs due to third-party breach and is reported within 3 days, customer liability is Zero.",
+        "legal_basis": "RBI Customer Protection Guidelines (Circular DBR.No.Leg.BC.78/2017-18)"
+    },
+    {
+        "id": 13,
+        "round": 3,
+        "question": "Under the Consumer Protection Act 2019, can a retail merchant force a consumer to accept a 'Credit Note' instead of a cash refund for defective goods?",
+        "options": [
+            "Yes, stores have an absolute right to issue only credit notes",
+            "No, consumers have a statutory right to a full monetary refund for defective goods or deficient services",
+            "Only on items purchased during festival discounts",
+            "Only if stated in fine print on the bill receipt"
+        ],
+        "correct": 1,
+        "explanation": "Under the Consumer Protection Act 2019, denying a monetary refund and forcing a consumer to accept a store credit note for defective goods is an unfair trade practice.",
+        "legal_basis": "Consumer Protection Act, 2019 (Sections 2(47) & 39)"
+    },
+    {
+        "id": 14,
+        "round": 3,
+        "question": "What is the official Government of India portal for filing consumer complaints online without physically traveling to a consumer dispute commission?",
+        "options": [
+            "e-Courts Portal",
+            "e-Daakhil (edaakhil.nic.in)",
+            "Parivahan Sewa",
+            "UMANG Legal"
+        ],
+        "correct": 1,
+        "explanation": "The e-Daakhil portal (edaakhil.nic.in) enables citizens to file consumer complaints, submit digital affidavits, and pay fees online across National, State, and District Commissions.",
+        "legal_basis": "National Consumer Disputes Redressal Commission (NCDRC)"
+    },
+    {
+        "id": 15,
+        "round": 3,
+        "question": "Under Section 66D of the Information Technology Act 2000, what is the criminal penalty for cheating by personation using computer resources (e.g. phishing, impersonation)?",
+        "options": [
+            "Imprisonment up to 3 years and fine up to ₹1 Lakh",
+            "A verbal police counseling warning only",
+            "Temporary suspension of broadband connection",
+            "Community service for 14 days"
+        ],
+        "correct": 0,
+        "explanation": "Section 66D prescribes imprisonment for a term which may extend to three years and fine up to one lakh rupees for cheating by personation using any computer resource.",
+        "legal_basis": "Information Technology Act, 2000 (Section 66D)"
+    },
+
+    # ---------- ROUND 4: WOMEN, CHILD & SOCIAL WELFARE ----------
+    {
+        "id": 16,
+        "round": 4,
+        "question": "Under the Protection of Women from Domestic Violence Act 2005 (PWDVA), does a woman have the legal right to reside in a shared household even if she holds no ownership title?",
+        "options": [
+            "No, only registered property owners have residency rights",
+            "Yes, Section 17 guarantees a statutory right to reside in the shared household regardless of title",
+            "Only if immediate in-laws execute a written consent deed",
+            "Only for 30 days following marital separation"
+        ],
+        "correct": 1,
+        "explanation": "Section 17 guarantees every woman in a domestic relationship the right to reside in the shared household, and she cannot be evicted except in accordance with procedure established by law.",
+        "legal_basis": "PWDVA, 2005 (Section 17) & Supreme Court (Satish Chander Ahuja v. Sneha Ahuja)"
+    },
+    {
+        "id": 17,
+        "round": 4,
+        "question": "Under the Right to Education (RTE) Act 2009, what percentage of entry-level seats must private unaided schools reserve for disadvantaged children?",
         "options": ["10%", "15%", "25%", "50%"],
         "correct": 2,
-        "explanation": "Section 12(1)(c) of the RTE Act 2009 requires private unaided schools to admit at least 25% children from weaker and disadvantaged groups.",
+        "explanation": "Section 12(1)(c) of the RTE Act 2009 mandates private unaided non-minority schools to admit at least 25% children belonging to weaker and disadvantaged groups in Class 1/entry level.",
         "legal_basis": "RTE Act, 2009 (Section 12(1)(c))"
+    },
+    {
+        "id": 18,
+        "round": 4,
+        "question": "Under the Maternity Benefit (Amendment) Act 2017, what is the statutory paid maternity leave entitlement for women employees for their first two surviving children?",
+        "options": [
+            "12 Weeks",
+            "16 Weeks",
+            "26 Weeks (approx. 6 months)",
+            "52 Weeks"
+        ],
+        "correct": 2,
+        "explanation": "The 2017 Amendment expanded paid maternity leave from 12 weeks to 26 weeks for women working in establishments employing 10 or more persons.",
+        "legal_basis": "Maternity Benefit (Amendment) Act, 2017 (Section 5)"
+    },
+    {
+        "id": 19,
+        "round": 4,
+        "question": "Under Section 19 of the POCSO Act 2012, is any citizen who has apprehension or knowledge that a child is being abused legally obligated to report it?",
+        "options": [
+            "Reporting is purely optional and discretionary",
+            "Yes, reporting is mandatory; failure to report is punishable under Section 21 with imprisonment up to 6 months",
+            "Only school principals are required to report",
+            "Only immediate blood relatives can lodge a report"
+        ],
+        "correct": 1,
+        "explanation": "Section 19 makes reporting mandatory for any person who knows or suspects child sexual abuse, and Section 21 criminalizes failure to report with imprisonment or fine.",
+        "legal_basis": "POCSO Act, 2012 (Sections 19 & 21)"
+    },
+    {
+        "id": 20,
+        "round": 4,
+        "question": "Under the Maintenance and Welfare of Parents and Senior Citizens Act 2007, where can an elderly parent apply if their adult children neglect to provide maintenance?",
+        "options": [
+            "Directly to the Supreme Court of India only",
+            "To the specialized Maintenance Tribunal presided over by the Sub-Divisional Magistrate (SDM)",
+            "To a commercial arbitration tribunal",
+            "To the municipal revenue tax counter"
+        ],
+        "correct": 1,
+        "explanation": "Senior citizens can file a summary application before the Maintenance Tribunal (SDM court) without complex civil court procedures to secure monthly maintenance allowances from adult children.",
+        "legal_basis": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007 (Section 7)"
     }
 ]
 

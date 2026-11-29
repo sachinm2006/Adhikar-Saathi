@@ -15,6 +15,7 @@ from adhikar_core import (
     get_all_categories,
     EMERGENCY_HELPLINES,
     MYTHS_DATA,
+    QUIZ_ROUNDS,
     QUIZ_QUESTIONS,
     KARNATAKA_DLSA_LOCATIONS,
     FALLBACK_RESPONSE
@@ -67,6 +68,7 @@ def home():
         categories=categories,
         helplines=EMERGENCY_HELPLINES,
         myths=MYTHS_DATA,
+        quiz_rounds=QUIZ_ROUNDS,
         quiz=QUIZ_QUESTIONS,
         dlsa_locations=KARNATAKA_DLSA_LOCATIONS
     )
@@ -129,8 +131,13 @@ def get_myths():
 @app.route("/api/quiz", methods=["GET"])
 @app.route("/api/index/api/quiz", methods=["GET"])
 def get_quiz():
-    """Return quiz questions."""
-    return jsonify(QUIZ_QUESTIONS)
+    """Return quiz rounds and questions."""
+    return jsonify({
+        "rounds": QUIZ_ROUNDS,
+        "questions": QUIZ_QUESTIONS,
+        "total_questions": len(QUIZ_QUESTIONS),
+        "total_rounds": len(QUIZ_ROUNDS)
+    })
 
 
 @app.route("/api/dlsa", methods=["GET"])

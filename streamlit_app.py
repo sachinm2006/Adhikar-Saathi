@@ -15,6 +15,7 @@ from adhikar_core import (
     get_all_categories,
     EMERGENCY_HELPLINES,
     MYTHS_DATA,
+    QUIZ_ROUNDS,
     QUIZ_QUESTIONS,
     KARNATAKA_DLSA_LOCATIONS,
     FALLBACK_RESPONSE
@@ -225,13 +226,25 @@ with tab_myths:
             st.markdown(f"**Governing Authority:** [{m['source']}]({m['source_url']})")
 
 
-# ================= TAB 3: LITERACY ASSESSMENT =================
+# ================= TAB 3: LITERACY ASSESSMENT (MULTI-ROUND) =================
 with tab_quiz:
     st.markdown("### Citizen Legal Rights Literacy Assessment")
-    st.markdown("Evaluate your practical understanding of fundamental constitutional protections, arrest procedures, and consumer remedies:")
+    st.markdown("Evaluate your practical understanding of fundamental constitutional protections, arrest procedures, court access, consumer remedies, and welfare laws across **4 structured rounds** (20 questions total):")
+
+    round_options = [f"Round {r['id']}: {r['title']}" for r in QUIZ_ROUNDS] + ["All 4 Rounds (Full 20 Questions)"]
+    selected_round_opt = st.selectbox("Select Assessment Round:", round_options)
+
+    if selected_round_opt.startswith("Round"):
+        r_id = int(selected_round_opt.split(":")[0].replace("Round", "").strip())
+        displayed_questions = [q for q in QUIZ_QUESTIONS if q.get("round") == r_id]
+        r_meta = next(r for r in QUIZ_ROUNDS if r["id"] == r_id)
+        st.info(f"**{r_meta['badge']}: {r_meta['title']}** — {r_meta['description']}")
+    else:
+        displayed_questions = QUIZ_QUESTIONS
 
     score = 0
-    for q in QUIZ_QUESTIONS:
+    answered_count = 0
+    for q in displayed_questions:
         st.markdown(f"**Question {q['id']}:** {q['question']}")
         user_choice = st.radio(
             "Select the correct statutory answer:",
@@ -240,6 +253,7 @@ with tab_quiz:
             index=None
         )
         if user_choice is not None:
+            answered_count += 1
             chosen_idx = q["options"].index(user_choice)
             if chosen_idx == q["correct"]:
                 st.success(f"Correct: {q['explanation']}")
@@ -250,7 +264,15 @@ with tab_quiz:
         st.write("")
 
     if st.button("Calculate Assessment Score"):
-        st.metric("Total Evaluation", f"{score} / {len(QUIZ_QUESTIONS)}")
+        total_disp = len(displayed_questions)
+        pct = (score / total_disp) * 100
+        st.metric("Assessment Score", f"{score} / {total_disp}", f"{pct:.0f}%")
+        if pct >= 90:
+            st.success("🏆 Rank: Master Citizen Rights Champion — Comprehensive understanding of statutory safeguards.")
+        elif pct >= 70:
+            st.info("⚖️ Rank: Statutory Knowledge Advocate — Commendable grasp of fundamental citizen protections.")
+        else:
+            st.warning("📖 Rank: Citizen Rights Explorer — Keep referencing the statutory compendium to strengthen awareness.")
 
 
 # ================= TAB 4: LEGAL AID & DLSA =================
