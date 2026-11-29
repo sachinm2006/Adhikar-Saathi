@@ -2,8 +2,9 @@
 Adhikar Saathi - Core Retrieval & Verification Engine
 Motto: "Know your rights. Find your next step."
 
-Team: Sachin Nagaraj Mevundi, Mohammed Suhail, Shreedhar Jambagi, Samyam Vinay B
-Guide: Dr. Divyashree M, Dept. of ECE, RVITM Bengaluru
+Academic Context:
+RV Institute of Technology and Management (RVITM), Bengaluru
+Department of Electronics and Communication Engineering (ECE), Semester III
 """
 
 import json
@@ -25,6 +26,166 @@ EMERGENCY_HELPLINES = [
     {"name": "National Consumer Helpline", "number": "1915", "description": "Grievance redressal for defective goods & service fraud", "category": "Consumer"},
     {"name": "Elderline (Senior Citizens)", "number": "14567", "description": "Elder abuse reporting, pension & maintenance assistance", "category": "Seniors"},
     {"name": "National Emergency Service", "number": "112", "description": "Unified police, fire, and ambulance emergency response", "category": "Emergency"}
+]
+
+# Verified Myth vs Reality Flashcards
+MYTHS_DATA = [
+    {
+        "id": "MYTH-1",
+        "category": "Free Legal Aid",
+        "myth": "Free government legal aid is only available for people living below the poverty line (BPL).",
+        "reality": "FALSE. Under Section 12(c) of the Legal Services Authorities Act 1987, all women and children in India are eligible for 100% free legal aid in court regardless of their income or social status.",
+        "statute": "Legal Services Authorities Act, 1987 (Section 12(c))",
+        "source": "National Legal Services Authority (NALSA)",
+        "source_url": "https://nalsa.gov.in",
+        "icon": "⚖️"
+    },
+    {
+        "id": "MYTH-2",
+        "category": "Police & Arrest",
+        "myth": "Police can detain an arrested person in the lockup for 2 to 3 days before showing them to a judge.",
+        "reality": "FALSE. Under Article 22(2) of the Constitution and Section 57 of BNSS 2023 / CrPC, every arrested person MUST be produced before the nearest Judicial Magistrate within 24 hours of arrest. Holding anyone beyond 24 hours without magistrate sanction is illegal detention.",
+        "statute": "Constitution of India (Art. 22) & BNSS / CrPC Sec. 57",
+        "source": "Supreme Court D.K. Basu Guidelines & NHRC",
+        "source_url": "https://nhrc.nic.in",
+        "icon": "👮"
+    },
+    {
+        "id": "MYTH-3",
+        "category": "Cyber Fraud",
+        "myth": "If money is debited in an online OTP or UPI scam, the bank has zero responsibility and you cannot recover it.",
+        "reality": "FALSE. Under Reserve Bank of India (RBI) circulars, if you report an unauthorized electronic banking transaction within 3 days, customer liability is ZERO. Furthermore, dialing 1930 during the 'Golden Hour' allows cyber police to freeze defrauded funds in transit.",
+        "statute": "RBI Circular on Customer Protection in Electronic Banking & IT Act 2000",
+        "source": "Indian Cyber Crime Coordination Centre (I4C) & RBI",
+        "source_url": "https://cybercrime.gov.in",
+        "icon": "💳"
+    },
+    {
+        "id": "MYTH-4",
+        "category": "Women's Safety",
+        "myth": "A woman can only file a police complaint or FIR at the specific police station where the crime occurred.",
+        "reality": "FALSE. Under Indian statutory law and Supreme Court rulings, any police station is legally required to accept a 'Zero FIR' irrespective of jurisdiction, initiate initial protection, and subsequently transfer the file to the appropriate station.",
+        "statute": "Supreme Court Directives & Bharatiya Nagarik Suraksha Sanhita (BNSS 2023)",
+        "source": "Ministry of Women and Child Development",
+        "source_url": "https://wcd.nic.in",
+        "icon": "👩"
+    },
+    {
+        "id": "MYTH-5",
+        "category": "Right to Information",
+        "myth": "Government departments can take several months or ignore RTI applications with no consequences.",
+        "reality": "FALSE. Public Information Officers (PIO) must respond within 30 days. Crucially, if the query concerns the 'life or liberty' of an individual, the law mandates a reply within 48 hours. Unlawful delay invites personal monetary penalties on the officer.",
+        "statute": "Right to Information Act, 2005 (Section 7(1) & Section 20)",
+        "source": "Department of Personnel and Training & Central Information Commission",
+        "source_url": "https://rti.gov.in",
+        "icon": "📑"
+    },
+    {
+        "id": "MYTH-6",
+        "category": "Right to Education",
+        "myth": "Private unaided schools have no legal obligation to admit children from disadvantaged backgrounds for free.",
+        "reality": "FALSE. Section 12(1)(c) of the Right to Education (RTE) Act 2009 requires all private unaided schools to reserve at least 25% of entry-level seats for children from economically weaker and disadvantaged sections with zero tuition fees.",
+        "statute": "Right of Children to Free and Compulsory Education Act, 2009 (Sec. 12(1)(c))",
+        "source": "Ministry of Education & Supreme Court of India",
+        "source_url": "https://dsel.education.gov.in",
+        "icon": "🎒"
+    }
+]
+
+# Verified Legal Literacy Quiz
+QUIZ_QUESTIONS = [
+    {
+        "id": 1,
+        "question": "Under Indian law, within how many hours must an arrested individual be produced before a Judicial Magistrate?",
+        "options": ["12 Hours", "24 Hours (excluding travel time)", "48 Hours", "72 Hours"],
+        "correct": 1,
+        "explanation": "Article 22(2) of the Constitution and Section 57 of BNSS/CrPC mandate production before the nearest magistrate within 24 hours.",
+        "legal_basis": "Constitution of India, Article 22(2)"
+    },
+    {
+        "id": 2,
+        "question": "Who among the following qualifies for FREE legal aid counsel in court, regardless of annual income?",
+        "options": ["Corporate business executives", "All women and children", "Government officers only", "Commercial landlords"],
+        "correct": 1,
+        "explanation": "Under Section 12(c) of the Legal Services Authorities Act 1987, all women and children in India qualify for free legal aid irrespective of their income.",
+        "legal_basis": "Legal Services Authorities Act, 1987 (Section 12(c))"
+    },
+    {
+        "id": 3,
+        "question": "What is the national toll-free helpline number to report online financial cyber fraud within the Golden Hour?",
+        "options": ["100", "1930", "1098", "1915"],
+        "correct": 1,
+        "explanation": "Dialing 1930 connects directly to the Citizen Financial Cyber Fraud Reporting System to freeze defrauded funds in transit.",
+        "legal_basis": "Ministry of Home Affairs & I4C"
+    },
+    {
+        "id": 4,
+        "question": "If an RTI query concerns the 'life or liberty' of an individual, within how much time must the officer respond?",
+        "options": ["30 Days", "7 Days", "48 Hours", "24 Hours"],
+        "correct": 2,
+        "explanation": "Section 7(1) of the RTI Act mandates that if the information sought concerns the life or liberty of a person, it must be provided within 48 hours.",
+        "legal_basis": "RTI Act, 2005 (Section 7(1))"
+    },
+    {
+        "id": 5,
+        "question": "What percentage of entry-level seats must private unaided schools reserve for disadvantaged children under the RTE Act?",
+        "options": ["10%", "15%", "25%", "50%"],
+        "correct": 2,
+        "explanation": "Section 12(1)(c) of the RTE Act 2009 requires private unaided schools to admit at least 25% children from weaker and disadvantaged groups.",
+        "legal_basis": "RTE Act, 2009 (Section 12(1)(c))"
+    }
+]
+
+# Karnataka District Legal Services Authority (DLSA) Directory
+KARNATAKA_DLSA_LOCATIONS = [
+    {
+        "district": "Bengaluru Urban",
+        "office": "District Legal Services Authority, Bengaluru Urban",
+        "address": "Ground Floor, City Civil Court Complex, Opp. Mysore Bank, K.G. Road, Bengaluru - 560009",
+        "helpline": "080-22111714 / Toll-Free 15100",
+        "services": "Free court advocates, Lok Adalat settlement, victim compensation assistance",
+        "maps_query": "City Civil Court Complex, KG Road Bengaluru"
+    },
+    {
+        "district": "Bengaluru Rural",
+        "office": "District Legal Services Authority, Bengaluru Rural",
+        "address": "District & Sessions Court Premises, Ring Road, Marathahalli/Yelahanka, Bengaluru",
+        "helpline": "080-22111715 / Toll-Free 15100",
+        "services": "Free advocate representation for rural litigants, taluk legal clinics",
+        "maps_query": "District Court Bengaluru Rural"
+    },
+    {
+        "district": "Mysuru",
+        "office": "District Legal Services Authority, Mysuru",
+        "address": "Law Courts Building, Malalavadi, Jayanagar, Mysuru - 570014",
+        "helpline": "0821-2330130 / Toll-Free 15100",
+        "services": "Free legal counsel, women legal literacy clinics, mediation",
+        "maps_query": "Law Courts Building Jayanagar Mysuru"
+    },
+    {
+        "district": "Belagavi",
+        "office": "District Legal Services Authority, Belagavi",
+        "address": "District Court Premises, Court Road, Belagavi - 590001",
+        "helpline": "0831-2407223 / Toll-Free 15100",
+        "services": "Free lawyer representation, rural dispute legal aid",
+        "maps_query": "District Court Belagavi"
+    },
+    {
+        "district": "Dharwad / Hubballi",
+        "office": "District Legal Services Authority, Dharwad",
+        "address": "District Court Complex, PB Road, Dharwad - 580001",
+        "helpline": "0836-2448460 / Toll-Free 15100",
+        "services": "Free legal counseling, labor welfare legal clinics",
+        "maps_query": "District Court Complex Dharwad"
+    },
+    {
+        "district": "Dakshina Kannada (Mangaluru)",
+        "office": "District Legal Services Authority, Mangaluru",
+        "address": "District Court Complex, Court Hill, Mangaluru - 575003",
+        "helpline": "0824-2448111 / Toll-Free 15100",
+        "services": "Free court counsel, coastal worker legal protection",
+        "maps_query": "District Court Complex Mangaluru"
+    }
 ]
 
 FALLBACK_RESPONSE = {
@@ -87,28 +248,23 @@ def search_knowledge_base(
     best_score = 0.0
 
     for item in records:
-        # Category filter check
         if category_filter and category_filter != "All Topics" and item.get("category") != category_filter:
             continue
 
-        # Extract searchable text
         topic = item.get("topic", "")
         title = item.get("title", "")
         summary = item.get("summary", "")
         key_points = " ".join(item.get("key_points", []))
         tags = " ".join(item.get("tags", []))
 
-        # Check direct tag match (high precision)
         tag_tokens = {t.lower() for t in item.get("tags", [])}
         tag_overlap = query_tokens.intersection(tag_tokens)
         tag_bonus = 0.3 if tag_overlap else 0.0
 
-        # Token intersection
         all_item_text = f"{topic} {title} {summary} {key_points} {tags}"
         item_tokens = _tokenize(all_item_text)
         token_score = len(query_tokens.intersection(item_tokens)) / len(query_tokens) if query_tokens else 0.0
 
-        # String similarity on title & topic
         title_sim = SequenceMatcher(None, query.lower(), title.lower()).ratio()
         topic_sim = SequenceMatcher(None, query.lower(), topic.lower()).ratio()
 
@@ -129,9 +285,7 @@ def generate_response(
     language: str = "English",
     records: Optional[List[Dict]] = None
 ) -> Dict:
-    """
-    Main Adhikar Saathi query interface.
-    """
+    """Main Adhikar Saathi query interface."""
     if records is None:
         records = load_knowledge_base()
 
@@ -142,7 +296,6 @@ def generate_response(
 
     record, score = match_result
 
-    # Select summary based on language choice
     if language == "Kannada (ಕನ್ನಡ)" and record.get("summary_kn"):
         explanation = record.get("summary_kn")
     elif language == "Hindi (हिंदी)" and record.get("summary_hi"):
@@ -183,14 +336,6 @@ def get_all_categories() -> List[str]:
 if __name__ == "__main__":
     records = load_knowledge_base()
     print(f"Loaded {len(records)} verified records from Adhikar Saathi Knowledge Base.")
-    test_queries = [
-        "Someone took money from my bank account via OTP fraud",
-        "My husband is physically hurting me and threatening eviction",
-        "I bought a mobile phone and the seller refuses to replace defective screen",
-        "Police arrested my brother without telling reason",
-        "Can I register a spaceship under maritime law?"
-    ]
-    for q in test_queries:
-        print(f"\nQ: {q}")
-        res = generate_response(q, records=records)
-        print(f"Status: {res['status']} | Topic: {res.get('matched_topic', 'None')} | Score: {res.get('confidence_score', 0)}")
+    print(f"Loaded {len(MYTHS_DATA)} Myth vs Reality flashcards.")
+    print(f"Loaded {len(QUIZ_QUESTIONS)} Quiz questions.")
+    print(f"Loaded {len(KARNATAKA_DLSA_LOCATIONS)} DLSA locations.")

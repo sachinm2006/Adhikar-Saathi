@@ -14,6 +14,9 @@ from adhikar_core import (
     generate_response,
     get_all_categories,
     EMERGENCY_HELPLINES,
+    MYTHS_DATA,
+    QUIZ_QUESTIONS,
+    KARNATAKA_DLSA_LOCATIONS,
     FALLBACK_RESPONSE
 )
 
@@ -24,14 +27,17 @@ app = Flask(__name__, template_folder="templates")
 @app.route("/")
 @app.route("/app.py")
 def home():
-    """Render the main Adhikar Saathi application interface."""
+    """Render the main Adhikar Saathi application interface with full features."""
     topics = load_knowledge_base()
     categories = get_all_categories()
     return render_template(
         "index.html",
         topics=topics,
         categories=categories,
-        helplines=EMERGENCY_HELPLINES
+        helplines=EMERGENCY_HELPLINES,
+        myths=MYTHS_DATA,
+        quiz=QUIZ_QUESTIONS,
+        dlsa_locations=KARNATAKA_DLSA_LOCATIONS
     )
 
 
@@ -68,6 +74,27 @@ def get_topics():
 def get_helplines():
     """Return emergency helplines directory."""
     return jsonify(EMERGENCY_HELPLINES)
+
+
+@app.route("/api/myths", methods=["GET"])
+@app.route("/app.py/api/myths", methods=["GET"])
+def get_myths():
+    """Return myth vs reality flashcards."""
+    return jsonify(MYTHS_DATA)
+
+
+@app.route("/api/quiz", methods=["GET"])
+@app.route("/app.py/api/quiz", methods=["GET"])
+def get_quiz():
+    """Return quiz questions."""
+    return jsonify(QUIZ_QUESTIONS)
+
+
+@app.route("/api/dlsa", methods=["GET"])
+@app.route("/app.py/api/dlsa", methods=["GET"])
+def get_dlsa():
+    """Return Karnataka DLSA locations directory."""
+    return jsonify(KARNATAKA_DLSA_LOCATIONS)
 
 
 if __name__ == "__main__":

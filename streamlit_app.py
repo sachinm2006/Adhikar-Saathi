@@ -1,12 +1,10 @@
 """
-Adhikar Saathi (अधिकार साथी) - Streamlit Web Application
+Adhikar Saathi (ಅधिकार साथी) - Streamlit Web Application
 Motto: "Know your rights. Find your next step."
 
 Academic Context:
 RV Institute of Technology and Management (RVITM), Bengaluru
 Department of Electronics and Communication Engineering (ECE), Semester III
-Team: Sachin Nagaraj Mevundi, Mohammed Suhail, Shreedhar Jambagi, Samyam Vinay B
-Guide: Dr. Divyashree M, Assistant Professor, Dept. of ECE
 """
 
 import streamlit as st
@@ -16,6 +14,9 @@ from adhikar_core import (
     generate_response,
     get_all_categories,
     EMERGENCY_HELPLINES,
+    MYTHS_DATA,
+    QUIZ_QUESTIONS,
+    KARNATAKA_DLSA_LOCATIONS,
     FALLBACK_RESPONSE
 )
 
@@ -40,23 +41,23 @@ st.markdown("""
         color: #D97706;
         margin-bottom: 18px;
     }
-    .badge {
-        display: inline-block;
-        padding: 4px 10px;
-        border-radius: 12px;
-        font-size: 0.82rem;
-        font-weight: 600;
-        margin-right: 6px;
-    }
     .badge-verified {
         background-color: #DEF7EC;
         color: #03543F;
         border: 1px solid #31C48D;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.82rem;
+        font-weight: 600;
     }
     .badge-unverified {
         background-color: #FDE8E8;
         color: #9B1C1C;
         border: 1px solid #F98080;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.82rem;
+        font-weight: 600;
     }
     .helpline-box {
         background-color: rgba(37, 99, 235, 0.12);
@@ -97,22 +98,23 @@ with col_h1:
     st.markdown('<div class="motto-banner">“Know your rights. Find your next step.”</div>', unsafe_allow_html=True)
 
 with col_h2:
-    st.markdown('<span class="badge badge-verified">🛡️ Anti-Hallucination RAG</span>', unsafe_allow_html=True)
+    st.markdown('<span class="badge-verified">🛡️ Anti-Hallucination RAG</span>', unsafe_allow_html=True)
     st.caption("RVITM ECE Community Project")
 
 # Tabs
-tab_ask, tab_browse, tab_helplines, tab_survey = st.tabs([
+tab_ask, tab_myths, tab_quiz, tab_dlsa, tab_browse, tab_survey = st.tabs([
     "💬 Ask AI Guide",
-    "📚 Browse Rights (10 Topics)",
-    "📞 Emergency Helplines",
-    "📊 Survey & Motivation"
+    "🎭 Myth Busters",
+    "🏆 Rights IQ Quiz",
+    "📍 Legal Aid & Helplines",
+    "📚 Browse 10 Topics",
+    "📊 Survey Insights"
 ])
 
 # ================= TAB 1: ASK AI GUIDE =================
 with tab_ask:
     st.markdown("##### Ask any question about your human rights, legal protections, or public services:")
 
-    # Filter Controls
     c_cat, c_lang = st.columns([2, 1])
     with c_cat:
         categories = get_all_categories()
@@ -120,7 +122,6 @@ with tab_ask:
     with c_lang:
         selected_language = st.selectbox("🌐 Explanation Language:", ["English", "Kannada (ಕನ್ನಡ)", "Hindi (हिंदी)"])
 
-    # Quick prompt chips
     st.markdown("**💡 Quick Examples (Click to test):**")
     chip_cols = st.columns(4)
     quick_query = None
@@ -152,9 +153,8 @@ with tab_ask:
 
             st.write("")
             if response["status"] == "verified":
-                # Header card
                 st.markdown(
-                    f'<span class="badge badge-verified">✅ VERIFIED OFFICIAL RECORD</span> '
+                    f'<span class="badge-verified">✅ VERIFIED OFFICIAL RECORD</span> '
                     f'<strong>Confidence Score:</strong> {response["confidence_score"] * 100:.0f}% | '
                     f'<strong>Category:</strong> {response["category"]} | '
                     f'<strong>Topic:</strong> {response["matched_topic"]}',
@@ -162,11 +162,9 @@ with tab_ask:
                 )
                 st.subheader(response["title"])
 
-                # Simple summary
                 st.markdown("### 📖 Simple Explanation")
                 st.info(response["simple_explanation"])
 
-                # Key Points & Next Steps
                 c_points, c_steps = st.columns(2)
                 with c_points:
                     st.markdown("### 📋 Key Rights You Have")
@@ -178,7 +176,6 @@ with tab_ask:
                     for step in response["practical_next_steps"]:
                         st.markdown(f"✅ **{step}**")
 
-                # Helplines & Source
                 st.markdown(f"""
                 <div class="helpline-box">
                     <strong>📞 Direct Helpline:</strong> {response['helpline']}
@@ -187,17 +184,16 @@ with tab_ask:
 
                 st.markdown(f"""
                 <div class="source-box">
-                    🏛️ <strong>Official Legal Basis:</strong> {response['legal_basis']}<br>
+                    🏛️ <strong>Legal Basis:</strong> {response['legal_basis']}<br>
                     📑 <strong>Statutory Authority:</strong> {response['source']['name']}<br>
-                    🔗 <strong>Official Government Portal:</strong> <a href="{response['source']['url']}" target="_blank">{response['source']['url']}</a><br>
+                    🔗 <strong>Official Portal:</strong> <a href="{response['source']['url']}" target="_blank">{response['source']['url']}</a><br>
                     🗓️ <em>Verified by Team on: {response['source']['verified_date']}</em>
                 </div>
                 """, unsafe_allow_html=True)
 
             else:
-                # SAFE FALLBACK TRIGGERED
                 st.markdown(
-                    '<span class="badge badge-unverified">⚠️ OUT OF SCOPE / UNVERIFIED TOPIC</span>',
+                    '<span class="badge-unverified">⚠️ OUT OF SCOPE / UNVERIFIED TOPIC</span>',
                     unsafe_allow_html=True
                 )
                 st.error("### 🛡️ Safe Anti-Hallucination Guardrail Activated")
@@ -212,11 +208,69 @@ with tab_ask:
                     st.markdown(f"- **{src['name']}:** [{src['url']}]({src['url']})")
 
 
-# ================= TAB 2: BROWSE KNOWLEDGE BASE =================
+# ================= TAB 2: MYTH BUSTERS 🎭 =================
+with tab_myths:
+    st.markdown("### 🎭 Legal Myth vs. Reality Flashcards")
+    st.markdown("Common false beliefs vs. what Indian statutes actually provide:")
+
+    for idx, m in enumerate(MYTHS_DATA):
+        with st.expander(f"{m['icon']} Myth #{idx+1}: \"{m['myth']}\""):
+            st.error(f"❌ **COMMON MYTH:** \"{m['myth']}\"")
+            st.success(f"✅ **LEGAL REALITY:** {m['reality']}")
+            st.markdown(f"**Statutory Basis:** `{m['statute']}`")
+            st.markdown(f"**Official Source:** [{m['source']}]({m['source_url']})")
+
+
+# ================= TAB 3: RIGHTS IQ QUIZ 🏆 =================
+with tab_quiz:
+    st.markdown("### 🏆 Citizen Rights IQ Quiz (Test Your Knowledge)")
+    st.markdown("Answer these 5 essential citizen rights questions:")
+
+    score = 0
+    for q in QUIZ_QUESTIONS:
+        st.markdown(f"**Q{q['id']}: {q['question']}**")
+        ans = st.radio(f"Select your answer for Q{q['id']}:", q["options"], key=f"quiz_{q['id']}")
+        if st.button(f"Submit Q{q['id']}", key=f"btn_quiz_{q['id']}"):
+            if ans == q["options"][q["correct"]]:
+                st.success(f"✅ Correct! {q['explanation']}")
+            else:
+                st.error(f"❌ Incorrect. {q['explanation']}")
+            st.caption(f"Basis: {q['legal_basis']}")
+        st.divider()
+
+
+# ================= TAB 4: LEGAL AID & HELPLINES 📍 =================
+with tab_dlsa:
+    st.markdown("### 📍 Karnataka District Legal Services Authority (DLSA) Finder")
+    st.markdown("Find your nearest District Court free legal aid clinic:")
+
+    district_names = [d["district"] for d in KARNATAKA_DLSA_LOCATIONS]
+    sel_dist = st.selectbox("Select District in Karnataka:", district_names)
+    dist_info = next(d for d in KARNATAKA_DLSA_LOCATIONS if d["district"] == sel_dist)
+
+    st.info(f"""
+    **Office:** {dist_info['office']}  
+    **Address:** {dist_info['address']}  
+    **Helpline:** {dist_info['helpline']}  
+    **Services:** {dist_info['services']}  
+    """)
+
+    st.markdown("### 📞 National Emergency Helplines")
+    h_cols = st.columns(2)
+    for idx, h in enumerate(EMERGENCY_HELPLINES):
+        with h_cols[idx % 2]:
+            st.markdown(f"""
+            <div style="background-color: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px; margin-bottom: 10px;">
+                <div style="font-size: 1.2rem; font-weight: bold; color: #1E40AF;">📞 {h['number']}</div>
+                <div style="font-weight: 600; color: #0F172A;">{h['name']}</div>
+                <div style="font-size: 0.85rem; color: #475569;">{h['description']}</div>
+            </div>
+            """, unsafe_allow_html=True)
+
+
+# ================= TAB 5: BROWSE 10 TOPICS =================
 with tab_browse:
     st.markdown("### 📚 Official Verified Knowledge Base (10 Curated Topics)")
-    st.caption("All topics are verified by the team using India Code, NALSA, and NHRC statutory materials.")
-
     kb_records = load_knowledge_base()
     for rec in kb_records:
         with st.expander(f"🔹 {rec['topic']} — {rec['title']} ({rec['category']})"):
@@ -239,33 +293,11 @@ with tab_browse:
             st.caption(f"Helpline: {rec.get('helpline')} | Verified: {rec.get('verification_date')}")
 
 
-# ================= TAB 3: EMERGENCY HELPLINES =================
-with tab_helplines:
-    st.markdown("### 📞 National Human Rights & Emergency Helpline Directory")
-    st.markdown("If you need immediate assistance or face an urgent crisis, reach out directly to these official toll-free services:")
-
-    h_cols = st.columns(2)
-    for idx, h in enumerate(EMERGENCY_HELPLINES):
-        with h_cols[idx % 2]:
-            st.markdown(f"""
-            <div style="background-color: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 14px; margin-bottom: 12px;">
-                <div style="font-size: 1.25rem; font-weight: bold; color: #1E40AF;">📞 {h['number']}</div>
-                <div style="font-weight: 600; color: #0F172A; margin: 4px 0;">{h['name']}</div>
-                <div style="font-size: 0.9rem; color: #475569;">{h['description']}</div>
-                <span style="font-size: 0.75rem; background: #E2E8F0; padding: 2px 6px; border-radius: 4px; margin-top: 6px; display: inline-block;">Category: {h['category']}</span>
-            </div>
-            """, unsafe_allow_html=True)
-
-
-# ================= TAB 4: COMMUNITY SURVEY & MOTIVATION =================
+# ================= TAB 6: SURVEY INSIGHTS =================
 with tab_survey:
     st.markdown("### 📊 Community Survey Findings (48 Google Form Responses)")
-    st.markdown("This project is directly motivated by empirical community data gathered by our team at RVITM:")
-
     col_s1, col_s2 = st.columns(2)
-
     with col_s1:
-        st.markdown("#### 1. Main Barriers Faced by Citizens")
         barrier_data = pd.DataFrame({
             "Barrier": [
                 "Unsure which sources to trust",
@@ -273,30 +305,15 @@ with tab_survey:
                 "Unfamiliar language",
                 "Don't know where to get help"
             ],
-            "Percentage (%)": [54.2, 50.0, 33.3, 25.0],
-            "Count (out of 48)": [26, 24, 16, 12]
+            "Percentage (%)": [54.2, 50.0, 33.3, 25.0]
         })
         st.dataframe(barrier_data, hide_index=True, use_container_width=True)
         st.bar_chart(barrier_data.set_index("Barrier")["Percentage (%)"])
 
     with col_s2:
-        st.markdown("#### 2. Preferred Formats for Rights Information")
         format_data = pd.DataFrame({
             "Preferred Format": ["Short Text", "Video / Visual", "In-Person Help", "Audio"],
-            "Percentage (%)": [50.0, 43.8, 29.2, 20.8],
-            "Count (out of 48)": [24, 21, 14, 10]
+            "Percentage (%)": [50.0, 43.8, 29.2, 20.8]
         })
         st.dataframe(format_data, hide_index=True, use_container_width=True)
-
-        st.markdown("#### 3. Would a simple guide with trusted contacts be useful?")
-        st.metric(label="Citizens who said YES", value="87.5%", delta="42 out of 48 responses")
-        st.caption("10.4% were unsure (5), 2.1% said no (1).")
-
-    st.divider()
-    st.markdown("#### 💡 How Adhikar Saathi Directly Addresses These Survey Findings:")
-    st.markdown("""
-    1. **54.2% Unsure what to trust** $\\rightarrow$ **Strict Anti-Hallucination RAG:** All answers cite exact Acts and official portals (NALSA, NHRC, India Code).
-    2. **50.0% Hard to understand** $\\rightarrow$ **Plain-English Translation:** Legalese is simplified into bullet-point rights and immediate next steps.
-    3. **33.3% Unfamiliar language** $\\rightarrow$ **Multilingual Support:** English, Kannada, and Hindi summary previews.
-    4. **87.5% Demand for practical steps** $\\rightarrow$ **Actionable Contact Directory:** Every card provides exact helpline numbers (15100, 181, 1930) and DLSA office instructions.
-    """)
+        st.metric(label="Citizens who voted YES for simple guide", value="87.5%", delta="42 out of 48 responses")
