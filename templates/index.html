@@ -52,7 +52,7 @@
             background-color: var(--bg-slate);
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: var(--text-main);
-            padding-bottom: 0px;
+            padding-bottom: 78px;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             letter-spacing: -0.01em;
@@ -205,7 +205,7 @@
                 linear-gradient(135deg, #070B19 0%, #0E162E 50%, #121F42 100%);
             color: white;
             padding: 22px 0 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+            border-bottom: 3px solid var(--accent-gold);
             position: relative;
             box-shadow: 0 4px 24px rgba(7, 11, 25, 0.35);
         }
@@ -1718,6 +1718,34 @@
     </div>
 </footer>
 
+<!-- Mobile Bottom Navigation Bar (Guaranteed Single-Row & Aligned) -->
+<nav class="mobile-bottom-nav">
+    <button type="button" class="mobile-nav-btn active" id="mob-ask-btn" onclick="switchMobileTab('ask')">
+        <i class="bi bi-compass-fill"></i>
+        <span id="mobTabGuide">Guide</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mob-myths-btn" onclick="switchMobileTab('myths')">
+        <i class="bi bi-shield-shaded"></i>
+        <span id="mobTabMyths">Facts</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mob-quiz-btn" onclick="switchMobileTab('quiz')">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span id="mobTabQuiz">Quiz</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mob-dlsa-btn" onclick="switchMobileTab('dlsa')">
+        <i class="bi bi-building-check"></i>
+        <span id="mobTabAid">Clinics</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mob-browse-btn" onclick="switchMobileTab('browse')">
+        <i class="bi bi-journal-bookmark-fill"></i>
+        <span id="mobTabLibrary">Acts</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mob-survey-btn" onclick="switchMobileTab('survey')">
+        <i class="bi bi-bar-chart-steps"></i>
+        <span id="mobTabInsights">Survey</span>
+    </button>
+</nav>
+
 <!-- Mobile Navigation Sidebar (Offcanvas Drawer) -->
 <div class="offcanvas offcanvas-end mobile-sidebar-offcanvas" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
     <div class="offcanvas-header border-bottom py-3 px-3 px-sm-4 bg-dark text-white">
@@ -1869,6 +1897,10 @@ const quizQuestionsData = {{ quiz | tojson }};
 function syncTab(target) {
     const tabs = ['ask', 'myths', 'quiz', 'dlsa', 'browse', 'survey'];
     tabs.forEach(t => {
+        const mobBtn = document.getElementById(`mob-${t}-btn`);
+        if (mobBtn) {
+            mobBtn.classList.toggle('active', t === target);
+        }
         const sideBtn = document.getElementById(`side-${t}-btn`);
         if (sideBtn) {
             sideBtn.classList.toggle('active', t === target);
@@ -1876,13 +1908,18 @@ function syncTab(target) {
     });
 }
 
-function selectSidebarTab(target) {
+function switchMobileTab(target) {
     syncTab(target);
     const triggerEl = document.getElementById(`desk-${target}-tab`);
     if (triggerEl) {
         const tab = new bootstrap.Tab(triggerEl);
         tab.show();
     }
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function selectSidebarTab(target) {
+    switchMobileTab(target);
     // Close offcanvas drawer cleanly
     const sidebarEl = document.getElementById('mobileSidebar');
     if (sidebarEl) {
@@ -1891,11 +1928,6 @@ function selectSidebarTab(target) {
             bsOffcanvas.hide();
         }
     }
-    window.scrollTo({top: 0, behavior: 'smooth'});
-}
-
-function switchMobileTab(target) {
-    selectSidebarTab(target);
 }
 
 function setQuery(text) {
@@ -2714,6 +2746,14 @@ function applyTranslations(langKey) {
     setText('footerDisclaimerTitle', t.footer_disclaimer_title);
     setText('footerDisclaimerText', t.footer_disclaimer_text);
     setText('footerBottomText', t.footer_bottom);
+    
+    // Mobile Bottom Nav Elements
+    setText('mobTabGuide', t.tab_guide);
+    setText('mobTabMyths', t.tab_myths);
+    setText('mobTabQuiz', t.tab_quiz);
+    setText('mobTabAid', t.tab_aid);
+    setText('mobTabLibrary', t.tab_library);
+    setText('mobTabInsights', t.tab_insights);
     
     // Mobile Sidebar Elements
     setText('sideTabGuide', t.tab_guide);
