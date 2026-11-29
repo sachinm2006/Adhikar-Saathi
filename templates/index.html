@@ -121,8 +121,18 @@
             background-repeat: no-repeat !important;
             background-position: right 0.85rem center !important;
             background-size: 13px 9px !important;
+            overflow: hidden !important;
             transition: all 0.2s ease !important;
             box-shadow: 0 1px 2px rgba(0,0,0,0.02) !important;
+        }
+        select::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        select::-webkit-inner-spin-button, select::-webkit-outer-spin-button {
+            -webkit-appearance: none !important;
+            margin: 0 !important;
         }
         select::-ms-expand {
             display: none !important;
@@ -152,14 +162,41 @@
         /* Premium Flagship Header */
         .header-section {
             background: 
-                radial-gradient(circle at 12% 25%, rgba(37, 99, 235, 0.38) 0%, transparent 48%),
-                radial-gradient(circle at 88% 75%, rgba(217, 119, 6, 0.20) 0%, transparent 45%),
-                linear-gradient(135deg, #070B18 0%, #0E1A38 52%, #162B5C 100%);
+                radial-gradient(circle at 12% 25%, rgba(37, 99, 235, 0.25) 0%, transparent 55%),
+                radial-gradient(circle at 88% 75%, rgba(30, 64, 175, 0.20) 0%, transparent 50%),
+                linear-gradient(135deg, #070B19 0%, #0E162E 50%, #121F42 100%);
             color: white;
             padding: 22px 0 18px;
-            border-bottom: 3px solid var(--accent-gold);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
             position: relative;
-            box-shadow: 0 4px 20px rgba(7, 11, 24, 0.15);
+            box-shadow: 0 4px 24px rgba(7, 11, 25, 0.35);
+        }
+        .global-lang-pill {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 9999px;
+            padding: 4px 10px;
+            transition: all 0.2s ease;
+        }
+        .global-lang-pill:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.30);
+        }
+        .global-lang-select {
+            background: transparent;
+            color: #FFFFFF;
+            border: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            padding-right: 4px;
+        }
+        .global-lang-select option {
+            background-color: #0F172A;
+            color: #F8FAFC;
         }
 
         @media (min-width: 768px) {
@@ -760,11 +797,11 @@
         <div class="d-inline-flex align-items-center justify-content-center w-100 w-sm-auto">
             <span class="live-dot pulse me-2"></span>
             <i class="bi bi-shield-check me-1 text-warning flex-shrink-0"></i>
-            <span class="d-none d-sm-inline text-truncate">National Citizen Legal Literacy & Statutory Guidance Platform • Republic of India</span>
-            <span class="d-sm-none text-wrap text-center" style="font-size: 0.70rem; line-height: 1.25;">National Citizen Statutory Guidance Platform • Republic of India</span>
+            <span class="d-none d-sm-inline text-truncate" id="topbarLeftText">National Legal Literacy & Statutory Platform • Republic of India</span>
+            <span class="d-sm-none text-wrap text-center" id="topbarLeftMob" style="font-size: 0.70rem; line-height: 1.25;">National Legal Literacy Platform • Republic of India</span>
         </div>
         <div class="d-none d-sm-block text-truncate">
-            <span>28 States & UTs Covered • 100% Free Access</span>
+            <span id="topbarRightText">Pan-India Coverage • 100% Free Public Access</span>
         </div>
     </div>
 </div>
@@ -789,11 +826,26 @@
                     <div class="small text-light opacity-75 mt-1" style="font-size: 0.76rem;">अधिकार साथी • ಅಧಿಕಾರ ಸಾಥಿ • அதிகாரம் தோழன் • అధికార్ సాథీ • অধিকার সাথী • અધિકાર સાથી</div>
                 </div>
             </div>
-            <div class="d-flex align-items-center w-100 w-md-auto mt-1 mt-md-0">
+            <div class="d-flex align-items-center flex-wrap gap-2 w-100 w-md-auto mt-2 mt-md-0 justify-content-start justify-content-md-end">
+                <!-- Global Language Switcher Pill -->
+                <div class="global-lang-pill d-flex align-items-center shadow-sm">
+                    <i class="bi bi-translate text-warning me-1.5" style="font-size: 0.88rem;"></i>
+                    <select class="global-lang-select" id="globalLanguageSelector" onchange="changeGlobalLanguage(this.value)" aria-label="Select Application Language">
+                        <option value="English">English</option>
+                        <option value="Hindi">हिंदी (Hindi)</option>
+                        <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                        <option value="Tamil">தமிழ் (Tamil)</option>
+                        <option value="Telugu">తెలుగు (Telugu)</option>
+                        <option value="Marathi">मराठी (Marathi)</option>
+                        <option value="Bengali">বাংলা (Bengali)</option>
+                        <option value="Gujarati">ગુજરાતી (Gujarati)</option>
+                    </select>
+                </div>
+
                 <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-semibold border shadow-sm d-inline-flex align-items-center small">
-                    <i class="bi bi-patch-check-fill text-success me-1"></i> Verified Statutory Repository
+                    <i class="bi bi-patch-check-fill text-success me-1"></i> <span id="headerVerifiedBadgeText">Verified Statutory Repository</span>
                 </span>
-                <div class="text-white-50 small mt-1 d-none d-md-block ms-md-2">Republic of India Statutory Law</div>
+                <div class="text-white-50 small mt-1 d-none d-lg-block ms-md-1" id="headerStatutoryLawText">Republic of India Statutory Law</div>
             </div>
         </div>
     </div>
@@ -806,32 +858,32 @@
     <ul class="nav desktop-nav mb-4" id="adhikarDesktopTabs" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active" id="desk-ask-tab" data-bs-toggle="tab" data-bs-target="#ask-content" type="button" role="tab" onclick="syncTab('ask')">
-                <i class="bi bi-compass-fill me-1"></i> Rights Guide
+                <i class="bi bi-compass-fill me-1"></i> <span id="deskTabGuide">Rights Guide</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-myths-tab" data-bs-toggle="tab" data-bs-target="#myths-content" type="button" role="tab" onclick="syncTab('myths')">
-                <i class="bi bi-shield-shaded me-1"></i> Myth Busters
+                <i class="bi bi-shield-shaded me-1"></i> <span id="deskTabMyths">Myth Busters</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-quiz-tab" data-bs-toggle="tab" data-bs-target="#quiz-content" type="button" role="tab" onclick="syncTab('quiz')">
-                <i class="bi bi-mortarboard-fill me-1"></i> Rights IQ Quiz <span class="badge bg-primary-subtle text-primary ms-1 px-1.5 py-0.5 rounded-pill fw-bold" style="font-size: 0.68rem;">4 Rounds</span>
+                <i class="bi bi-mortarboard-fill me-1"></i> <span id="deskTabQuiz">Rights IQ Quiz</span> <span class="badge bg-primary-subtle text-primary ms-1 px-1.5 py-0.5 rounded-pill fw-bold" style="font-size: 0.68rem;">4 Rounds</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-dlsa-tab" data-bs-toggle="tab" data-bs-target="#dlsa-content" type="button" role="tab" onclick="syncTab('dlsa')">
-                <i class="bi bi-building-check me-1"></i> Legal Aid & DLSA
+                <i class="bi bi-building-check me-1"></i> <span id="deskTabAid">Legal Aid & DLSA</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-browse-tab" data-bs-toggle="tab" data-bs-target="#browse-content" type="button" role="tab" onclick="syncTab('browse')">
-                <i class="bi bi-journal-bookmark-fill me-1"></i> Statutory Library
+                <i class="bi bi-journal-bookmark-fill me-1"></i> <span id="deskTabLibrary">Statutory Library</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-survey-tab" data-bs-toggle="tab" data-bs-target="#survey-content" type="button" role="tab" onclick="syncTab('survey')">
-                <i class="bi bi-bar-chart-steps me-1"></i> Survey Insights
+                <i class="bi bi-bar-chart-steps me-1"></i> <span id="deskTabInsights">Survey Insights</span>
             </button>
         </li>
     </ul>
@@ -846,11 +898,11 @@
                     <div class="pro-card hero-search-card p-3 p-md-4 mb-3">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <h5 class="fw-bold mb-0 text-dark">
-                                <i class="bi bi-search text-primary me-2"></i>Statutory Rights Consultation
+                                <i class="bi bi-search text-primary me-2"></i><span id="searchTitle">Statutory Rights Consultation</span>
                             </h5>
                             <span class="badge bg-light text-muted border small d-none d-sm-inline">Official Gazette Citations</span>
                         </div>
-                        <p class="small text-muted mb-3">
+                        <p class="small text-muted mb-3" id="searchSub">
                             Consult verified provisions under Indian statutory law (India Code, National Legal Services Authority, and NHRC).
                         </p>
                         
@@ -858,7 +910,7 @@
                         <div class="row g-2 mb-3">
                             <div class="col-12 col-md-6">
                                 <label class="form-label small fw-semibold text-muted mb-1">
-                                    <i class="bi bi-folder2-open me-1"></i>Statutory Category Filter:
+                                    <i class="bi bi-folder2-open me-1"></i><span id="catFilterLabelText">Statutory Category Filter:</span>
                                 </label>
                                 <select class="form-select form-select-sm" id="categoryFilter">
                                     <option value="All Topics">All Statutory Domains (Full Search)</option>
@@ -873,9 +925,9 @@
                             </div>
                             <div class="col-12 col-md-6">
                                 <label class="form-label small fw-semibold text-muted mb-1">
-                                    <i class="bi bi-translate me-1"></i>Advisory Language:
+                                    <i class="bi bi-translate me-1"></i><span id="langFilterLabelText">Advisory & App Language:</span>
                                 </label>
-                                <select class="form-select form-select-sm" id="languageSelector">
+                                <select class="form-select form-select-sm" id="languageSelector" onchange="changeGlobalLanguage(this.value)">
                                     <option value="English">English</option>
                                     <option value="Hindi (हिंदी)">Hindi (हिंदी)</option>
                                     <option value="Kannada (ಕನ್ನಡ)">Kannada (ಕನ್ನಡ)</option>
@@ -890,25 +942,25 @@
 
                         <!-- Quick Inquiries -->
                         <div class="mb-3">
-                            <label class="form-label small fw-semibold text-muted d-block mb-1">Frequently Consulted Matters:</label>
+                            <label class="form-label small fw-semibold text-muted d-block mb-1" id="frequentMattersLabel">Frequently Consulted Matters:</label>
                             <div class="chips-scroll-container">
                                 <button type="button" class="quick-chip" onclick="setQuery('Can I get a free lawyer if I cannot afford one?')">
-                                    <i class="bi bi-shield-shaded text-primary me-1"></i>Free Legal Aid Counsel
+                                    <i class="bi bi-shield-shaded text-primary me-1"></i><span id="chipText1">Free Legal Aid Counsel</span>
                                 </button>
                                 <button type="button" class="quick-chip" onclick="setQuery('What are my rights if police stop or arrest me?')">
-                                    <i class="bi bi-person-badge text-primary me-1"></i>Arrest & Custody Rights
+                                    <i class="bi bi-person-badge text-primary me-1"></i><span id="chipText2">Arrest & Custody Rights</span>
                                 </button>
                                 <button type="button" class="quick-chip" onclick="setQuery('Someone took money from my bank account via OTP fraud')">
-                                    <i class="bi bi-credit-card-2-front text-primary me-1"></i>Online Banking & UPI Fraud
+                                    <i class="bi bi-credit-card-2-front text-primary me-1"></i><span id="chipText3">Online Banking & UPI Fraud</span>
                                 </button>
                                 <button type="button" class="quick-chip" onclick="setQuery('Protection against domestic abuse and eviction')">
-                                    <i class="bi bi-house-lock text-primary me-1"></i>Domestic Abuse Protections
+                                    <i class="bi bi-house-lock text-primary me-1"></i><span id="chipText4">Women's Safety & Domestic Abuse</span>
                                 </button>
                                 <button type="button" class="quick-chip" onclick="setQuery('Seller refused refund on defective mobile phone')">
-                                    <i class="bi bi-cart-check text-primary me-1"></i>Defective Goods Redress
+                                    <i class="bi bi-cart-check text-primary me-1"></i><span id="chipText5">Consumer Refund & Fraud</span>
                                 </button>
                                 <button type="button" class="quick-chip text-muted" onclick="setQuery('Can I register a spaceship under maritime law?')">
-                                    <i class="bi bi-info-circle me-1"></i>Non-Statutory Query Test
+                                    <i class="bi bi-info-circle me-1"></i><span id="chipText6">Unlawful Police Harassment</span>
                                 </button>
                             </div>
                         </div>
@@ -917,7 +969,7 @@
                         <div class="input-group-mobile d-md-flex input-group mb-2">
                             <input type="text" id="userQuery" class="form-control search-input-box" placeholder="Describe your legal question or circumstance in plain language..." aria-label="Query">
                             <button class="btn btn-primary px-3 fw-semibold text-nowrap" id="searchBtn" onclick="submitQuery()">
-                                <i class="bi bi-search me-1"></i> <span class="d-none d-sm-inline">Search Statutory Repository</span><span class="d-sm-none">Search Rights</span>
+                                <i class="bi bi-search me-1"></i> <span class="d-none d-sm-inline" id="searchBtnText">Search Statutory Repository</span><span class="d-sm-none" id="searchBtnTextMob">Search Rights</span>
                             </button>
                         </div>
                     </div>
@@ -930,23 +982,23 @@
                 <div class="col-lg-4">
                     <div class="pro-card p-3 p-md-4 mb-3">
                         <h6 class="fw-bold mb-2 text-primary d-flex align-items-center">
-                            <i class="bi bi-patch-check-fill text-success me-2"></i>Statutory Authenticity Framework
+                            <i class="bi bi-patch-check-fill text-success me-2"></i><span id="guardrailTitle">Statutory Authenticity Framework</span>
                         </h6>
-                        <p class="small text-muted mb-3">
+                        <p class="small text-muted mb-3" id="guardrailText">
                             To ensure public legal safety, Adhikar Saathi strictly extracts verified provisions from authenticated gazette statutes, eliminating hallucinated court precedents.
                         </p>
                         
                         <div class="p-3 bg-light rounded-3 small border mb-3">
                             <div class="fw-bold text-dark mb-1">
-                                <i class="bi bi-telephone-inbound-fill text-primary me-1"></i>Authorized Legal Aid Protocol:
+                                <i class="bi bi-telephone-inbound-fill text-primary me-1"></i><span id="protocolTitle">Authorized Legal Aid Protocol:</span>
                             </div>
-                            <div class="text-muted">
+                            <div class="text-muted" id="protocolText">
                                 If an inquiry falls outside verified statutory parameters, the system avoids speculation and directs citizens to the National Legal Services Authority (NALSA) 24x7 toll-free helpline: <strong>15100</strong>.
                             </div>
                         </div>
 
                         <div class="small text-muted">
-                            <div class="fw-semibold text-dark mb-1">Primary Statutory Portals:</div>
+                            <div class="fw-semibold text-dark mb-1" id="portalsTitle">Primary Statutory Portals:</div>
                             <div class="mb-1">• <strong>India Code:</strong> <a href="https://indiacode.nic.in" target="_blank" rel="noopener">indiacode.nic.in</a> (Legislative Department)</div>
                             <div class="mb-1">• <strong>NALSA:</strong> <a href="https://nalsa.gov.in" target="_blank" rel="noopener">nalsa.gov.in</a> (Supreme Court of India)</div>
                             <div>• <strong>NHRC:</strong> <a href="https://nhrc.nic.in" target="_blank" rel="noopener">nhrc.nic.in</a> (National Human Rights Commission)</div>
@@ -961,11 +1013,11 @@
             <div class="pro-card p-3 p-md-4 mb-3">
                 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-3 gap-2">
                     <div>
-                        <h5 class="fw-bold mb-1">Statutory Clarifications & Misconceptions</h5>
-                        <p class="text-muted small mb-0">Comparative legal evaluations reconciling widespread civic misunderstandings with authenticated Acts of Parliament.</p>
+                        <h5 class="fw-bold mb-1" id="mythsTitle">Statutory Clarifications & Misconceptions</h5>
+                        <p class="text-muted small mb-0" id="mythsSub">Comparative legal evaluations reconciling widespread civic misunderstandings with authenticated Acts of Parliament.</p>
                     </div>
                     <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-semibold flex-shrink-0">
-                        <i class="bi bi-journal-check text-primary me-1"></i> 6 Authenticated Clarifications
+                        <i class="bi bi-journal-check text-primary me-1"></i> <span id="mythsBadgeText">6 Authenticated Clarifications</span>
                     </span>
                 </div>
 
@@ -1022,8 +1074,8 @@
                                 <i class="bi bi-patch-question-fill text-warning me-1"></i> 20 Verified Statutory Questions
                             </span>
                         </div>
-                        <h4 class="fw-bold mb-1 text-dark">Citizen Legal Rights Literacy Assessment</h4>
-                        <p class="text-muted small mb-0">Evaluate your practical understanding of fundamental constitutional protections, arrest procedures, court access, consumer remedies, and welfare laws.</p>
+                        <h4 class="fw-bold mb-1 text-dark" id="quizTitle">Citizen Legal Rights Literacy Assessment</h4>
+                        <p class="text-muted small mb-0" id="quizSub">Evaluate your practical understanding of fundamental constitutional protections, arrest procedures, court access, consumer remedies, and welfare laws.</p>
                     </div>
                     <div class="d-flex flex-wrap gap-2 align-items-center">
                         <div id="quizScoreBadge" class="badge bg-primary quiz-header-pill rounded-pill shadow-sm">
@@ -1171,11 +1223,11 @@
                     <div class="pro-card p-3 p-md-4 h-100">
                         <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
                             <h5 class="fw-bold mb-0">
-                                <i class="bi bi-geo-alt-fill text-danger me-2"></i>National Legal Aid & DLSA Directory
+                                <i class="bi bi-geo-alt-fill text-danger me-2"></i><span id="dlsaTitle">National Legal Aid & DLSA Directory</span>
                             </h5>
                             <span class="badge bg-primary-subtle text-primary border small">Pan-India Coverage • 18 States & UTs</span>
                         </div>
-                        <p class="text-muted small mb-3">
+                        <p class="text-muted small mb-3" id="dlsaSub">
                             Under Section 12 of the Legal Services Authorities Act, 1987, Front Offices at High Courts, District Courts, and Taluka Courts across India provide 100% free advocate assignment, consultation, and Lok Adalat dispute settlement.
                         </p>
                         
@@ -1294,8 +1346,8 @@
             <div class="pro-card p-3 p-md-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div>
-                        <h5 class="fw-bold mb-0">Curated Statutory Act Compendium</h5>
-                        <div class="text-muted small">10 Authenticated Provisions Indexed from India Code</div>
+                        <h5 class="fw-bold mb-0" id="browseTitle">Curated Statutory Act Compendium</h5>
+                        <div class="text-muted small" id="browseSub">10 Authenticated Provisions Indexed from India Code</div>
                     </div>
                     <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-semibold">
                         <i class="bi bi-bank text-primary me-1"></i> 10 Statutes
@@ -1371,9 +1423,9 @@
         <div class="tab-pane fade" id="survey-content" role="tabpanel">
             <div class="pro-card p-3 p-md-4">
                 <h5 class="fw-bold mb-1">
-                    <i class="bi bi-graph-up-arrow text-primary me-2"></i>Empirical Civic Survey Findings
+                    <i class="bi bi-graph-up-arrow text-primary me-2"></i><span id="surveyTitle">Empirical Civic Survey Findings</span>
                 </h5>
-                <p class="text-muted small mb-3">Field research insights driving the architectural requirements and simplification strategy of Adhikar Saathi:</p>
+                <p class="text-muted small mb-3" id="surveySub">Field research insights driving the architectural requirements and simplification strategy of Adhikar Saathi:</p>
                 
                 <div class="row g-2 g-md-3 mb-4">
                     <div class="col-6 col-lg-3">
@@ -1503,9 +1555,9 @@
             <div class="col-12 col-md-5">
                 <div class="d-flex align-items-center mb-2">
                     <span class="fs-4 me-2 text-warning"><i class="bi bi-bank"></i></span>
-                    <span class="fw-bold text-white fs-5">Adhikar Saathi</span>
+                    <span class="fw-bold text-white fs-5" id="footerTitle">Adhikar Saathi</span>
                 </div>
-                <p class="small mb-2" style="color: #E2E8F0 !important; line-height: 1.6;">
+                <p class="small mb-2" id="footerDesc" style="color: #E2E8F0 !important; line-height: 1.6;">
                     National Citizen Legal Literacy & Statutory Guidance System. Built to bridge the critical gap between complex statutory language and citizen legal awareness.
                 </p>
                 <div class="small footer-subtext" style="color: #CBD5E1 !important; line-height: 1.5;">
@@ -1514,7 +1566,7 @@
                 </div>
             </div>
             <div class="col-12 col-sm-6 col-md-3">
-                <div class="fw-bold text-white small mb-2 text-uppercase tracking-wider">Statutory Portals</div>
+                <div class="fw-bold text-white small mb-2 text-uppercase tracking-wider" id="footerPortalsTitle">Statutory Portals</div>
                 <ul class="list-unstyled small mb-0" style="line-height: 1.8;">
                     <li class="mb-1"><a href="https://indiacode.nic.in" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i> India Code</a></li>
                     <li class="mb-1"><a href="https://nalsa.gov.in" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i> NALSA Legal Aid (15100)</a></li>
@@ -1523,13 +1575,13 @@
                 </ul>
             </div>
             <div class="col-12 col-sm-6 col-md-4">
-                <div class="fw-bold text-white small mb-2 text-uppercase tracking-wider">Public Legal Disclaimer</div>
-                <p class="small mb-0" style="color: #E2E8F0 !important; line-height: 1.6;">
+                <div class="fw-bold text-white small mb-2 text-uppercase tracking-wider" id="footerDisclaimerTitle">Public Legal Disclaimer</div>
+                <p class="small mb-0" id="footerDisclaimerText" style="color: #E2E8F0 !important; line-height: 1.6;">
                     Adhikar Saathi provides verified statutory information and procedural navigation for educational and literacy purposes. It does not constitute formal attorney-client counsel. For active legal proceedings, consult a licensed advocate or visit your local District Legal Services Authority.
                 </p>
             </div>
         </div>
-        <div class="border-top border-secondary pt-3 text-center small footer-subtext" style="color: #CBD5E1 !important;">
+        <div class="border-top border-secondary pt-3 text-center small footer-subtext" id="footerBottomText" style="color: #CBD5E1 !important;">
             Adhikar Saathi • National Citizen Statutory Guidance & Legal Literacy Platform • Republic of India
         </div>
     </div>
@@ -1539,27 +1591,27 @@
 <nav class="mobile-bottom-nav">
     <button type="button" class="mobile-nav-btn active" id="mob-ask-btn" onclick="switchMobileTab('ask')">
         <i class="bi bi-compass-fill"></i>
-        <span>Guide</span>
+        <span id="mobTabGuide">Guide</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-myths-btn" onclick="switchMobileTab('myths')">
         <i class="bi bi-shield-shaded"></i>
-        <span>Facts</span>
+        <span id="mobTabMyths">Facts</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-quiz-btn" onclick="switchMobileTab('quiz')">
         <i class="bi bi-mortarboard-fill"></i>
-        <span>Quiz</span>
+        <span id="mobTabQuiz">Quiz</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-dlsa-btn" onclick="switchMobileTab('dlsa')">
         <i class="bi bi-building-check"></i>
-        <span>Clinics</span>
+        <span id="mobTabAid">Clinics</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-browse-btn" onclick="switchMobileTab('browse')">
         <i class="bi bi-journal-bookmark-fill"></i>
-        <span>Acts</span>
+        <span id="mobTabLibrary">Acts</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-survey-btn" onclick="switchMobileTab('survey')">
         <i class="bi bi-bar-chart-steps"></i>
-        <span>Survey</span>
+        <span id="mobTabInsights">Survey</span>
     </button>
 </nav>
 
