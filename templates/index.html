@@ -851,6 +851,26 @@
             background: #FFFFFF !important;
             border-left: 1px solid rgba(0, 0, 0, 0.1) !important;
             box-shadow: -8px 0 32px rgba(15, 23, 42, 0.20) !important;
+            overscroll-behavior: contain !important;
+            overscroll-behavior-y: contain !important;
+        }
+        .mobile-sidebar-offcanvas .offcanvas-body {
+            overscroll-behavior: contain !important;
+            overscroll-behavior-y: contain !important;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y !important;
+        }
+
+        /* Lock background document scrolling when mobile sidebar is open */
+        html.sidebar-open,
+        body.sidebar-open {
+            overflow: hidden !important;
+            overflow-y: hidden !important;
+            touch-action: none;
+        }
+        html.sidebar-open .mobile-sidebar-offcanvas,
+        body.sidebar-open .mobile-sidebar-offcanvas {
+            touch-action: auto;
         }
         .sidebar-lang-card {
             background: #F8FAFC;
@@ -1757,7 +1777,7 @@
 </nav>
 
 <!-- Mobile Navigation Sidebar (Offcanvas Drawer) -->
-<div class="offcanvas offcanvas-end mobile-sidebar-offcanvas" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+<div class="offcanvas offcanvas-end mobile-sidebar-offcanvas" data-bs-scroll="false" data-bs-backdrop="true" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
     <div class="offcanvas-header border-bottom py-3 px-3 px-sm-4 bg-dark text-white">
         <div class="d-flex align-items-center">
             <div class="emblem-badge me-2 flex-shrink-0" style="width: 38px; height: 38px;">
@@ -2786,28 +2806,76 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     } catch(e) {}
 
-    // Synchronize bottom nav visibility with mobile sidebar drawer
+    // Synchronize bottom nav visibility with mobile sidebar drawer and prevent background scroll bleed
     const mobileSidebarEl = document.getElementById('mobileSidebar');
     const bottomNavEl = document.getElementById('mobileBottomNav');
+    const sidebarBody = document.querySelector('.mobile-sidebar-offcanvas .offcanvas-body');
+
     if (mobileSidebarEl) {
         mobileSidebarEl.addEventListener('show.bs.offcanvas', function () {
             document.body.classList.add('sidebar-open');
+            document.documentElement.classList.add('sidebar-open');
             if (bottomNavEl) {
                 bottomNavEl.classList.add('nav-hidden');
             }
         });
         mobileSidebarEl.addEventListener('hide.bs.offcanvas', function () {
             document.body.classList.remove('sidebar-open');
+            document.documentElement.classList.remove('sidebar-open');
             if (bottomNavEl) {
                 bottomNavEl.classList.remove('nav-hidden');
             }
         });
         mobileSidebarEl.addEventListener('hidden.bs.offcanvas', function () {
             document.body.classList.remove('sidebar-open');
+            document.documentElement.classList.remove('sidebar-open');
             if (bottomNavEl) {
                 bottomNavEl.classList.remove('nav-hidden');
             }
         });
+    }
+
+    // Prevent background page touch scrolling when sidebar is open
+    document.addEventListener('touchmove', function(e) {
+        if (document.body.classList.contains('sidebar-open')) {
+            if (!e.target.closest('.offcanvas-body')) {
+                e.preventDefault();
+            }
+        }
+    }, { passive: false });
+
+    // Prevent background wheel scrolling when sidebar is open
+    window.addEventListener('wheel', function(e) {
+        if (document.body.classList.contains('sidebar-open')) {
+            if (!e.target.closest('.offcanvas-body')) {
+                e.preventDefault();
+            }
+        }
+    }, { passive: false });
+
+    // Prevent boundary scroll chaining at the top and bottom of sidebar
+    if (sidebarBody) {
+        let touchStartY = 0;
+        sidebarBody.addEventListener('touchstart', function(e) {
+            if (e.touches && e.touches.length === 1) {
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        sidebarBody.addEventListener('touchmove', function(e) {
+            if (!document.body.classList.contains('sidebar-open')) return;
+            if (e.touches && e.touches.length === 1) {
+                const touchY = e.touches[0].clientY;
+                const isScrollingUp = touchY > touchStartY; // pull down
+                const isScrollingDown = touchY < touchStartY; // push up
+                const isAtTop = sidebarBody.scrollTop <= 0;
+                const isAtBottom = sidebarBody.scrollTop + sidebarBody.clientHeight >= sidebarBody.scrollHeight - 1;
+
+                if ((isAtTop && isScrollingUp) || (isAtBottom && isScrollingDown)) {
+                    e.preventDefault();
+                }
+            }
+        }, { passive: false });
     }
 });
 
