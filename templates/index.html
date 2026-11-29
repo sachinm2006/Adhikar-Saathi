@@ -406,16 +406,26 @@
             -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid rgba(226, 232, 240, 0.85);
             box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
-            z-index: 1050;
+            z-index: 1040;
             justify-content: space-around;
             align-items: center;
             padding: 0 4px;
             padding-bottom: env(safe-area-inset-bottom, 0px);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0.28s ease;
+        }
+
+        /* Disappear when mobile sidebar drawer opens; Reappear when closed */
+        body.sidebar-open .mobile-bottom-nav,
+        .mobile-bottom-nav.nav-hidden {
+            transform: translateY(100%) !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            visibility: hidden !important;
         }
 
         @media (min-width: 768px) {
             .mobile-bottom-nav {
-                display: none;
+                display: none !important;
             }
         }
 
@@ -1719,14 +1729,14 @@
 </footer>
 
 <!-- Mobile Bottom Navigation Bar (Guaranteed Single-Row & Aligned) -->
-<nav class="mobile-bottom-nav">
+<nav class="mobile-bottom-nav" id="mobileBottomNav">
     <button type="button" class="mobile-nav-btn active" id="mob-ask-btn" onclick="switchMobileTab('ask')">
         <i class="bi bi-compass-fill"></i>
         <span id="mobTabGuide">Guide</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-myths-btn" onclick="switchMobileTab('myths')">
         <i class="bi bi-shield-shaded"></i>
-        <span id="mobTabMyths">Facts</span>
+        <span id="mobTabMyths">Myths</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-quiz-btn" onclick="switchMobileTab('quiz')">
         <i class="bi bi-mortarboard-fill"></i>
@@ -1734,15 +1744,15 @@
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-dlsa-btn" onclick="switchMobileTab('dlsa')">
         <i class="bi bi-building-check"></i>
-        <span id="mobTabAid">Clinics</span>
+        <span id="mobTabAid">Aid</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-browse-btn" onclick="switchMobileTab('browse')">
         <i class="bi bi-journal-bookmark-fill"></i>
-        <span id="mobTabLibrary">Acts</span>
+        <span id="mobTabLibrary">Library</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-survey-btn" onclick="switchMobileTab('survey')">
         <i class="bi bi-bar-chart-steps"></i>
-        <span id="mobTabInsights">Survey</span>
+        <span id="mobTabInsights">Insights</span>
     </button>
 </nav>
 
@@ -2747,13 +2757,13 @@ function applyTranslations(langKey) {
     setText('footerDisclaimerText', t.footer_disclaimer_text);
     setText('footerBottomText', t.footer_bottom);
     
-    // Mobile Bottom Nav Elements
-    setText('mobTabGuide', t.tab_guide);
-    setText('mobTabMyths', t.tab_myths);
-    setText('mobTabQuiz', t.tab_quiz);
-    setText('mobTabAid', t.tab_aid);
-    setText('mobTabLibrary', t.tab_library);
-    setText('mobTabInsights', t.tab_insights);
+    // Mobile Bottom Nav Elements (Concise single-word labels)
+    setText('mobTabGuide', t.mob_guide || t.tab_guide);
+    setText('mobTabMyths', t.mob_myths || t.tab_myths);
+    setText('mobTabQuiz', t.mob_quiz || t.tab_quiz);
+    setText('mobTabAid', t.mob_aid || t.tab_aid);
+    setText('mobTabLibrary', t.mob_library || t.tab_library);
+    setText('mobTabInsights', t.mob_insights || t.tab_insights);
     
     // Mobile Sidebar Elements
     setText('sideTabGuide', t.tab_guide);
@@ -2767,7 +2777,7 @@ function applyTranslations(langKey) {
     setText('sidebarLangLabel', t.lang_label);
 }
 
-// Initialize language on DOM ready
+// Initialize language and offcanvas listeners on DOM ready
 document.addEventListener('DOMContentLoaded', function() {
     try {
         const savedLang = localStorage.getItem('adhikar_app_language');
@@ -2775,6 +2785,30 @@ document.addEventListener('DOMContentLoaded', function() {
             changeGlobalLanguage(savedLang);
         }
     } catch(e) {}
+
+    // Synchronize bottom nav visibility with mobile sidebar drawer
+    const mobileSidebarEl = document.getElementById('mobileSidebar');
+    const bottomNavEl = document.getElementById('mobileBottomNav');
+    if (mobileSidebarEl) {
+        mobileSidebarEl.addEventListener('show.bs.offcanvas', function () {
+            document.body.classList.add('sidebar-open');
+            if (bottomNavEl) {
+                bottomNavEl.classList.add('nav-hidden');
+            }
+        });
+        mobileSidebarEl.addEventListener('hide.bs.offcanvas', function () {
+            document.body.classList.remove('sidebar-open');
+            if (bottomNavEl) {
+                bottomNavEl.classList.remove('nav-hidden');
+            }
+        });
+        mobileSidebarEl.addEventListener('hidden.bs.offcanvas', function () {
+            document.body.classList.remove('sidebar-open');
+            if (bottomNavEl) {
+                bottomNavEl.classList.remove('nav-hidden');
+            }
+        });
+    }
 });
 
 </script>
