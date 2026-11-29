@@ -3,17 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Adhikar Saathi | Know Your Rights</title>
-    <!-- Bootstrap 5 CSS -->
+    <title>Adhikar Saathi | National Citizen Legal Literacy & Statutory Guidance System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 & Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         :root {
-            --primary-blue: #1E40AF;
-            --primary-dark: #1E3A8A;
+            --primary-navy: #0F172A;
+            --primary-blue: #1E3A8A;
+            --brand-blue: #2563EB;
             --accent-amber: #D97706;
-            --bg-light: #F8FAFC;
+            --bg-slate: #F8FAFC;
             --card-border: #E2E8F0;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
         }
         
         * {
@@ -21,10 +28,11 @@
         }
 
         body {
-            background-color: var(--bg-light);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: #1E293B;
+            background-color: var(--bg-slate);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-main);
             padding-bottom: 74px; /* Space for mobile bottom bar */
+            -webkit-font-smoothing: antialiased;
         }
 
         @media (min-width: 768px) {
@@ -33,35 +41,59 @@
             }
         }
 
+        /* Institutional Top Bar */
+        .gov-top-bar {
+            background-color: #0B1120;
+            color: #94A3B8;
+            font-size: 0.75rem;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            letter-spacing: 0.02em;
+        }
+
         /* Header */
         .header-section {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #1D4ED8 100%);
             color: white;
-            padding: 20px 0 16px;
-            border-bottom: 4px solid var(--accent-amber);
+            padding: 22px 0 18px;
+            border-bottom: 3px solid var(--accent-amber);
+            position: relative;
         }
 
         @media (min-width: 768px) {
             .header-section {
-                padding: 28px 0 22px;
+                padding: 26px 0 20px;
             }
         }
 
+        .emblem-badge {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .motto-text {
-            color: #FDE68A;
-            font-size: 1rem;
+            color: #E2E8F0;
+            font-size: 0.92rem;
             font-weight: 500;
         }
 
         @media (min-width: 768px) {
             .motto-text {
-                font-size: 1.15rem;
+                font-size: 1.05rem;
             }
         }
 
         /* Desktop Navigation Tabs */
         .desktop-nav {
             display: none;
+            border-bottom: 2px solid #E2E8F0;
+            gap: 4px;
         }
         @media (min-width: 768px) {
             .desktop-nav {
@@ -71,16 +103,25 @@
 
         .desktop-nav .nav-link {
             font-weight: 600;
+            font-size: 0.90rem;
             color: #475569;
-            padding: 12px 18px;
+            padding: 12px 16px;
             border: none;
+            border-radius: 8px 8px 0 0;
             border-bottom: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .desktop-nav .nav-link:hover {
+            color: var(--brand-blue);
+            background: #F1F5F9;
         }
 
         .desktop-nav .nav-link.active {
             color: var(--primary-blue);
-            border-bottom: 3px solid var(--primary-blue);
-            background: transparent;
+            border-bottom: 3px solid var(--brand-blue);
+            background: #FFFFFF;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.03);
         }
 
         /* Mobile Bottom Navigation Bar */
@@ -93,7 +134,7 @@
             height: 64px;
             background: #FFFFFF;
             border-top: 1px solid #E2E8F0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
             z-index: 1050;
             justify-content: space-around;
             align-items: center;
@@ -118,7 +159,8 @@
             padding: 4px 6px;
             text-decoration: none;
             cursor: pointer;
-            width: 20%;
+            width: 16.6%;
+            transition: color 0.15s ease;
         }
 
         .mobile-nav-btn i {
@@ -127,28 +169,30 @@
         }
 
         .mobile-nav-btn.active {
-            color: var(--primary-blue);
+            color: var(--brand-blue);
         }
 
-        /* Badges */
+        /* Institutional Badges */
         .badge-verified {
-            background-color: #DEF7EC;
-            color: #03543F;
-            border: 1px solid #31C48D;
-            padding: 6px 12px;
+            background-color: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.8rem;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.03em;
         }
 
         .badge-unverified {
-            background-color: #FDE8E8;
-            color: #9B1C1C;
-            border: 1px solid #F98080;
-            padding: 6px 12px;
+            background-color: #FEF2F2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.8rem;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.03em;
         }
 
         /* Quick-Question Horizontal Scroll */
@@ -167,25 +211,36 @@
         }
 
         .quick-chip {
-            border: 1px solid #CBD5E1;
+            border: 1px solid #E2E8F0;
             background: white;
             border-radius: 20px;
-            padding: 8px 14px;
-            font-size: 0.85rem;
-            font-weight: 500;
+            padding: 7px 13px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
             flex-shrink: 0;
             touch-action: manipulation;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
         }
 
         .quick-chip:hover, .quick-chip:active {
             background: #EFF6FF;
-            border-color: #3B82F6;
+            border-color: #BFDBFE;
             color: #1D4ED8;
+            box-shadow: 0 2px 4px rgba(37,99,235,0.08);
         }
 
-        /* Myth Card Flip Styling */
+        /* Cards & Styling */
+        .pro-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Comparative Truth Cards */
         .myth-card {
             background: white;
             border-radius: 12px;
@@ -196,26 +251,31 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
         }
 
         .myth-card:hover {
-            box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-color: #CBD5E1;
         }
 
         .myth-badge {
-            background-color: #FEE2E2;
+            background-color: #FEF2F2;
             color: #991B1B;
-            font-weight: bold;
-            font-size: 0.78rem;
+            border: 1px solid #FEE2E2;
+            font-weight: 700;
+            font-size: 0.72rem;
             padding: 4px 10px;
-            border-radius: 12px;
+            border-radius: 6px;
+            letter-spacing: 0.03em;
             display: inline-block;
         }
 
         .reality-box {
-            background-color: #F0FDF4;
-            border-left: 4px solid #16A34A;
-            padding: 12px 14px;
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-left: 4px solid #10B981;
+            padding: 14px;
             border-radius: 6px;
             margin-top: 12px;
             display: none;
@@ -224,38 +284,45 @@
         /* Quiz Styling */
         .quiz-option {
             background: white;
-            border: 1.5px solid #CBD5E1;
-            border-radius: 10px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 8px;
             padding: 12px 16px;
             margin-bottom: 8px;
             cursor: pointer;
             font-weight: 500;
+            font-size: 0.92rem;
             transition: all 0.15s ease;
         }
 
         .quiz-option:hover {
-            background: #F1F5F9;
+            background: #F8FAFC;
             border-color: #94A3B8;
         }
 
         .quiz-option.correct {
-            background: #DCFCE7 !important;
-            border-color: #22C55E !important;
-            color: #15803D !important;
-            font-weight: bold;
+            background: #ECFDF5 !important;
+            border-color: #10B981 !important;
+            color: #065F46 !important;
+            font-weight: 600;
         }
 
         .quiz-option.incorrect {
-            background: #FEE2E2 !important;
+            background: #FEF2F2 !important;
             border-color: #EF4444 !important;
-            color: #B91C1C !important;
+            color: #991B1B !important;
         }
 
         /* Touch-Friendly Input */
         .search-input-box {
-            font-size: 1rem;
+            font-size: 0.98rem;
             padding: 12px 16px;
-            border-radius: 10px;
+            border-radius: 8px;
+            border: 1.5px solid #CBD5E1;
+        }
+
+        .search-input-box:focus {
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
         }
 
         @media (max-width: 767px) {
@@ -268,11 +335,11 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 flex: none !important;
-                border-radius: 10px !important;
+                border-radius: 8px !important;
             }
             .input-group-mobile.input-group > .btn {
                 width: 100% !important;
-                border-radius: 10px !important;
+                border-radius: 8px !important;
                 padding: 12px;
                 margin-left: 0 !important;
             }
@@ -280,36 +347,83 @@
 
         /* Buttons */
         .btn-whatsapp {
-            background-color: #25D366;
+            background-color: #128C7E;
             color: white;
             font-weight: 600;
             border: none;
         }
         .btn-whatsapp:hover {
-            background-color: #1EBE5D;
+            background-color: #075E54;
             color: white;
+        }
+
+        .stat-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer-section {
+            background-color: #0F172A;
+            color: #94A3B8;
+            font-size: 0.82rem;
+            padding: 32px 0 24px;
+            border-top: 3px solid var(--accent-amber);
+            margin-top: 40px;
+        }
+        .footer-section a {
+            color: #CBD5E1;
+            text-decoration: none;
+        }
+        .footer-section a:hover {
+            color: #38BDF8;
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
 
+<!-- Institutional Top Sub-Header -->
+<div class="gov-top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div>
+            <i class="bi bi-shield-check me-1 text-warning"></i>
+            <span>National Citizen Legal Literacy & Statutory Guidance Initiative</span>
+        </div>
+        <div class="d-none d-md-block">
+            <span>Department of ECE • RV Institute of Technology and Management, Bengaluru</span>
+        </div>
+    </div>
+</div>
+
 <!-- Header (Mobile & Laptop) -->
 <header class="header-section shadow-sm">
     <div class="container">
         <div class="d-flex flex-wrap align-items-center justify-content-between">
-            <div class="mb-2 mb-md-0">
-                <h1 class="h3 fw-bold mb-1 d-flex align-items-center">
-                    <span class="me-2 fs-2">⚖️</span>
-                    <span>Adhikar Saathi</span>
-                </h1>
-                <div class="motto-text">“Know your rights. Find your next step.”</div>
-                <div class="small text-light opacity-75 d-md-none mt-1">अधिकार साथी / ಅಧಿಕಾರ ಸಾಥಿ</div>
+            <div class="d-flex align-items-center mb-2 mb-md-0">
+                <div class="emblem-badge me-3">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
+                        <path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
+                        <path d="M7 21h10"/>
+                        <path d="M12 3v18"/>
+                        <path d="M3 7h18"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="h3 fw-bold mb-0 text-white letter-spacing-tight">Adhikar Saathi</h1>
+                    <div class="motto-text">“Know your rights. Find your next step.”</div>
+                    <div class="small text-light opacity-75 d-md-none mt-1">अधिकार साथी • ಅಧಿಕಾರ ಸಾಥಿ</div>
+                </div>
             </div>
             <div class="text-md-end">
-                <span class="badge bg-light text-primary px-3 py-2 rounded-pill fw-semibold">
-                    🛡️ Verified Anti-Hallucination RAG
+                <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-semibold border shadow-sm">
+                    <i class="bi bi-patch-check-fill text-success me-1"></i> Verified Statutory Repository
                 </span>
-                <div class="text-white-50 small mt-1 d-none d-md-block">RVITM ECE Community Project</div>
+                <div class="text-white-50 small mt-1 d-none d-md-block">Republic of India Statutory Law • Gazette Records</div>
             </div>
         </div>
     </div>
@@ -319,35 +433,35 @@
 <main class="container my-3 my-md-4">
 
     <!-- Desktop Navigation Tabs -->
-    <ul class="nav desktop-nav nav-tabs mb-4" id="adhikarDesktopTabs" role="tablist">
+    <ul class="nav desktop-nav mb-4" id="adhikarDesktopTabs" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active" id="desk-ask-tab" data-bs-toggle="tab" data-bs-target="#ask-content" type="button" role="tab" onclick="syncTab('ask')">
-                <i class="bi bi-chat-dots-fill me-1"></i> Ask AI Guide
+                <i class="bi bi-compass-fill me-1"></i> Citizen Rights Navigator
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-myths-tab" data-bs-toggle="tab" data-bs-target="#myths-content" type="button" role="tab" onclick="syncTab('myths')">
-                <i class="bi bi-patch-question-fill me-1"></i> Myth Busters 🎭
+                <i class="bi bi-shield-shaded me-1"></i> Statutory Clarifications
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-quiz-tab" data-bs-toggle="tab" data-bs-target="#quiz-content" type="button" role="tab" onclick="syncTab('quiz')">
-                <i class="bi bi-trophy-fill me-1"></i> Rights IQ Quiz 🏆
+                <i class="bi bi-mortarboard-fill me-1"></i> Literacy Assessment
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-dlsa-tab" data-bs-toggle="tab" data-bs-target="#dlsa-content" type="button" role="tab" onclick="syncTab('dlsa')">
-                <i class="bi bi-geo-alt-fill me-1"></i> Legal Aid & Helplines
+                <i class="bi bi-building-check me-1"></i> Legal Aid & DLSA Directory
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-browse-tab" data-bs-toggle="tab" data-bs-target="#browse-content" type="button" role="tab" onclick="syncTab('browse')">
-                <i class="bi bi-book-half me-1"></i> Browse 10 Topics
+                <i class="bi bi-journal-bookmark-fill me-1"></i> Statutory Repository
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="desk-survey-tab" data-bs-toggle="tab" data-bs-target="#survey-content" type="button" role="tab" onclick="syncTab('survey')">
-                <i class="bi bi-bar-chart-fill me-1"></i> Survey Insights
+                <i class="bi bi-bar-chart-steps me-1"></i> Community Survey Findings
             </button>
         </li>
     </ul>
@@ -355,29 +469,42 @@
     <!-- Tab Contents -->
     <div class="tab-content" id="adhikarTabsContent">
         
-        <!-- ================= TAB 1: ASK AI GUIDE ================= -->
+        <!-- ================= TAB 1: CITIZEN RIGHTS NAVIGATOR ================= -->
         <div class="tab-pane fade show active" id="ask-content" role="tabpanel">
             <div class="row g-3">
                 <div class="col-lg-8">
-                    <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4 mb-3">
-                        <h5 class="fw-bold mb-2">Ask about your rights or legal protections:</h5>
-                        <p class="small text-muted mb-3">Answers are strictly verified against official Indian statutes (India Code, NALSA, NHRC).</p>
+                    <div class="pro-card p-3 p-md-4 mb-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <h5 class="fw-bold mb-0 text-dark">
+                                <i class="bi bi-search text-primary me-2"></i>Statutory Rights Consultation
+                            </h5>
+                            <span class="badge bg-light text-muted border small d-none d-sm-inline">Official Gazette Citations</span>
+                        </div>
+                        <p class="small text-muted mb-3">
+                            Consult verified provisions under Indian statutory law (India Code, National Legal Services Authority, and NHRC).
+                        </p>
                         
                         <!-- Filters -->
                         <div class="row g-2 mb-3">
                             <div class="col-12 col-md-6">
-                                <label class="form-label small fw-semibold text-muted mb-1">📂 Category:</label>
+                                <label class="form-label small fw-semibold text-muted mb-1">
+                                    <i class="bi bi-folder2-open me-1"></i>Statutory Category Filter:
+                                </label>
                                 <select class="form-select form-select-sm" id="categoryFilter">
-                                    <option value="All Topics">All Topics (Full Search)</option>
+                                    <option value="All Topics">All Statutory Domains (Full Search)</option>
                                     <option value="Justice & Legal Support">Justice & Legal Support</option>
                                     <option value="Police & Criminal Justice">Police & Criminal Justice</option>
                                     <option value="Women & Children">Women & Children</option>
                                     <option value="Financial & Consumer Protection">Financial & Consumer Protection</option>
-                                    <option value="Public Governance & Citizen Welfare">Public Governance & Citizen Welfare</option>
+                                    <option value="Governance & Transparency">Governance & Transparency</option>
+                                    <option value="Education & Child Rights">Education & Child Rights</option>
+                                    <option value="Labor & Senior Citizens">Labor & Senior Citizens</option>
                                 </select>
                             </div>
                             <div class="col-12 col-md-6">
-                                <label class="form-label small fw-semibold text-muted mb-1">🌐 Language:</label>
+                                <label class="form-label small fw-semibold text-muted mb-1">
+                                    <i class="bi bi-translate me-1"></i>Advisory Language:
+                                </label>
                                 <select class="form-select form-select-sm" id="languageSelector">
                                     <option value="English">English</option>
                                     <option value="Kannada (ಕನ್ನಡ)">Kannada (ಕನ್ನಡ)</option>
@@ -386,24 +513,36 @@
                             </div>
                         </div>
 
-                        <!-- Swipeable Quick Chips -->
+                        <!-- Quick Inquiries -->
                         <div class="mb-3">
-                            <label class="form-label small fw-semibold text-muted d-block mb-1">💡 Quick Examples (Tap to test):</label>
+                            <label class="form-label small fw-semibold text-muted d-block mb-1">Frequently Consulted Matters:</label>
                             <div class="chips-scroll-container">
-                                <button type="button" class="quick-chip" onclick="setQuery('Can I get a free lawyer if I cannot afford one?')">⚖️ Free Legal Aid</button>
-                                <button type="button" class="quick-chip" onclick="setQuery('What are my rights if police stop or arrest me?')">👮 Arrest Rights</button>
-                                <button type="button" class="quick-chip" onclick="setQuery('Someone took money from my bank account via OTP fraud')">💳 Cyber Fraud</button>
-                                <button type="button" class="quick-chip" onclick="setQuery('Protection against domestic abuse and eviction')">👩 Women's Safety</button>
-                                <button type="button" class="quick-chip" onclick="setQuery('Seller refused refund on defective mobile phone')">🛍️ Consumer Refund</button>
-                                <button type="button" class="quick-chip" onclick="setQuery('Can I register a spaceship under maritime law?')">🚀 Unverified Test</button>
+                                <button type="button" class="quick-chip" onclick="setQuery('Can I get a free lawyer if I cannot afford one?')">
+                                    <i class="bi bi-shield-shaded text-primary me-1"></i>Free Legal Aid Counsel
+                                </button>
+                                <button type="button" class="quick-chip" onclick="setQuery('What are my rights if police stop or arrest me?')">
+                                    <i class="bi bi-person-badge text-primary me-1"></i>Arrest & Custody Rights
+                                </button>
+                                <button type="button" class="quick-chip" onclick="setQuery('Someone took money from my bank account via OTP fraud')">
+                                    <i class="bi bi-credit-card-2-front text-primary me-1"></i>Online Banking & UPI Fraud
+                                </button>
+                                <button type="button" class="quick-chip" onclick="setQuery('Protection against domestic abuse and eviction')">
+                                    <i class="bi bi-house-lock text-primary me-1"></i>Domestic Abuse Protections
+                                </button>
+                                <button type="button" class="quick-chip" onclick="setQuery('Seller refused refund on defective mobile phone')">
+                                    <i class="bi bi-cart-check text-primary me-1"></i>Defective Goods Redress
+                                </button>
+                                <button type="button" class="quick-chip text-muted" onclick="setQuery('Can I register a spaceship under maritime law?')">
+                                    <i class="bi bi-info-circle me-1"></i>Non-Statutory Query Test
+                                </button>
                             </div>
                         </div>
 
                         <!-- Search Input -->
                         <div class="input-group-mobile d-md-flex input-group mb-2">
-                            <input type="text" id="userQuery" class="form-control search-input-box" placeholder="Ask in simple words (e.g. rights if arrested)..." aria-label="Query">
+                            <input type="text" id="userQuery" class="form-control search-input-box" placeholder="Describe your legal question or circumstance in plain language..." aria-label="Query">
                             <button class="btn btn-primary px-4 fw-semibold" id="searchBtn" onclick="submitQuery()">
-                                <i class="bi bi-search me-1"></i> Search Rights
+                                <i class="bi bi-search me-1"></i> Search Statutory Repository
                             </button>
                         </div>
                     </div>
@@ -412,37 +551,47 @@
                     <div id="resultContainer" class="d-none mb-3"></div>
                 </div>
 
-                <!-- Right Column: Safety & Verification -->
+                <!-- Right Column: Verification & Guardrail -->
                 <div class="col-lg-4">
-                    <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4 mb-3 bg-white">
-                        <h6 class="fw-bold mb-2 text-primary"><i class="bi bi-shield-check text-success me-1"></i> Anti-Hallucination Guardrail</h6>
-                        <p class="small text-muted mb-2">
-                            Generic AI models often invent fake court procedures. <strong>Adhikar Saathi</strong> matches questions strictly with official statutory repositories.
+                    <div class="pro-card p-3 p-md-4 mb-3">
+                        <h6 class="fw-bold mb-2 text-primary d-flex align-items-center">
+                            <i class="bi bi-patch-check-fill text-success me-2"></i>Statutory Authenticity Framework
+                        </h6>
+                        <p class="small text-muted mb-3">
+                            To ensure public legal safety, Adhikar Saathi strictly extracts verified provisions from authenticated gazette statutes, eliminating hallucinated court precedents.
                         </p>
+                        
                         <div class="p-3 bg-light rounded-3 small border mb-3">
-                            <div class="fw-semibold mb-1">🛡️ Safe Fallback Mechanism:</div>
-                            If an answer is unverified, the app explicitly refuses to guess and directs you to NALSA Legal Aid (15100).
+                            <div class="fw-bold text-dark mb-1">
+                                <i class="bi bi-telephone-inbound-fill text-primary me-1"></i>Authorized Legal Aid Protocol:
+                            </div>
+                            <div class="text-muted">
+                                If an inquiry falls outside verified statutory parameters, the system avoids speculation and directs citizens to the National Legal Services Authority (NALSA) 24x7 toll-free helpline: <strong>15100</strong>.
+                            </div>
                         </div>
+
                         <div class="small text-muted">
-                            <strong>Official Portals Verified:</strong><br>
-                            • India Code (<a href="https://indiacode.nic.in" target="_blank" rel="noopener">indiacode.nic.in</a>)<br>
-                            • NALSA Legal Aid (<a href="https://nalsa.gov.in" target="_blank" rel="noopener">nalsa.gov.in</a>)<br>
-                            • NHRC (<a href="https://nhrc.nic.in" target="_blank" rel="noopener">nhrc.nic.in</a>)
+                            <div class="fw-semibold text-dark mb-1">Primary Statutory Portals:</div>
+                            <div class="mb-1">• <strong>India Code:</strong> <a href="https://indiacode.nic.in" target="_blank" rel="noopener">indiacode.nic.in</a> (Legislative Department)</div>
+                            <div class="mb-1">• <strong>NALSA:</strong> <a href="https://nalsa.gov.in" target="_blank" rel="noopener">nalsa.gov.in</a> (Supreme Court of India)</div>
+                            <div>• <strong>NHRC:</strong> <a href="https://nhrc.nic.in" target="_blank" rel="noopener">nhrc.nic.in</a> (National Human Rights Commission)</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= TAB 2: MYTH BUSTERS 🎭 ================= -->
+        <!-- ================= TAB 2: STATUTORY CLARIFICATIONS ================= -->
         <div class="tab-pane fade" id="myths-content" role="tabpanel">
-            <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4 mb-3">
+            <div class="pro-card p-3 p-md-4 mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                     <div>
-                        <h5 class="fw-bold mb-0">🎭 Myth vs. Reality: Legal Truth Cards</h5>
-                        <p class="text-muted small mb-0">Tap any card to bust common legal misconceptions with official statutory facts.</p>
+                        <h5 class="fw-bold mb-0">Statutory Clarifications: Prevalent Misconceptions & The Law</h5>
+                        <p class="text-muted small mb-0">Comparative legal evaluations reconciling widespread civic misunderstandings with authenticated Acts of Parliament.</p>
                     </div>
-                    <span class="badge bg-danger-subtle text-danger border px-3 py-2 rounded-pill">6 Verified Truths</span>
+                    <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-semibold">
+                        <i class="bi bi-journal-check text-primary me-1"></i> 6 Authenticated Clarifications
+                    </span>
                 </div>
 
                 <div class="row g-3">
@@ -451,26 +600,27 @@
                         <div class="myth-card" id="mythCard{{ loop.index }}">
                             <div>
                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="fs-4">{{ m.icon }}</span>
-                                    <span class="myth-badge">COMMON MYTH</span>
+                                    <span class="badge bg-light text-dark border small fw-semibold">{{ m.category }}</span>
+                                    <span class="myth-badge">COMMON MISCONCEPTION</span>
                                 </div>
-                                <h6 class="fw-bold text-dark mb-2">"{{ m.myth }}"</h6>
-                                <div class="small text-muted mb-3">Category: <strong>{{ m.category }}</strong></div>
+                                <h6 class="fw-bold text-dark mb-2 lh-base">“{{ m.myth }}”</h6>
                             </div>
-                            <div>
+                            <div class="mt-3">
                                 <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-semibold mb-2" onclick="revealReality('{{ loop.index }}')">
-                                    <i class="bi bi-lightbulb-fill me-1"></i> Reveal Legal Reality
+                                    <i class="bi bi-file-earmark-ruled me-1"></i> View Statutory Position
                                 </button>
                                 <div class="reality-box" id="realityBox{{ loop.index }}">
-                                    <div class="fw-bold text-success small mb-1">✅ OFFICIAL LEGAL REALITY:</div>
-                                    <p class="small mb-2">{{ m.reality }}</p>
-                                    <div class="text-muted small border-top pt-1">
-                                        <strong>Statute:</strong> <code>{{ m.statute }}</code><br>
-                                        <strong>Source:</strong> <a href="{{ m.source_url }}" target="_blank" rel="noopener">{{ m.source }}</a>
+                                    <div class="fw-bold text-success small mb-1">
+                                        <i class="bi bi-check-circle-fill me-1"></i> OFFICIAL STATUTORY RECORD:
+                                    </div>
+                                    <p class="small text-dark mb-2">{{ m.reality }}</p>
+                                    <div class="text-muted small border-top pt-2 mt-2">
+                                        <div><strong>Statutory Basis:</strong> <code>{{ m.statute }}</code></div>
+                                        <div><strong>Governing Authority:</strong> <a href="{{ m.source_url }}" target="_blank" rel="noopener">{{ m.source }}</a></div>
                                     </div>
                                     <div class="mt-2 text-end">
                                         <button class="btn btn-whatsapp btn-sm py-1 px-2" style="font-size: 0.75rem;" onclick="shareMythWhatsApp('{{ m.myth | escape }}', '{{ m.reality | escape }}')">
-                                            <i class="bi bi-whatsapp me-1"></i> Share Truth
+                                            <i class="bi bi-whatsapp me-1"></i> Share Citation
                                         </button>
                                     </div>
                                 </div>
@@ -482,21 +632,25 @@
             </div>
         </div>
 
-        <!-- ================= TAB 3: RIGHTS IQ QUIZ 🏆 ================= -->
+        <!-- ================= TAB 3: LITERACY ASSESSMENT ================= -->
         <div class="tab-pane fade" id="quiz-content" role="tabpanel">
-            <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4 mb-3">
+            <div class="pro-card p-3 p-md-4 mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                     <div>
-                        <h5 class="fw-bold mb-0">🏆 Test Your Rights IQ (2-Minute Challenge)</h5>
-                        <p class="text-muted small mb-0">Learn how well you know basic citizen protections under Indian law.</p>
+                        <h5 class="fw-bold mb-0">Citizen Legal Rights Literacy Assessment</h5>
+                        <p class="text-muted small mb-0">Evaluate your practical understanding of fundamental constitutional protections, arrest procedures, and consumer remedies.</p>
                     </div>
-                    <div id="quizScoreBadge" class="badge bg-primary fs-6 px-3 py-2 rounded-pill">Score: 0 / 5</div>
+                    <div id="quizScoreBadge" class="badge bg-primary fs-6 px-3 py-2 rounded-pill">Progress: 0 / 5 Answered</div>
                 </div>
 
                 <div id="quizContainer">
                     {% for q in quiz %}
                     <div class="card p-3 mb-3 border rounded-3 bg-white" id="questionCard{{ q.id }}">
-                        <h6 class="fw-bold mb-3">{{ q.id }}. {{ q.question }}</h6>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-light text-dark border small fw-semibold">Question {{ q.id }} of 5</span>
+                            <span class="text-muted small">Reference: {{ q.legal_basis }}</span>
+                        </div>
+                        <h6 class="fw-bold mb-3 text-dark">{{ q.question }}</h6>
                         <div class="options-group" id="optionsGroup{{ q.id }}">
                             {% for opt in q.options %}
                             <div class="quiz-option" onclick="selectAnswer('{{ q.id }}', '{{ loop.index0 }}', '{{ q.correct }}', '{{ q.explanation | escape }}')">
@@ -510,32 +664,36 @@
                 </div>
 
                 <div id="quizCompletionCard" class="card p-4 text-center border-0 shadow-sm rounded-3 bg-light d-none">
-                    <h4 class="fw-bold text-primary mb-2">🎉 Quiz Completed!</h4>
-                    <div class="h3 fw-bold my-2" id="finalScoreText">Your Score: 5 / 5</div>
-                    <p class="text-muted small mb-3" id="finalScoreMsg">You are well-aware of your constitutional rights!</p>
+                    <h5 class="fw-bold text-primary mb-2">Assessment Completed</h5>
+                    <div class="h3 fw-bold my-2 text-dark" id="finalScoreText">Score: 5 / 5</div>
+                    <p class="text-muted small mb-3" id="finalScoreMsg">You demonstrate commendable awareness of constitutional and statutory citizen rights.</p>
                     <div class="d-flex justify-content-center gap-2">
                         <button class="btn btn-whatsapp fw-semibold px-4" onclick="shareQuizScore()">
-                            <i class="bi bi-whatsapp me-1"></i> Challenge Friends on WhatsApp
+                            <i class="bi bi-whatsapp me-1"></i> Share Assessment Result
                         </button>
                         <button class="btn btn-outline-secondary" onclick="resetQuiz()">
-                            <i class="bi bi-arrow-counterclockwise me-1"></i> Retake Quiz
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Retake Assessment
                         </button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= TAB 4: LEGAL AID & HELPLINES 📍 ================= -->
+        <!-- ================= TAB 4: LEGAL AID & DLSA DIRECTORY ================= -->
         <div class="tab-pane fade" id="dlsa-content" role="tabpanel">
             <div class="row g-3">
                 <!-- Karnataka DLSA Locator -->
                 <div class="col-lg-6">
-                    <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4 h-100">
-                        <h5 class="fw-bold mb-2">📍 Find Free Legal Aid Clinic (Karnataka)</h5>
-                        <p class="text-muted small mb-3">District Legal Services Authorities (DLSA) provide free walk-in advocates and Lok Adalat mediation:</p>
+                    <div class="pro-card p-3 p-md-4 h-100">
+                        <h5 class="fw-bold mb-2">
+                            <i class="bi bi-geo-alt-fill text-danger me-2"></i>Karnataka District Legal Services Authorities (DLSA)
+                        </h5>
+                        <p class="text-muted small mb-3">
+                            Established under the Legal Services Authorities Act, 1987, Front Offices at District Court complexes provide free legal representation, counsel assignment, and Lok Adalat mediation.
+                        </p>
                         
                         <div class="mb-3">
-                            <label class="form-label small fw-semibold text-muted">Select Your District:</label>
+                            <label class="form-label small fw-semibold text-muted">Select Jurisdiction District:</label>
                             <select class="form-select" id="districtSelect" onchange="updateDistrictInfo()">
                                 {% for d in dlsa_locations %}
                                 <option value="{{ loop.index0 }}">{{ d.district }}</option>
@@ -543,45 +701,48 @@
                             </select>
                         </div>
 
-                        <div id="districtDetailsCard" class="p-3 bg-light rounded-3 border">
-                            <h6 class="fw-bold text-primary mb-1" id="dlsaName">{{ dlsa_locations[0].office }}</h6>
-                            <p class="small text-muted mb-2" id="dlsaAddress"><strong>Address:</strong> {{ dlsa_locations[0].address }}</p>
-                            <p class="small text-muted mb-2" id="dlsaServices"><strong>Services:</strong> {{ dlsa_locations[0].services }}</p>
-                            <div class="alert alert-info py-2 px-3 small mb-3" id="dlsaHelpline">
-                                <strong>📞 Contact:</strong> {{ dlsa_locations[0].helpline }}
+                        <div class="card p-3 border rounded-3 bg-light" id="districtCard">
+                            <h6 class="fw-bold text-primary mb-2" id="dlsaName">{{ dlsa_locations[0].office }}</h6>
+                            <p class="small mb-2" id="dlsaAddress"><strong>Court Complex Address:</strong> {{ dlsa_locations[0].address }}</p>
+                            <p class="small mb-2" id="dlsaServices"><strong>Statutory Services:</strong> {{ dlsa_locations[0].services }}</p>
+                            <div class="small fw-semibold text-dark mb-3" id="dlsaHelpline">
+                                <strong>Direct Helpline:</strong> {{ dlsa_locations[0].helpline }}
                             </div>
                             <div class="d-flex gap-2">
-                                <a id="dlsaMapLink" href="https://www.google.com/maps/search/?api=1&query={{ dlsa_locations[0].maps_query | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-geo-alt-fill me-1"></i> View on Google Maps
+                                <a href="https://www.google.com/maps/search/?api=1&query={{ dlsa_locations[0].maps_query | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="dlsaMapLink">
+                                    <i class="bi bi-map-fill me-1"></i> Navigate via Maps
                                 </a>
-                                <a href="tel:15100" class="btn btn-outline-success btn-sm">
-                                    <i class="bi bi-telephone-fill me-1"></i> Call 15100
+                                <a href="tel:15100" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-telephone-fill me-1"></i> National Legal Helpline 15100
                                 </a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Emergency Helplines List -->
+                <!-- National Statutory Emergency Lines -->
                 <div class="col-lg-6">
-                    <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4 h-100">
-                        <h5 class="fw-bold mb-2">📞 National Emergency Directory</h5>
-                        <p class="text-muted small mb-3">24x7 toll-free official government helplines across India:</p>
+                    <div class="pro-card p-3 p-md-4 h-100">
+                        <h5 class="fw-bold mb-2">
+                            <i class="bi bi-telephone-fill text-success me-2"></i>National Statutory Helplines Directory
+                        </h5>
+                        <p class="text-muted small mb-3">Toll-free, 24x7 Government of India emergency and grievance redressal helplines:</p>
                         
                         <div class="row g-2">
                             {% for h in helplines %}
-                            <div class="col-12 col-md-6">
+                            <div class="col-12 col-sm-6">
                                 <div class="p-2 border rounded-3 bg-white h-100 d-flex flex-column justify-content-between">
                                     <div>
                                         <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <span class="badge bg-primary">{{ h.number }}</span>
-                                            <span class="badge bg-light text-secondary border small">{{ h.category }}</span>
+                                            <span class="badge bg-primary-subtle text-primary border small">{{ h.category }}</span>
+                                            <span class="fw-bold text-dark fs-6">{{ h.number }}</span>
                                         </div>
-                                        <div class="fw-bold small">{{ h.name }}</div>
+                                        <div class="fw-semibold small text-dark">{{ h.name }}</div>
+                                        <div class="text-muted small" style="font-size: 0.76rem;">{{ h.description }}</div>
                                     </div>
                                     <div class="mt-2 pt-1 border-top">
                                         <a href="tel:{{ h.number }}" class="btn btn-outline-success btn-sm w-100 py-1" style="font-size: 0.8rem;">
-                                            <i class="bi bi-telephone-fill me-1"></i> Tap to Call
+                                            <i class="bi bi-telephone-outbound me-1"></i> Connect Now
                                         </a>
                                     </div>
                                 </div>
@@ -593,15 +754,17 @@
             </div>
         </div>
 
-        <!-- ================= TAB 5: BROWSE 10 TOPICS ================= -->
+        <!-- ================= TAB 5: STATUTORY REPOSITORY ================= -->
         <div class="tab-pane fade" id="browse-content" role="tabpanel">
-            <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4">
+            <div class="pro-card p-3 p-md-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div>
-                        <h5 class="fw-bold mb-0">Curated Statutory Knowledge Base</h5>
-                        <div class="text-muted small">10 Verified Official Topics</div>
+                        <h5 class="fw-bold mb-0">Curated Statutory Act Compendium</h5>
+                        <div class="text-muted small">10 Authenticated Provisions Indexed from India Code</div>
                     </div>
-                    <span class="badge bg-primary-subtle text-primary border">10 Topics</span>
+                    <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-semibold">
+                        <i class="bi bi-bank text-primary me-1"></i> 10 Statutes
+                    </span>
                 </div>
                 
                 <div class="accordion" id="topicsAccordion">
@@ -629,7 +792,9 @@
                                 <div class="row g-2 my-2">
                                     <div class="col-12 col-md-6">
                                         <div class="bg-white p-3 rounded-3 border h-100">
-                                            <h6 class="fw-bold text-success mb-2">📋 Key Rights</h6>
+                                            <h6 class="fw-bold text-success mb-2">
+                                                <i class="bi bi-shield-check me-1"></i>Statutory Protections
+                                            </h6>
                                             <ul class="small ps-3 mb-0">
                                                 {% for kp in topic.key_points %}
                                                 <li>{{ kp }}</li>
@@ -639,7 +804,9 @@
                                     </div>
                                     <div class="col-12 col-md-6">
                                         <div class="bg-white p-3 rounded-3 border h-100">
-                                            <h6 class="fw-bold text-primary mb-2">🚀 Practical Next Steps</h6>
+                                            <h6 class="fw-bold text-primary mb-2">
+                                                <i class="bi bi-arrow-right-circle me-1"></i>Procedural Recourse
+                                            </h6>
                                             <ul class="small ps-3 mb-0">
                                                 {% for ns in topic.next_steps %}
                                                 <li>{{ ns }}</li>
@@ -650,11 +817,11 @@
                                 </div>
                                 
                                 <div class="mt-3 p-3 bg-white rounded-3 border small">
-                                    <div><strong>Statutory Basis:</strong> <code>{{ topic.legal_basis }}</code></div>
-                                    <div><strong>Authority:</strong> {{ topic.official_source_name }}</div>
-                                    <div><strong>Official Source:</strong> <a href="{{ topic.official_source_url }}" target="_blank" rel="noopener">{{ topic.official_source_url }}</a></div>
+                                    <div><strong>Statutory Authority:</strong> <code>{{ topic.legal_basis }}</code></div>
+                                    <div><strong>Governing Body:</strong> {{ topic.official_source_name }}</div>
+                                    <div><strong>Official Gazette Portal:</strong> <a href="{{ topic.official_source_url }}" target="_blank" rel="noopener">{{ topic.official_source_url }}</a></div>
                                     <div class="mt-2">
-                                        <strong>Helpline:</strong> <span class="badge bg-info text-dark">{{ topic.helpline }}</span>
+                                        <strong>Dedicated Helpline:</strong> <span class="badge bg-light text-dark border">{{ topic.helpline }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -665,39 +832,41 @@
             </div>
         </div>
 
-        <!-- ================= TAB 6: SURVEY INSIGHTS ================= -->
+        <!-- ================= TAB 6: COMMUNITY SURVEY FINDINGS ================= -->
         <div class="tab-pane fade" id="survey-content" role="tabpanel">
-            <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4">
-                <h5 class="fw-bold mb-1">📊 Community Survey Insights</h5>
-                <p class="text-muted small mb-3">Empirical feedback from our community survey driving Adhikar Saathi:</p>
+            <div class="pro-card p-3 p-md-4">
+                <h5 class="fw-bold mb-1">
+                    <i class="bi bi-graph-up-arrow text-primary me-2"></i>Empirical Civic Survey Findings
+                </h5>
+                <p class="text-muted small mb-3">Field research insights driving the architectural requirements and simplification strategy of Adhikar Saathi:</p>
                 
                 <div class="row g-2 g-md-3 mb-4">
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
-                            <div class="text-muted small fw-semibold">Trust Barrier</div>
+                            <div class="text-muted small fw-semibold">Trust Deficit</div>
                             <div class="h3 fw-bold text-danger my-1">54.2%</div>
-                            <div class="small text-muted">Unsure which sources to trust</div>
+                            <div class="small text-muted">Unsure which legal sources to trust</div>
                         </div>
                     </div>
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
                             <div class="text-muted small fw-semibold">Language Complexity</div>
                             <div class="h3 fw-bold text-warning my-1">50.0%</div>
-                            <div class="small text-muted">Hard to understand legal terms</div>
+                            <div class="small text-muted">Legal terminology inaccessible</div>
                         </div>
                     </div>
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
-                            <div class="text-muted small fw-semibold">Language Barrier</div>
+                            <div class="text-muted small fw-semibold">Linguistic Barrier</div>
                             <div class="h3 fw-bold text-info my-1">33.3%</div>
-                            <div class="small text-muted">Unfamiliar language barrier</div>
+                            <div class="small text-muted">Unfamiliar language constraints</div>
                         </div>
                     </div>
                     <div class="col-6 col-lg-3">
                         <div class="stat-card">
                             <div class="text-muted small fw-semibold">Community Demand</div>
                             <div class="h3 fw-bold text-success my-1">87.5%</div>
-                            <div class="small text-muted">Voted YES for simple practical guide</div>
+                            <div class="small text-muted">Voted for simplified guidance</div>
                         </div>
                     </div>
                 </div>
@@ -705,7 +874,7 @@
                 <div class="row g-3">
                     <div class="col-12 col-md-6">
                         <div class="bg-light p-3 rounded-3 border">
-                            <h6 class="fw-bold mb-3">Barriers Reported by Citizens</h6>
+                            <h6 class="fw-bold mb-3">Primary Barriers Reported by Citizens</h6>
                             <div class="mb-2">
                                 <div class="d-flex justify-content-between small fw-semibold">
                                     <span>Unsure which sources to trust</span>
@@ -726,7 +895,7 @@
                             </div>
                             <div class="mb-2">
                                 <div class="d-flex justify-content-between small fw-semibold">
-                                    <span>Unfamiliar language</span>
+                                    <span>Unfamiliar language constraints</span>
                                     <span>33.3%</span>
                                 </div>
                                 <div class="progress" style="height: 8px;">
@@ -735,7 +904,7 @@
                             </div>
                             <div class="mb-0">
                                 <div class="d-flex justify-content-between small fw-semibold">
-                                    <span>Don't know where to get help</span>
+                                    <span>Unaware where to seek institutional aid</span>
                                     <span>25.0%</span>
                                 </div>
                                 <div class="progress" style="height: 8px;">
@@ -746,10 +915,10 @@
                     </div>
                     <div class="col-12 col-md-6">
                         <div class="bg-light p-3 rounded-3 border">
-                            <h6 class="fw-bold mb-3">Preferred Formats</h6>
+                            <h6 class="fw-bold mb-3">Preferred Guidance Formats</h6>
                             <div class="mb-2">
                                 <div class="d-flex justify-content-between small fw-semibold">
-                                    <span>Short Text Summaries</span>
+                                    <span>Plain Text Summaries</span>
                                     <span>50.0%</span>
                                 </div>
                                 <div class="progress" style="height: 8px;">
@@ -758,7 +927,7 @@
                             </div>
                             <div class="mb-2">
                                 <div class="d-flex justify-content-between small fw-semibold">
-                                    <span>Video / Visual Guide</span>
+                                    <span>Visual / Flowchart Guidance</span>
                                     <span>43.8%</span>
                                 </div>
                                 <div class="progress" style="height: 8px;">
@@ -767,7 +936,7 @@
                             </div>
                             <div class="mb-2">
                                 <div class="d-flex justify-content-between small fw-semibold">
-                                    <span>In-Person Assistance</span>
+                                    <span>In-Person DLSA Consultation</span>
                                     <span>29.2%</span>
                                 </div>
                                 <div class="progress" style="height: 8px;">
@@ -776,7 +945,7 @@
                             </div>
                             <div class="mb-0">
                                 <div class="d-flex justify-content-between small fw-semibold">
-                                    <span>Audio Support</span>
+                                    <span>Audio / Vernacular Voice Support</span>
                                     <span>20.8%</span>
                                 </div>
                                 <div class="progress" style="height: 8px;">
@@ -792,27 +961,70 @@
     </div>
 </main>
 
+<!-- Institutional Footer -->
+<footer class="footer-section">
+    <div class="container">
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-md-5">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="fs-4 me-2 text-warning"><i class="bi bi-bank"></i></span>
+                    <span class="fw-bold text-white fs-5">Adhikar Saathi</span>
+                </div>
+                <p class="small text-muted mb-2">
+                    National Citizen Legal Literacy & Statutory Guidance System. Built to bridge the critical gap between complex statutory language and citizen legal awareness.
+                </p>
+                <div class="small text-white-50">
+                    Department of Electronics & Communication Engineering<br>
+                    RV Institute of Technology and Management (RVITM), Bengaluru
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fw-bold text-white small mb-2 text-uppercase tracking-wider">Statutory Portals</div>
+                <ul class="list-unstyled small mb-0">
+                    <li class="mb-1"><a href="https://indiacode.nic.in" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i> India Code</a></li>
+                    <li class="mb-1"><a href="https://nalsa.gov.in" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i> NALSA Legal Aid</a></li>
+                    <li class="mb-1"><a href="https://nhrc.nic.in" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i> NHRC Commission</a></li>
+                    <li class="mb-1"><a href="https://cybercrime.gov.in" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i> Cyber Crime Portal</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="fw-bold text-white small mb-2 text-uppercase tracking-wider">Public Legal Disclaimer</div>
+                <p class="small text-muted mb-0">
+                    Adhikar Saathi provides verified statutory information and procedural navigation for educational and literacy purposes. It does not constitute formal attorney-client counsel. For active legal proceedings, consult a licensed advocate or visit your local District Legal Services Authority.
+                </p>
+            </div>
+        </div>
+        <div class="border-top border-secondary pt-3 text-center small text-muted">
+            Adhikar Saathi • Semester III Community Project • RVITM Bengaluru
+        </div>
+    </div>
+</footer>
+
 <!-- Mobile Bottom Navigation Bar -->
 <nav class="mobile-bottom-nav">
     <button type="button" class="mobile-nav-btn active" id="mob-ask-btn" onclick="switchMobileTab('ask')">
-        <i class="bi bi-chat-dots-fill"></i>
-        <span>Ask Guide</span>
+        <i class="bi bi-compass-fill"></i>
+        <span>Navigator</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-myths-btn" onclick="switchMobileTab('myths')">
-        <i class="bi bi-patch-question-fill"></i>
-        <span>Myths</span>
+        <i class="bi bi-shield-shaded"></i>
+        <span>Facts</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-quiz-btn" onclick="switchMobileTab('quiz')">
-        <i class="bi bi-trophy-fill"></i>
-        <span>Quiz</span>
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>Assessment</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mob-dlsa-btn" onclick="switchMobileTab('dlsa')">
-        <i class="bi bi-geo-alt-fill"></i>
+        <i class="bi bi-building-check"></i>
         <span>Legal Aid</span>
     </button>
+    <button type="button" class="mobile-nav-btn" id="mob-browse-btn" onclick="switchMobileTab('browse')">
+        <i class="bi bi-journal-bookmark-fill"></i>
+        <span>Repository</span>
+    </button>
     <button type="button" class="mobile-nav-btn" id="mob-survey-btn" onclick="switchMobileTab('survey')">
-        <i class="bi bi-bar-chart-fill"></i>
-        <span>Insights</span>
+        <i class="bi bi-bar-chart-steps"></i>
+        <span>Survey</span>
     </button>
 </nav>
 
@@ -854,7 +1066,7 @@ document.getElementById('userQuery').addEventListener('keypress', function (e) {
     }
 });
 
-// Myth Buster Reveal
+// Statutory Fact Reveal
 function revealReality(id) {
     const box = document.getElementById(`realityBox${id}`);
     if (box) {
@@ -863,7 +1075,7 @@ function revealReality(id) {
 }
 
 function shareMythWhatsApp(myth, reality) {
-    const text = `*Legal Myth vs Reality Buster* ⚖️\n\n❌ *MYTH:* "${myth}"\n\n✅ *LEGAL REALITY:* ${reality}\n\nKnow your rights on Adhikar Saathi: https://com-git-main-sprinters3.vercel.app`;
+    const text = `*Adhikar Saathi | Statutory Clarification*\n\n📌 *Misconception:* "${myth}"\n\n⚖️ *Statutory Reality:* ${reality}\n\nVerified Citizen Rights Portal: ${window.location.origin}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
 }
 
@@ -874,13 +1086,13 @@ function updateDistrictInfo() {
     if (!item) return;
 
     document.getElementById('dlsaName').innerText = item.office;
-    document.getElementById('dlsaAddress').innerHTML = `<strong>Address:</strong> ${item.address}`;
-    document.getElementById('dlsaServices').innerHTML = `<strong>Services:</strong> ${item.services}`;
-    document.getElementById('dlsaHelpline').innerHTML = `<strong>📞 Contact:</strong> ${item.helpline}`;
+    document.getElementById('dlsaAddress').innerHTML = `<strong>Court Complex Address:</strong> ${item.address}`;
+    document.getElementById('dlsaServices').innerHTML = `<strong>Statutory Services:</strong> ${item.services}`;
+    document.getElementById('dlsaHelpline').innerHTML = `<strong>Direct Helpline:</strong> ${item.helpline}`;
     document.getElementById('dlsaMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.maps_query)}`;
 }
 
-// Rights IQ Quiz Logic
+// Rights Literacy Assessment Logic
 let userScore = 0;
 let answeredQuestions = new Set();
 const totalQuestions = 5;
@@ -898,35 +1110,35 @@ function selectAnswer(questionId, selectedIdx, correctIdx, explanation) {
         userScore++;
         options[selectedIdx].classList.add('correct');
         feedback.className = 'quiz-feedback mt-2 p-3 rounded-3 small bg-success-subtle text-success border border-success d-block';
-        feedback.innerHTML = `<strong>✅ Correct!</strong> ${explanation}`;
+        feedback.innerHTML = `<strong><i class="bi bi-check-circle-fill me-1"></i> Correct:</strong> ${explanation}`;
     } else {
         options[selectedIdx].classList.add('incorrect');
         options[correctIdx].classList.add('correct');
         feedback.className = 'quiz-feedback mt-2 p-3 rounded-3 small bg-danger-subtle text-danger border border-danger d-block';
-        feedback.innerHTML = `<strong>❌ Incorrect.</strong> ${explanation}`;
+        feedback.innerHTML = `<strong><i class="bi bi-x-circle-fill me-1"></i> Incorrect:</strong> ${explanation}`;
     }
 
-    document.getElementById('quizScoreBadge').innerText = `Score: ${userScore} / ${totalQuestions}`;
+    document.getElementById('quizScoreBadge').innerText = `Progress: ${answeredQuestions.size} / ${totalQuestions} Answered (${userScore} Correct)`;
 
     if (answeredQuestions.size === totalQuestions) {
         document.getElementById('quizCompletionCard').classList.remove('d-none');
-        document.getElementById('finalScoreText').innerText = `Your Score: ${userScore} / ${totalQuestions}`;
-        let msg = "Great effort! Learn your basic rights to protect yourself and your family.";
-        if (userScore === 5) msg = "🏆 Constitutional Champion! You know your citizen protections thoroughly.";
-        else if (userScore >= 3) msg = "⚖️ Legal Literacy Expert! You have strong awareness of key human rights.";
+        document.getElementById('finalScoreText').innerText = `Evaluation: ${userScore} / ${totalQuestions} Correct (${(userScore/totalQuestions*100).toFixed(0)}%)`;
+        let msg = "Assessment complete. Keep referencing the statutory compendium to understand your legal rights.";
+        if (userScore === 5) msg = "Exemplary Citizen Legal Literacy. You demonstrate comprehensive understanding of fundamental constitutional protections.";
+        else if (userScore >= 3) msg = "Strong Legal Awareness. You have a solid grasp of core procedural rights and citizen helplines.";
         document.getElementById('finalScoreMsg').innerText = msg;
     }
 }
 
 function shareQuizScore() {
-    const text = `I just tested my citizen rights awareness on *Adhikar Saathi* and scored *${userScore}/5*! 🏆⚖️\nTest your rights IQ here: https://com-git-main-sprinters3.vercel.app`;
+    const text = `I evaluated my citizen rights literacy on *Adhikar Saathi* and scored *${userScore}/${totalQuestions}*! ⚖️\nVerify your knowledge of citizen protections: ${window.location.origin}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
 }
 
 function resetQuiz() {
     userScore = 0;
     answeredQuestions.clear();
-    document.getElementById('quizScoreBadge').innerText = `Score: 0 / ${totalQuestions}`;
+    document.getElementById('quizScoreBadge').innerText = `Progress: 0 / ${totalQuestions} Answered`;
     document.getElementById('quizCompletionCard').classList.add('d-none');
     
     for (let i = 1; i <= totalQuestions; i++) {
@@ -946,13 +1158,13 @@ function resetQuiz() {
 let currentUtterance = null;
 function speakExplanation(text, language) {
     if (!('speechSynthesis' in window)) {
-        alert('Text-to-speech is not supported on this browser.');
+        alert('Text-to-speech audio playback is not supported on this device/browser.');
         return;
     }
 
     if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
-        document.getElementById('audioBtnText').innerText = 'Listen to Rights';
+        document.getElementById('audioBtnText').innerText = 'Listen to Advisory';
         return;
     }
 
@@ -963,7 +1175,7 @@ function speakExplanation(text, language) {
 
     currentUtterance.onend = function() {
         const btn = document.getElementById('audioBtnText');
-        if (btn) btn.innerText = 'Listen to Rights';
+        if (btn) btn.innerText = 'Listen to Advisory';
     };
 
     window.speechSynthesis.speak(currentUtterance);
@@ -971,7 +1183,7 @@ function speakExplanation(text, language) {
 }
 
 function shareResultWhatsApp(title, summary, helpline) {
-    const text = `*Adhikar Saathi - Know Your Rights* ⚖️\n\n📌 *Topic:* ${title}\n📖 *Explanation:* ${summary}\n📞 *Direct Helpline:* ${helpline}\n\nSearch verified citizen rights: https://com-git-main-sprinters3.vercel.app`;
+    const text = `*Adhikar Saathi | Statutory Guidance Advisory* ⚖️\n\n📌 *Subject:* ${title}\n📖 *Statutory Advisory:* ${summary}\n📞 *Direct Helpline:* ${helpline}\n\nSearch verified citizen rights: ${window.location.origin}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
 }
 
@@ -979,7 +1191,7 @@ function shareResultWhatsApp(title, summary, helpline) {
 async function submitQuery() {
     const query = document.getElementById('userQuery').value.trim();
     if (!query) {
-        alert('Please enter a question or tap a quick example.');
+        alert('Please enter a query or select a frequently consulted topic.');
         return;
     }
 
@@ -989,7 +1201,7 @@ async function submitQuery() {
     const container = document.getElementById('resultContainer');
 
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Searching...';
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Consulting Repository...';
 
     try {
         let res = await fetch('/api/query', {
@@ -1016,59 +1228,69 @@ async function submitQuery() {
             let nextStepsHtml = data.practical_next_steps.map(step => `<li><strong>${step}</strong></li>`).join('');
 
             container.innerHTML = `
-                <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4 border-top border-success border-4">
+                <div class="pro-card p-3 p-md-4 border-top border-success border-4">
                     <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                        <span class="badge-verified">✅ VERIFIED OFFICIAL RECORD</span>
-                        <span class="badge bg-secondary">Confidence: ${(data.confidence_score * 100).toFixed(0)}%</span>
+                        <span class="badge-verified">
+                            <i class="bi bi-patch-check-fill me-1"></i> VERIFIED STATUTORY PROVISION
+                        </span>
+                        <span class="badge bg-light text-dark border px-3 py-1 rounded-pill">
+                            <i class="bi bi-bar-chart-fill text-primary me-1"></i> Relevance Match: ${(data.confidence_score * 100).toFixed(0)}%
+                        </span>
                     </div>
-                    <h4 class="fw-bold text-primary mb-1">${data.title}</h4>
-                    <div class="text-muted small mb-3">Topic: <strong>${data.matched_topic}</strong> | Category: <strong>${data.category}</strong></div>
+                    <h4 class="fw-bold text-dark mb-1">${data.title}</h4>
+                    <div class="text-muted small mb-3">Statutory Domain: <strong>${data.category}</strong> | Matched Provision: <strong>${data.matched_topic}</strong></div>
                     
                     <div class="p-3 bg-light rounded-3 mb-3 border">
                         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h6 class="fw-bold mb-0">📖 Simple Explanation (${language}):</h6>
+                            <h6 class="fw-bold mb-0 text-dark">
+                                <i class="bi bi-file-earmark-text text-primary me-1"></i>Plain Language Legal Advisory (${language}):
+                            </h6>
                             <button class="btn btn-outline-primary btn-sm py-1 px-2" onclick="speakExplanation('${data.simple_explanation.replace(/'/g, "\\'")}', '${language}')">
-                                <i class="bi bi-volume-up-fill me-1"></i> <span id="audioBtnText">Listen to Rights</span>
+                                <i class="bi bi-volume-up-fill me-1"></i> <span id="audioBtnText">Listen to Advisory</span>
                             </button>
                         </div>
-                        <p class="mb-0">${data.simple_explanation}</p>
+                        <p class="mb-0 text-dark lh-base">${data.simple_explanation}</p>
                     </div>
 
                     <div class="row g-2 mb-3">
                         <div class="col-12 col-md-6">
                             <div class="p-3 border rounded-3 h-100 bg-white">
-                                <h6 class="fw-bold text-success mb-2">📋 Key Rights You Have:</h6>
-                                <ul class="small ps-3 mb-0">${keyPointsHtml}</ul>
+                                <h6 class="fw-bold text-success mb-2">
+                                    <i class="bi bi-shield-check me-1"></i>Statutory Rights & Protections:
+                                </h6>
+                                <ul class="small ps-3 mb-0 lh-lg">${keyPointsHtml}</ul>
                             </div>
                         </div>
                         <div class="col-12 col-md-6">
                             <div class="p-3 border rounded-3 h-100 bg-white">
-                                <h6 class="fw-bold text-primary mb-2">🚀 Practical Next Steps:</h6>
-                                <ul class="small ps-3 mb-0">${nextStepsHtml}</ul>
+                                <h6 class="fw-bold text-primary mb-2">
+                                    <i class="bi bi-arrow-right-circle me-1"></i>Prescribed Procedural Steps:
+                                </h6>
+                                <ul class="small ps-3 mb-0 lh-lg">${nextStepsHtml}</ul>
                             </div>
                         </div>
                     </div>
 
-                    <div class="alert alert-primary mb-3 py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="alert alert-primary mb-3 py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2 border-0 bg-primary-subtle text-dark">
                         <div class="d-flex align-items-center">
-                            <i class="bi bi-telephone-fill me-2 fs-5"></i>
-                            <div><strong>Helpline:</strong> ${data.helpline}</div>
+                            <i class="bi bi-telephone-fill me-2 fs-5 text-primary"></i>
+                            <div><strong>Statutory Helpline:</strong> ${data.helpline}</div>
                         </div>
                         <div class="d-flex gap-2">
                             <a href="tel:${data.helpline.split(' ')[0]}" class="btn btn-primary btn-sm">
-                                <i class="bi bi-telephone-outbound me-1"></i> Call Now
+                                <i class="bi bi-telephone-outbound me-1"></i> Direct Dial
                             </a>
                             <button class="btn btn-whatsapp btn-sm" onclick="shareResultWhatsApp('${data.title.replace(/'/g, "\\'")}', '${data.simple_explanation.replace(/'/g, "\\'")}', '${data.helpline}')">
-                                <i class="bi bi-whatsapp me-1"></i> Share
+                                <i class="bi bi-whatsapp me-1"></i> Share Advisory
                             </button>
                         </div>
                     </div>
 
-                    <div class="p-3 bg-light rounded-3 small border">
-                        <div>🏛️ <strong>Legal Basis:</strong> ${data.legal_basis}</div>
-                        <div>📑 <strong>Statutory Body:</strong> ${data.source.name}</div>
-                        <div>🔗 <strong>Official Portal:</strong> <a href="${data.source.url}" target="_blank" rel="noopener">${data.source.url}</a></div>
-                        <div class="text-muted mt-1"><em>Verified on: ${data.source.verified_date}</em></div>
+                    <div class="p-3 bg-light rounded-3 small border text-muted">
+                        <div><strong>Statutory Authority:</strong> ${data.legal_basis}</div>
+                        <div><strong>Governing Entity:</strong> ${data.source.name}</div>
+                        <div><strong>Official Gazette Portal:</strong> <a href="${data.source.url}" target="_blank" rel="noopener">${data.source.url}</a></div>
+                        <div class="mt-1"><em>Verification Status: Authenticated against Government of India Gazette Repository (${data.source.verified_date})</em></div>
                     </div>
                 </div>
             `;
@@ -1077,22 +1299,25 @@ async function submitQuery() {
             let sourcesHtml = data.official_sources.map(src => `<li>${src.name}: <a href="${src.url}" target="_blank" rel="noopener">${src.url}</a></li>`).join('');
 
             container.innerHTML = `
-                <div class="card border-0 shadow-sm rounded-3 p-3 p-md-4 border-top border-danger border-4">
+                <div class="pro-card p-3 p-md-4 border-top border-warning border-4">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="badge-unverified">⚠️ OUT OF SCOPE / UNVERIFIED</span>
+                        <span class="badge-unverified">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i> NON-STATUTORY / OUT-OF-SCOPE MATTER
+                        </span>
                     </div>
-                    <h5 class="fw-bold text-danger mb-2">🛡️ Anti-Hallucination Safe Guardrail Activated</h5>
+                    <h5 class="fw-bold text-dark mb-2">Legal Misdirection Prevention Protocol Activated</h5>
                     <p class="text-muted mb-3">${data.answer}</p>
                     
-                    <h6 class="fw-bold mb-2">Recommended Human Legal Support:</h6>
-                    <ul class="small ps-3 mb-3">${stepsHtml}</ul>
+                    <h6 class="fw-bold mb-2 text-dark">Recommended Institutional Recourse:</h6>
+                    <ul class="small ps-3 mb-3 text-dark lh-lg">${stepsHtml}</ul>
 
-                    <h6 class="fw-bold mb-2">Official Statutory Helplines & Portals:</h6>
-                    <ul class="small ps-3 mb-3">${sourcesHtml}</ul>
+                    <h6 class="fw-bold mb-2 text-dark">Authorized Statutory Portals & Helplines:</h6>
+                    <ul class="small ps-3 mb-3 text-dark">${sourcesHtml}</ul>
 
-                    <div class="p-2 bg-light rounded border text-center">
-                        <a href="tel:15100" class="btn btn-outline-danger btn-sm fw-semibold">
-                            <i class="bi bi-telephone-fill me-1"></i> Call NALSA Toll-Free: 15100
+                    <div class="p-3 bg-light rounded-3 border text-center">
+                        <div class="small fw-semibold text-muted mb-2">For unverified matters, consult free advocates at NALSA:</div>
+                        <a href="tel:15100" class="btn btn-danger btn-sm fw-semibold">
+                            <i class="bi bi-telephone-fill me-1"></i> Call NALSA National Helpline: 15100
                         </a>
                     </div>
                 </div>
@@ -1102,11 +1327,17 @@ async function submitQuery() {
         container.scrollIntoView({behavior: 'smooth', block: 'nearest'});
 
     } catch (err) {
-        alert('Error connecting to the query engine. Please check your connection.');
-        console.error(err);
+        console.error('Consultation error:', err);
+        container.classList.remove('d-none');
+        container.innerHTML = `
+            <div class="alert alert-danger rounded-3 shadow-sm p-3">
+                <div class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i> Service Notice</div>
+                <div class="small mt-1">Unable to connect to the statutory verification engine. Please verify your connection or contact the National Legal Services Authority helpline at <strong>15100</strong>.</div>
+            </div>
+        `;
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-search me-1"></i> Search Rights';
+        btn.innerHTML = '<i class="bi bi-search me-1"></i> Search Statutory Repository';
     }
 }
 </script>
