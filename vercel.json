@@ -1,8 +1,12 @@
 {
   "rewrites": [
     {
+      "source": "/api/query",
+      "destination": "/api/query"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/app.py"
+      "destination": "/api/index"
     }
   ]
 }

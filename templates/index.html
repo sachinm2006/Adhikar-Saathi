@@ -992,11 +992,22 @@ async function submitQuery() {
     btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Searching...';
 
     try {
-        const res = await fetch('/api/query', {
+        let res = await fetch('/api/query', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({query, category, language})
         });
+
+        // Failover fallback: if /api/query returns non-ok status, attempt root query endpoint
+        if (!res.ok) {
+            console.warn('/api/query returned status', res.status, '- attempting failover fallback to /');
+            res = await fetch('/', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({query, category, language})
+            });
+        }
+
         const data = await res.json();
 
         container.classList.remove('d-none');
