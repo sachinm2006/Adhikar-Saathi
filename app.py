@@ -21,7 +21,12 @@ from adhikar_core import (
     retrieve_verified_context,
     get_lang_code,
 )
-from slm_bridge import check_slm_status, query_slm_with_rag, transcribe_audio_file
+from slm_bridge import (
+    check_slm_status,
+    query_slm_with_rag,
+    transcribe_audio_file,
+    synthesize_speech_audio,
+)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE_DIR = os.path.join(BASE_DIR, "templates")
@@ -85,7 +90,7 @@ def home():
 @app.route("/api/index/api/query", methods=["GET", "POST"])
 @app.route("/api/index/query", methods=["GET", "POST"])
 def query_rights():
-    """Process citizen queries against the verified knowledge base."""
+    """Process citizen queries using Verified RAG + fine-tuned Adhikar Saathi SLM (with API/static failover)."""
     if request.method == "GET":
         return jsonify({
             "status": "healthy",
@@ -94,19 +99,74 @@ def query_rights():
         })
 
     data = request.get_json(silent=True) or {}
-    query = data.get("query", "").strip()
+    query = (data.get("query") or "").strip()
     category = data.get("category", "All Topics")
     language = data.get("language", "English")
+    api_key = (data.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
+    provider = (data.get("provider") or "").strip() or None
 
     if not query:
         return jsonify({"status": "error", "message": "Query cannot be empty"}), 400
 
-    response = generate_response(
-        query=query,
-        category_filter=category,
-        language=language
-    )
-    return jsonify(response)
+    kb_resp = generate_response(query=query, category_filter=category, language=language)
+    rag_ctx = retrieve_verified_context(query, category_filter=category, language=language)
+
+    if kb_resp.get("status") == "verified":
+        slm_reply, engine_used = query_slm_with_rag(
+            user_message=query,
+            rag_context=rag_ctx,
+            language=language,
+            api_key=api_key,
+            provider=provider,
+            mode="consultation",
+        )
+        enriched = dict(kb_resp)
+        enriched["static_summary"] = kb_resp.get("simple_explanation", "")
+        if slm_reply:
+            enriched["simple_explanation"] = slm_reply
+            enriched["engine"] = engine_used
+        else:
+            enriched["engine"] = "verified-statutory-engine"
+        enriched["slm_active"] = bool(engine_used and engine_used.startswith("slm:"))
+        enriched["ai_active"] = bool(slm_reply)
+        return jsonify(enriched)
+
+    if rag_ctx.get("matched") or rag_ctx.get("general_legal"):
+        slm_reply, engine_used = query_slm_with_rag(
+            user_message=query,
+            rag_context=rag_ctx,
+            language=language,
+            api_key=api_key,
+            provider=provider,
+            mode="consultation",
+        )
+        if rag_ctx.get("matched") or slm_reply:
+            return jsonify({
+                "status": "verified",
+                "id": "RAG-SLM",
+                "matched_topic": rag_ctx.get("matched_topic") or "Citizen Statutory Advisory",
+                "category": category if category != "All Topics" else "Statutory Rights & Legal Aid",
+                "title": rag_ctx.get("matched_topic") or "Adhikar Saathi Statutory Consultation",
+                "legal_basis": rag_ctx.get("legal_basis") or "Constitution of India & Statutory Acts (India Code)",
+                "simple_explanation": slm_reply or rag_ctx.get("fallback_speech", ""),
+                "static_summary": rag_ctx.get("fallback_speech", ""),
+                "key_rights": [
+                    "Citizens can seek free legal representation under Article 39A & Legal Services Authorities Act Section 12.",
+                    "Always preserve written communications, receipts, medical/police memos, or transaction IDs cleanly.",
+                ],
+                "practical_next_steps": [
+                    f"Call official helpline {rag_ctx.get('helpline', '15100')} for immediate guidance.",
+                    "Visit your nearest District Legal Services Authority (DLSA) inside the District Court complex.",
+                ],
+                "helpline": rag_ctx.get("helpline", "15100"),
+                "source": rag_ctx.get("source") or {"name": "NALSA & India Code", "url": "https://nalsa.gov.in", "verified_date": "December 2026"},
+                "confidence_score": 0.90 if rag_ctx.get("matched") else 0.78,
+                "engine": engine_used or "verified-statutory-engine",
+                "slm_active": bool(engine_used and engine_used.startswith("slm:")),
+                "ai_active": bool(slm_reply),
+            })
+
+    return jsonify(FALLBACK_RESPONSE)
 
 
 @app.route("/api/topics", methods=["GET"])
@@ -154,11 +214,14 @@ def get_dlsa():
     })
 
 
-@app.route("/api/slm-status", methods=["GET"])
-@app.route("/api/index/api/slm-status", methods=["GET"])
+@app.route("/api/slm-status", methods=["GET", "POST"])
+@app.route("/api/index/api/slm-status", methods=["GET", "POST"])
 def slm_status():
-    """Report live availability of the locally fine-tuned Adhikar Saathi SLM & Whisper STT."""
-    return jsonify(check_slm_status())
+    """Report availability of Ollama SLM, faster-whisper STT, and Voice API Key."""
+    data = request.get_json(silent=True) or {}
+    api_key = (data.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
+    provider = (data.get("provider") or request.args.get("provider") or "").strip() or None
+    return jsonify(check_slm_status(custom_api_key=api_key, custom_provider=provider))
 
 
 @app.route("/api/voice-chat", methods=["POST"])
@@ -167,29 +230,34 @@ def voice_chat():
     """
     Conversational Voice-to-Voice legal assistant endpoint.
     Grounds response in verified statutory RAG context and synthesizes reply via
-    the fine-tuned Adhikar Saathi SLM (when Ollama runtime is available), with
-    automatic deterministic statutory engine fallback on serverless hosts.
+    the fine-tuned Adhikar Saathi SLM first, falling back to configured Voice API Key
+    or deterministic statutory engine cleanly.
     """
     data = request.get_json(silent=True) or {}
     message = (data.get("message") or data.get("query") or "").strip()
     language = data.get("language", "English")
     category = data.get("category", "All Topics")
     history = data.get("history") or []
+    api_key = (data.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
+    provider = (data.get("provider") or "").strip() or None
 
     if not message:
         return jsonify({"status": "error", "message": "Voice message cannot be empty"}), 400
 
     rag_ctx = retrieve_verified_context(message, category_filter=category, language=language)
-    slm_reply, model_used = query_slm_with_rag(
+    slm_reply, engine_used = query_slm_with_rag(
         user_message=message,
         rag_context=rag_ctx,
         language=language,
         history=history,
+        api_key=api_key,
+        provider=provider,
+        mode="voice",
     )
 
     if slm_reply:
         reply_text = slm_reply
-        engine = f"slm:{model_used}"
+        engine = engine_used or "slm:adhikar-saathi"
     else:
         reply_text = rag_ctx["fallback_speech"]
         engine = "verified-statutory-engine"
@@ -198,7 +266,8 @@ def voice_chat():
         "status": rag_ctx["status"],
         "reply": reply_text,
         "engine": engine,
-        "slm_active": bool(slm_reply),
+        "slm_active": bool(engine.startswith("slm:")),
+        "ai_active": bool(slm_reply),
         "speech_locale": rag_ctx["speech_locale"],
         "lang_code": rag_ctx["lang_code"],
         "matched_topic": rag_ctx["matched_topic"],
@@ -211,20 +280,48 @@ def voice_chat():
 @app.route("/api/stt", methods=["POST"])
 @app.route("/api/index/api/stt", methods=["POST"])
 def speech_to_text():
-    """Optional local faster-whisper transcription endpoint for non-WebSpeech clients."""
+    """Speech-to-text endpoint via Voice API Key (Gemini/Groq/OpenAI) or local faster-whisper."""
     if "audio" not in request.files:
         return jsonify({"available": True, "error": "No audio file uploaded"}), 400
 
     audio_file = request.files["audio"]
     language = request.form.get("language", "English")
+    api_key = (request.form.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
+    provider = (request.form.get("provider") or "").strip() or None
     lang_code = get_lang_code(language)
     audio_bytes = audio_file.read()
     filename = audio_file.filename or "recording.webm"
     _, ext = os.path.splitext(filename)
-    result = transcribe_audio_file(audio_bytes, lang_code=lang_code, suffix=ext or ".webm")
+    mime_type = audio_file.mimetype or "audio/webm"
+
+    result = transcribe_audio_file(
+        audio_bytes,
+        lang_code=lang_code,
+        suffix=ext or ".webm",
+        mime_type=mime_type,
+        api_key=api_key,
+        provider=provider,
+    )
     if not result.get("available"):
         return jsonify(result), 501
     return jsonify(result)
+
+
+@app.route("/api/tts", methods=["POST"])
+@app.route("/api/index/api/tts", methods=["POST"])
+def text_to_speech():
+    """Optional Neural Text-to-Speech endpoint powered by Gemini TTS / OpenAI TTS API keys."""
+    data = request.get_json(silent=True) or {}
+    text = (data.get("text") or "").strip()
+    language = data.get("language", "English")
+    api_key = (data.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
+    provider = (data.get("provider") or "").strip() or None
+
+    if not text:
+        return jsonify({"available": False, "error": "Text is empty"}), 400
+
+    res = synthesize_speech_audio(text=text, language=language, api_key=api_key, provider=provider)
+    return jsonify(res)
 
 
 if __name__ == "__main__":

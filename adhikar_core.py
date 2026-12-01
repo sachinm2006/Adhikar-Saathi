@@ -1161,6 +1161,40 @@ def _match_myths_or_quiz(query: str, query_tokens: set) -> Optional[Dict]:
     return None
 
 
+_OUT_OF_SCOPE_MARKERS = {
+    "spaceship", "mars", "moon", "galaxy", "weather", "temperature", "forecast",
+    "rain", "cricket", "ipl", "recipe", "cooking", "horoscope", "astrology",
+    "bitcoin", "crypto", "movie", "lottery", "fake", "xyz", "999", "fiction",
+}
+
+_LEGAL_DOMAIN_TOKENS = {
+    "police", "arrest", "arrested", "fir", "bail", "warrant", "custody", "remand",
+    "rights", "right", "law", "legal", "lawyer", "advocate", "court", "judge",
+    "magistrate", "tribunal", "complaint", "harass", "harassment", "threat",
+    "threaten", "salary", "wage", "wages", "pf", "epf", "employer", "fired",
+    "termination", "labour", "labor", "tenant", "landlord", "evict", "eviction",
+    "rent", "deposit", "property", "rti", "information", "fraud", "scam", "upi",
+    "otp", "bank", "cyber", "cybercrime", "cheque", "consumer", "refund",
+    "defective", "warranty", "domestic", "violence", "dowry", "maintenance",
+    "alimony", "divorce", "child", "pocso", "ragging", "pension", "ration",
+    "aadhaar", "passport", "traffic", "challan", "accident", "insurance",
+    "dlsa", "nalsa", "nhrc", "slsa", "constitution", "article", "section",
+    "bns", "bnss", "bsa", "ipc", "crpc", "phone", "seize", "seized", "bribe",
+    "अधिकार", "पुलिस", "गिरफ्तारी", "शिकायत", "धोखाधड़ी", "वेतन", "किराया", "कानून",
+    "ಹಕ್ಕು", "ಪೊಲೀಸ್", "ದೂರು", "ವಂಚನೆ", "ಕಾನೂನು", "உரிமை", "காவல்", "హక్కు", "పోలీస్",
+}
+
+
+def is_legal_civic_query(query: str) -> bool:
+    """Return True when query appears to be a genuine citizen/legal issue rather than non-legal/fake noise."""
+    q_tokens = _tokenize(query)
+    if not q_tokens:
+        return False
+    if q_tokens.intersection(_OUT_OF_SCOPE_MARKERS):
+        return False
+    return bool(q_tokens.intersection(_LEGAL_DOMAIN_TOKENS))
+
+
 def retrieve_verified_context(
     query: str,
     category_filter: Optional[str] = None,
@@ -1282,9 +1316,30 @@ def retrieve_verified_context(
                 "lang_code": lang_code,
             }
 
-    # 4. Unverified / Out-of-scope guardrail
+    # 4. General Indian civic-legal inquiry eligible for fine-tuned SLM guidance vs strict refusal
+    general_legal = is_legal_civic_query(query)
+    if general_legal:
+        return {
+            "matched": False,
+            "general_legal": True,
+            "status": "verified",
+            "matched_topic": "Indian Citizen Statutory Guidance",
+            "legal_basis": "Constitution of India & Statutory Acts (India Code / NALSA)",
+            "helpline": "15100 (National Legal Aid) / 112",
+            "source": {"name": "NALSA National Legal Services Authority", "url": "https://nalsa.gov.in"},
+            "context_text": "",
+            "fallback_speech": (
+                "For this Indian civic-legal situation, preserve written/digital evidence and immediately "
+                "contact NALSA toll-free legal aid at 15100 or your nearest District Legal Services Authority for a free advocate."
+            ),
+            "speech_locale": speech_locale,
+            "lang_code": lang_code,
+        }
+
+    # 5. Unverified / Out-of-scope guardrail
     return {
         "matched": False,
+        "general_legal": False,
         "status": "unverified",
         "matched_topic": None,
         "legal_basis": "NALSA 24x7 Legal Aid Protocol",

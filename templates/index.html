@@ -859,6 +859,21 @@
             overscroll-behavior-y: contain !important;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
+        .mobile-sidebar-offcanvas .offcanvas-body > *,
+        .mobile-sidebar-offcanvas .sidebar-nav-item,
+        .mobile-sidebar-offcanvas .sidebar-lang-card {
+            flex-shrink: 0 !important;
+        }
+        .sidebar-voice-item {
+            background: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%) !important;
+            border: 1px solid #93C5FD !important;
+        }
+        .sidebar-voice-item .sidebar-icon-box {
+            background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
+            color: #FFFFFF !important;
         }
 
         /* Lock background document scrolling when mobile sidebar is open */
@@ -979,12 +994,38 @@
             #voiceAssistantModal .modal-body {
                 overflow-y: auto;
                 flex: 1 1 auto;
+                padding: 0.75rem !important;
                 -webkit-overflow-scrolling: touch;
             }
+            #voiceAssistantModal .voice-orb-wrap {
+                width: 78px;
+                height: 78px;
+            }
+            #voiceAssistantModal .voice-orb {
+                width: 66px;
+                height: 66px;
+                font-size: 1.55rem;
+            }
+            #voiceAssistantModal .voice-chat-log {
+                max-height: 170px;
+                padding: 9px;
+            }
             #voiceStateTitle {
-                font-size: 0.94rem;
+                font-size: 0.92rem;
                 padding: 0 8px;
             }
+        }
+        #voiceApiProviderSelect.form-select.form-select-sm {
+            height: 31px !important;
+            min-height: 31px !important;
+            max-height: 31px !important;
+            padding: 3px 28px 3px 10px !important;
+            font-size: 0.78rem !important;
+            line-height: 1.25 !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 6px !important;
+            background-position: right 0.6rem center !important;
+            background-size: 11px 8px !important;
         }
         .voice-orb-wrap {
             position: relative;
@@ -1252,8 +1293,8 @@
                                 <button type="button" class="quick-chip" onclick="setQuery('Seller refused refund on defective mobile phone')">
                                     <i class="bi bi-cart-check text-primary me-1"></i><span id="chipText5">Consumer Refund & Fraud</span>
                                 </button>
-                                <button type="button" class="quick-chip text-muted" onclick="setQuery('Can I register a spaceship under maritime law?')">
-                                    <i class="bi bi-info-circle me-1"></i><span id="chipText6">Unlawful Police Harassment</span>
+                                <button type="button" class="quick-chip" onclick="setQuery('Police are threatening and harassing me without any FIR or warrant')">
+                                    <i class="bi bi-shield-exclamation text-primary me-1"></i><span id="chipText6">Unlawful Police Harassment</span>
                                 </button>
                             </div>
                         </div>
@@ -1942,19 +1983,62 @@
             </div>
 
             <div class="modal-body p-3 p-md-4">
-                <!-- Language & Continuous Mode Bar -->
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
-                    <div class="d-flex align-items-center gap-2">
+                <audio id="voiceAudioPlayer" playsinline preload="none" class="d-none"></audio>
+
+                <!-- Language, Runtime Status & API Key Toggle Bar -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 pb-2 border-bottom">
+                    <div class="d-flex flex-wrap align-items-center gap-1.5">
                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1" id="voiceActiveLangBadge">
                             <i class="bi bi-translate me-1"></i>English (en-IN)
                         </span>
                         <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 d-none" id="voiceWhisperBadge">
                             <i class="bi bi-cpu me-1 text-success"></i>Whisper Ready
                         </span>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 d-none" id="voiceApiBadge">
+                            <i class="bi bi-stars me-1"></i>Voice API Ready
+                        </span>
                     </div>
-                    <div class="form-check form-switch mb-0">
-                        <input class="form-check-input" type="checkbox" id="voiceAutoLoopToggle" checked>
-                        <label class="form-check-label small fw-semibold text-muted" for="voiceAutoLoopToggle">Hands-Free Auto-Listen</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill py-0.5 px-2.5" style="font-size: 0.72rem;" data-bs-toggle="collapse" data-bs-target="#voiceApiSettingsPanel" aria-expanded="false" aria-controls="voiceApiSettingsPanel">
+                            <i class="bi bi-key-fill me-1"></i>API Key
+                        </button>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="voiceAutoLoopToggle" checked>
+                            <label class="form-check-label small fw-semibold text-muted" style="font-size: 0.76rem;" for="voiceAutoLoopToggle">Auto-Listen</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collapsible Voice API Key & Engine Settings -->
+                <div class="collapse mb-3" id="voiceApiSettingsPanel">
+                    <div class="p-2.5 rounded-3 bg-light border">
+                        <div class="d-flex align-items-center justify-content-between mb-1.5">
+                            <span class="fw-bold text-dark" style="font-size: 0.78rem;">
+                                <i class="bi bi-sliders me-1 text-primary"></i>Voice API &amp; Neural Speech Config
+                            </span>
+                            <span class="small text-muted" style="font-size: 0.70rem;" id="voiceApiConfigNote">Queries use Adhikar SLM first</span>
+                        </div>
+                        <div class="row g-1.5 mb-2">
+                            <div class="col-12 col-sm-4">
+                                <select class="form-select form-select-sm" id="voiceApiProviderSelect" style="font-size: 0.76rem;">
+                                    <option value="auto">Auto Detect</option>
+                                    <option value="gemini">Google Gemini</option>
+                                    <option value="groq">Groq Whisper</option>
+                                    <option value="openai">OpenAI Voice</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-8">
+                                <div class="input-group input-group-sm">
+                                    <input type="password" class="form-control" id="voiceApiKeyInput" style="font-size: 0.76rem;" placeholder="Paste API key (optional if set on server)...">
+                                    <button class="btn btn-primary fw-semibold" type="button" onclick="saveVoiceApiSettings()">Save</button>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="clearVoiceApiSettings()">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="voiceNeuralTtsToggle" checked>
+                            <label class="form-check-label small text-muted" style="font-size: 0.73rem;" for="voiceNeuralTtsToggle">Use Neural Voice API playback (with browser TTS fallback)</label>
+                        </div>
                     </div>
                 </div>
 
@@ -2038,27 +2122,26 @@
             </select>
         </div>
 
-        <!-- Mobile Sidebar Quick Voice-to-Voice Action -->
-        <button type="button" class="voice-banner-btn mb-3 py-2 px-3 shadow-sm" onclick="openVoiceFromSidebar()">
-            <div class="d-flex align-items-center gap-2 min-w-0">
-                <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
-                    <i class="bi bi-mic-fill"></i>
-                </span>
-                <div class="min-w-0">
-                    <div class="fw-bold small text-dark text-truncate">Voice-to-Voice Assistant</div>
-                    <div class="text-muted text-truncate" style="font-size: 0.70rem;">Talk interactively with Adhikar SLM</div>
-                </div>
-            </div>
-            <i class="bi bi-soundwave text-primary flex-shrink-0"></i>
-        </button>
-
         <!-- Section Label -->
         <div class="text-uppercase text-muted fw-bold small px-1 mb-2 tracking-wider" style="font-size: 0.72rem;" id="sidebarNavHeading">
             Navigation Modules
         </div>
 
         <!-- Navigation Links with Icons and Full Labels -->
-        <div class="sidebar-nav-list d-flex flex-column gap-1 mb-auto">
+        <div class="sidebar-nav-list d-flex flex-column gap-1.5 mb-auto">
+            <button type="button" class="sidebar-nav-item sidebar-voice-item" id="side-voice-btn" onclick="openVoiceFromSidebar()">
+                <div class="d-flex align-items-center" style="min-width: 0;">
+                    <span class="sidebar-icon-box me-3"><i class="bi bi-mic-fill"></i></span>
+                    <div class="text-start" style="min-width: 0;">
+                        <div class="fw-bold sidebar-item-title d-flex align-items-center flex-wrap gap-1.5">
+                            <span id="sideTabVoice">Voice-to-Voice AI</span>
+                            <span class="badge bg-primary text-white rounded-pill py-0.5 px-1.5" style="font-size: 0.64rem;">SLM Live</span>
+                        </div>
+                        <div class="small sidebar-item-sub" id="sideTabVoiceSub">Speak &amp; hear Adhikar SLM guidance</div>
+                    </div>
+                </div>
+                <i class="bi bi-soundwave text-primary flex-shrink-0 ms-2 fs-5"></i>
+            </button>
             <button type="button" class="sidebar-nav-item active" id="side-ask-btn" onclick="selectSidebarTab('ask')">
                 <div class="d-flex align-items-center">
                     <span class="sidebar-icon-box me-3"><i class="bi bi-compass-fill"></i></span>
@@ -2714,9 +2797,11 @@ async function submitQuery() {
     const language = document.getElementById('languageSelector').value;
     const btn = document.getElementById('searchBtn');
     const container = document.getElementById('resultContainer');
+    const voiceCfg = getSavedVoiceApiConfig();
+    const origBtnHtml = btn.innerHTML;
 
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Consulting Repository...';
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Consulting Adhikar SLM...';
 
     let data = null;
 
@@ -2725,18 +2810,23 @@ async function submitQuery() {
             let res = await fetch('/api/query', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({query, category, language})
+                body: JSON.stringify({
+                    query,
+                    category,
+                    language,
+                    api_key: voiceCfg.apiKey,
+                    provider: voiceCfg.provider
+                })
             });
 
             if (res.ok) {
                 data = await res.json();
             } else {
-                // Failover fallback to root query endpoint
                 console.warn('/api/query returned non-ok, attempting fallback to /');
                 let res2 = await fetch('/', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({query, category, language})
+                    body: JSON.stringify({query, category, language, api_key: voiceCfg.apiKey, provider: voiceCfg.provider})
                 });
                 if (res2.ok) {
                     data = await res2.json();
@@ -2746,15 +2836,19 @@ async function submitQuery() {
             console.warn('Network API consultation unavailable, invoking client-side statutory failover:', fetchErr);
         }
 
-        // Offline / Failover fallback: Client-Side Verified Search
         if (!data || !data.status) {
             data = localStatutorySearch(query, category, language);
         }
 
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         container.classList.remove('d-none');
         if (data && data.status === 'verified') {
-            let keyPointsHtml = (data.key_rights || []).map(pt => `<li>${pt}</li>`).join('');
-            let nextStepsHtml = (data.practical_next_steps || []).map(step => `<li><strong>${step}</strong></li>`).join('');
+            let keyPointsHtml = (data.key_rights || []).map(pt => `<li>${esc(pt)}</li>`).join('');
+            let nextStepsHtml = (data.practical_next_steps || []).map(step => `<li><strong>${esc(step)}</strong></li>`).join('');
+            let engineLabel = data.slm_active
+                ? 'Adhikar SLM • Fine-Tuned'
+                : (data.ai_active ? 'Hybrid RAG • Voice/Chat API' : 'Verified Statutory Repository');
+            let engineBadgeClass = data.slm_active ? 'bg-primary-subtle text-primary border-primary-subtle' : 'bg-light text-dark';
 
             container.innerHTML = `
                 <div class="pro-card p-3 p-md-4 border-top border-success border-4">
@@ -2762,23 +2856,33 @@ async function submitQuery() {
                         <span class="badge-verified">
                             <i class="bi bi-patch-check-fill me-1"></i> VERIFIED STATUTORY PROVISION
                         </span>
-                        <span class="badge bg-light text-dark border px-3 py-1 rounded-pill">
-                            <i class="bi bi-bar-chart-fill text-primary me-1"></i> Relevance Match: ${(data.confidence_score * 100).toFixed(0)}%
-                        </span>
+                        <div class="d-flex flex-wrap gap-1.5 align-items-center">
+                            <span class="badge ${engineBadgeClass} border px-2.5 py-1 rounded-pill">
+                                <i class="bi bi-cpu-fill me-1"></i>${esc(engineLabel)}
+                            </span>
+                            <span class="badge bg-light text-dark border px-3 py-1 rounded-pill">
+                                <i class="bi bi-bar-chart-fill text-primary me-1"></i> Relevance Match: ${((data.confidence_score || 0.85) * 100).toFixed(0)}%
+                            </span>
+                        </div>
                     </div>
-                    <h4 class="fw-bold text-dark mb-1">${data.title}</h4>
-                    <div class="text-muted small mb-3">Statutory Domain: <strong>${data.category}</strong> | Matched Provision: <strong>${data.matched_topic}</strong></div>
+                    <h4 class="fw-bold text-dark mb-1">${esc(data.title)}</h4>
+                    <div class="text-muted small mb-3">Statutory Domain: <strong>${esc(data.category)}</strong> | Matched Provision: <strong>${esc(data.matched_topic)}</strong></div>
                     
                     <div class="p-3 bg-light rounded-3 mb-3 border">
                         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                             <h6 class="fw-bold mb-0 text-dark">
-                                <i class="bi bi-file-earmark-text text-primary me-1"></i>Plain Language Legal Advisory (${language}):
+                                <i class="bi bi-file-earmark-text text-primary me-1"></i>Adhikar SLM Statutory Advisory (${esc(language)}):
                             </h6>
-                            <button class="btn btn-outline-primary btn-sm py-1 px-2" onclick="speakExplanation('${(data.simple_explanation || '').replace(/'/g, "\\'")}', '${language}')">
-                                <i class="bi bi-volume-up-fill me-1"></i> <span id="audioBtnText">Listen to Advisory</span>
-                            </button>
+                            <div class="d-flex gap-1.5 flex-wrap">
+                                <button class="btn btn-outline-primary btn-sm py-1 px-2" onclick="speakExplanation('${(data.simple_explanation || '').replace(/'/g, "\\'").replace(/\n/g, ' ')}', '${language}')">
+                                    <i class="bi bi-volume-up-fill me-1"></i> <span id="audioBtnText">Listen</span>
+                                </button>
+                                <button class="btn btn-primary btn-sm py-1 px-2" onclick="openVoiceWithFollowUp('${query.replace(/'/g, "\\'")}')">
+                                    <i class="bi bi-mic-fill me-1"></i> Voice Follow-Up
+                                </button>
+                            </div>
                         </div>
-                        <p class="mb-0 text-dark lh-base">${data.simple_explanation}</p>
+                        <p class="mb-0 text-dark lh-base">${esc(data.simple_explanation)}</p>
                     </div>
 
                     <div class="row g-2 mb-3">
@@ -2866,7 +2970,7 @@ async function submitQuery() {
         `;
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-search me-1"></i> Search Statutory Repository';
+        btn.innerHTML = origBtnHtml;
     }
 }
 
@@ -3166,8 +3270,73 @@ let voiceHistory = [];
 let voiceRecognition = null;
 let voiceMediaRecorder = null;
 let voiceMediaChunks = [];
+let voiceMediaStream = null;
+let voiceSilenceTimer = null;
+let voiceAudioCtx = null;
+let voiceSpeechToken = 0;
 let voiceState = 'idle'; // idle | listening | thinking | speaking
-let slmRuntimeInfo = { slm_online: false, whisper_available: false, model: 'adhikar-saathi' };
+let slmRuntimeInfo = {
+    slm_online: false,
+    whisper_available: false,
+    api_voice_ready: false,
+    tts_api_ready: false,
+    api_provider: null,
+    model: 'adhikar-saathi'
+};
+
+function getSavedVoiceApiConfig() {
+    try {
+        return {
+            apiKey: (localStorage.getItem('adhikar_voice_api_key') || '').trim(),
+            provider: (localStorage.getItem('adhikar_voice_provider') || 'auto').trim()
+        };
+    } catch (e) {
+        return { apiKey: '', provider: 'auto' };
+    }
+}
+
+function hydrateVoiceApiInputs() {
+    const cfg = getSavedVoiceApiConfig();
+    const keyInput = document.getElementById('voiceApiKeyInput');
+    const provSelect = document.getElementById('voiceApiProviderSelect');
+    if (keyInput) keyInput.value = cfg.apiKey;
+    if (provSelect) provSelect.value = cfg.provider || 'auto';
+}
+
+function saveVoiceApiSettings() {
+    const keyInput = document.getElementById('voiceApiKeyInput');
+    const provSelect = document.getElementById('voiceApiProviderSelect');
+    try {
+        if (keyInput) localStorage.setItem('adhikar_voice_api_key', keyInput.value.trim());
+        if (provSelect) localStorage.setItem('adhikar_voice_provider', provSelect.value || 'auto');
+    } catch (e) {}
+    refreshSlmStatus();
+    setVoiceVisualState('idle', 'Voice API key saved. Tap the microphone orb to talk!');
+}
+
+function clearVoiceApiSettings() {
+    try {
+        localStorage.removeItem('adhikar_voice_api_key');
+        localStorage.removeItem('adhikar_voice_provider');
+    } catch (e) {}
+    hydrateVoiceApiInputs();
+    refreshSlmStatus();
+    setVoiceVisualState('idle', 'Custom API key cleared (using server config / local SLM).');
+}
+
+function unlockVoiceAudioPlayer() {
+    const player = document.getElementById('voiceAudioPlayer');
+    if (!player) return;
+    try {
+        if (!player.src) {
+            player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        }
+        const p = player.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        player.pause();
+        player.currentTime = 0;
+    } catch (e) {}
+}
 
 function getVoiceLocaleForLanguage(langLabel) {
     const l = (langLabel || 'English').toLowerCase();
@@ -3198,11 +3367,11 @@ function setVoiceVisualState(state, subtitleText) {
     if (state === 'listening') {
         orb.classList.add('state-listening');
         icon.className = 'bi bi-stop-fill';
-        title.textContent = 'Listening... Speak Now';
+        title.textContent = 'Listening... Speak Now (Tap to Send)';
     } else if (state === 'thinking') {
         orb.classList.add('state-thinking');
         icon.className = 'bi bi-hourglass-split';
-        title.textContent = slmRuntimeInfo.slm_online ? 'Thinking (Adhikar SLM + RAG)...' : 'Verifying Statutory Records...';
+        title.textContent = slmRuntimeInfo.slm_online ? 'Thinking (Adhikar SLM + RAG)...' : 'Synthesizing Verified Reply...';
     } else if (state === 'speaking') {
         orb.classList.add('state-speaking');
         icon.className = 'bi bi-volume-up-fill';
@@ -3219,23 +3388,47 @@ function setVoiceVisualState(state, subtitleText) {
 async function refreshSlmStatus() {
     const statusEl = document.getElementById('voiceEngineStatus');
     const whisperBadge = document.getElementById('voiceWhisperBadge');
+    const apiBadge = document.getElementById('voiceApiBadge');
     const langBadge = document.getElementById('voiceActiveLangBadge');
+    const apiNote = document.getElementById('voiceApiConfigNote');
     const currentLang = getCurrentAppLanguage();
     const locale = getVoiceLocaleForLanguage(currentLang);
+    const cfg = getSavedVoiceApiConfig();
+
     if (langBadge) {
         langBadge.innerHTML = `<i class="bi bi-translate me-1"></i>${currentLang} (${locale})`;
     }
     try {
-        const res = await fetch('/api/slm-status');
+        const res = await fetch('/api/slm-status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ api_key: cfg.apiKey, provider: cfg.provider })
+        });
         if (res.ok) {
             slmRuntimeInfo = await res.json();
             if (statusEl) {
-                statusEl.textContent = slmRuntimeInfo.slm_online
-                    ? `Local Fine-Tuned SLM Online (${slmRuntimeInfo.model})`
-                    : 'Verified Statutory Engine Active (Hybrid RAG Mode)';
+                const slmText = slmRuntimeInfo.slm_online
+                    ? `Adhikar SLM Online (${slmRuntimeInfo.model})`
+                    : 'Verified Statutory RAG';
+                const voiceText = slmRuntimeInfo.api_voice_ready
+                    ? ` • ${(slmRuntimeInfo.api_provider || 'API').toUpperCase()} Voice Ready`
+                    : (slmRuntimeInfo.whisper_available ? ' • Whisper Ready' : '');
+                statusEl.textContent = `${slmText}${voiceText}`;
             }
             if (whisperBadge) {
                 whisperBadge.classList.toggle('d-none', !slmRuntimeInfo.whisper_available);
+            }
+            if (apiBadge) {
+                apiBadge.classList.toggle('d-none', !slmRuntimeInfo.api_voice_ready);
+                if (slmRuntimeInfo.api_voice_ready) {
+                    const provLabel = (slmRuntimeInfo.api_provider || 'API').toUpperCase();
+                    apiBadge.innerHTML = `<i class="bi bi-stars me-1"></i>${provLabel} Voice Ready`;
+                }
+            }
+            if (apiNote) {
+                apiNote.textContent = slmRuntimeInfo.api_voice_ready
+                    ? `Active: ${slmRuntimeInfo.api_source === 'custom' ? 'Saved Custom Key' : 'Server API Key'} (${(slmRuntimeInfo.api_provider || '').toUpperCase()})`
+                    : 'Paste Gemini / Groq / OpenAI key for cloud voice';
             }
             return;
         }
@@ -3248,15 +3441,35 @@ async function refreshSlmStatus() {
 function openVoiceFromSidebar() {
     const sidebarEl = document.getElementById('mobileSidebar');
     if (sidebarEl) {
-        const bsOffcanvas = bootstrap.Offcanvas.getInstance(sidebarEl);
-        if (bsOffcanvas) bsOffcanvas.hide();
+        const isShown = sidebarEl.classList.contains('show');
+        const bsOffcanvas = bootstrap.Offcanvas.getOrCreateInstance(sidebarEl);
+        if (isShown) {
+            let launched = false;
+            const launch = () => {
+                if (launched) return;
+                launched = true;
+                openVoiceAssistant();
+            };
+            sidebarEl.addEventListener('hidden.bs.offcanvas', launch, { once: true });
+            bsOffcanvas.hide();
+            setTimeout(launch, 420);
+            return;
+        }
     }
-    setTimeout(() => openVoiceAssistant(), 200);
+    openVoiceAssistant();
+}
+
+function openVoiceWithFollowUp(initialPrompt) {
+    openVoiceAssistant();
+    if (initialPrompt) {
+        setTimeout(() => sendVoiceTurn(initialPrompt), 250);
+    }
 }
 
 function openVoiceAssistant() {
     const modalEl = document.getElementById('voiceAssistantModal');
     if (!modalEl) return;
+    hydrateVoiceApiInputs();
     if (!voiceModalInstance) {
         voiceModalInstance = new bootstrap.Modal(modalEl);
         modalEl.addEventListener('hidden.bs.modal', stopVoiceSession);
@@ -3265,10 +3478,37 @@ function openVoiceAssistant() {
     voiceModalInstance.show();
 }
 
-function stopVoiceSession() {
+function cleanupAudioCapture() {
+    if (voiceSilenceTimer) {
+        clearInterval(voiceSilenceTimer);
+        voiceSilenceTimer = null;
+    }
+    if (voiceAudioCtx) {
+        try { voiceAudioCtx.close(); } catch (e) {}
+        voiceAudioCtx = null;
+    }
+    if (voiceMediaStream) {
+        try { voiceMediaStream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+        voiceMediaStream = null;
+    }
+}
+
+function stopAllSpeechOutput() {
+    voiceSpeechToken++;
     if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
     }
+    const player = document.getElementById('voiceAudioPlayer');
+    if (player) {
+        try {
+            player.pause();
+            player.currentTime = 0;
+        } catch (e) {}
+    }
+}
+
+function stopVoiceSession() {
+    stopAllSpeechOutput();
     if (voiceRecognition) {
         try { voiceRecognition.abort(); } catch (e) {}
         voiceRecognition = null;
@@ -3276,6 +3516,7 @@ function stopVoiceSession() {
     if (voiceMediaRecorder && voiceMediaRecorder.state !== 'inactive') {
         try { voiceMediaRecorder.stop(); } catch (e) {}
     }
+    cleanupAudioCapture();
     setVoiceVisualState('idle', 'Microphone paused. Tap the orb to speak again.');
 }
 
@@ -3300,11 +3541,12 @@ function appendVoiceMessage(role, text, meta = {}) {
         div.textContent = text;
     } else {
         const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const engineBadgeText = meta.slm_active ? 'Local SLM' : (meta.ai_active ? 'Voice API + RAG' : 'Verified KB');
         const badgeHtml = meta.legal_basis
             ? `<div class="mt-1 d-flex flex-wrap gap-1 align-items-center">
                    <span class="badge bg-light text-dark border voice-meta-badge" style="font-size: 0.68rem;">${escapeHtml(meta.legal_basis)}</span>
                    ${meta.helpline ? `<a href="tel:${String(meta.helpline).split(/[^0-9]/)[0] || '15100'}" class="badge bg-success-subtle text-success border border-success-subtle text-decoration-none voice-meta-badge" style="font-size: 0.68rem;"><i class="bi bi-telephone-fill me-1"></i>${escapeHtml(meta.helpline)}</a>` : ''}
-                   <span class="badge bg-primary-subtle text-primary border border-primary-subtle voice-meta-badge" style="font-size: 0.65rem;">${meta.slm_active ? 'Local SLM' : 'Verified KB'}</span>
+                   <span class="badge bg-primary-subtle text-primary border border-primary-subtle voice-meta-badge" style="font-size: 0.65rem;">${engineBadgeText}</span>
                </div>`
             : '';
         div.innerHTML = `<div class="fw-bold small text-primary mb-1">Adhikar Saathi</div><div>${escapeHtml(text)}</div>${badgeHtml}`;
@@ -3313,7 +3555,24 @@ function appendVoiceMessage(role, text, meta = {}) {
     log.scrollTop = log.scrollHeight;
 }
 
-function speakVoiceReply(text, locale) {
+function scheduleAutoListenIfEnabled() {
+    if (voiceState !== 'speaking') return;
+    const autoLoop = document.getElementById('voiceAutoLoopToggle');
+    const modalEl = document.getElementById('voiceAssistantModal');
+    const isModalVisible = modalEl && modalEl.classList.contains('show');
+    if (autoLoop && autoLoop.checked && isModalVisible) {
+        setTimeout(() => {
+            if (modalEl.classList.contains('show') && voiceState === 'speaking') {
+                startVoiceListening();
+            }
+        }, 400);
+    } else {
+        setVoiceVisualState('idle', 'Tap the microphone for your next question.');
+    }
+}
+
+function speakViaBrowserTts(text, locale, myToken) {
+    if (myToken !== voiceSpeechToken) return;
     if (!('speechSynthesis' in window)) {
         setVoiceVisualState('idle', 'Voice reply complete (browser audio output unavailable).');
         return;
@@ -3325,32 +3584,72 @@ function speakVoiceReply(text, locale) {
     setVoiceVisualState('speaking', 'Speaking answer... Tap orb to interrupt & reply.');
 
     utt.onend = function () {
-        if (voiceState !== 'speaking') return;
-        const autoLoop = document.getElementById('voiceAutoLoopToggle');
-        const modalEl = document.getElementById('voiceAssistantModal');
-        const isModalVisible = modalEl && modalEl.classList.contains('show');
-        if (autoLoop && autoLoop.checked && isModalVisible) {
-            setTimeout(() => startVoiceListening(), 350);
-        } else {
-            setVoiceVisualState('idle', 'Tap the microphone for your next question.');
-        }
+        if (myToken !== voiceSpeechToken) return;
+        scheduleAutoListenIfEnabled();
     };
     utt.onerror = function () {
+        if (myToken !== voiceSpeechToken) return;
         setVoiceVisualState('idle', 'Audio output interrupted. Tap the microphone to speak.');
     };
     window.speechSynthesis.speak(utt);
 }
 
+async function speakVoiceReply(text, locale) {
+    stopAllSpeechOutput();
+    const myToken = voiceSpeechToken;
+    const neuralToggle = document.getElementById('voiceNeuralTtsToggle');
+    const useNeuralTts = neuralToggle ? neuralToggle.checked : true;
+    const cfg = getSavedVoiceApiConfig();
+
+    if (useNeuralTts && slmRuntimeInfo.tts_api_ready) {
+        setVoiceVisualState('speaking', 'Synthesizing natural voice audio...');
+        try {
+            const res = await fetch('/api/tts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    text: text,
+                    language: getCurrentAppLanguage(),
+                    api_key: cfg.apiKey,
+                    provider: cfg.provider
+                })
+            });
+            if (myToken !== voiceSpeechToken) return;
+            if (res.ok) {
+                const ttsData = await res.json();
+                if (ttsData && ttsData.available && ttsData.audio_base64) {
+                    const player = document.getElementById('voiceAudioPlayer');
+                    if (player) {
+                        player.src = `data:${ttsData.mime_type || 'audio/wav'};base64,${ttsData.audio_base64}`;
+                        player.onended = () => {
+                            if (myToken !== voiceSpeechToken) return;
+                            scheduleAutoListenIfEnabled();
+                        };
+                        player.onerror = () => speakViaBrowserTts(text, locale, myToken);
+                        setVoiceVisualState('speaking', 'Speaking natural voice reply... Tap orb to interrupt.');
+                        await player.play();
+                        return;
+                    }
+                }
+            }
+        } catch (e) {}
+        if (myToken !== voiceSpeechToken) return;
+    }
+
+    speakViaBrowserTts(text, locale, myToken);
+}
+
 async function sendVoiceTurn(userText) {
     const cleanText = (userText || '').trim();
     if (!cleanText) return;
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    stopAllSpeechOutput();
 
     appendVoiceMessage('user', cleanText);
     setVoiceVisualState('thinking', `"${cleanText}"`);
 
     const language = getCurrentAppLanguage();
     const category = document.getElementById('categoryFilter') ? document.getElementById('categoryFilter').value : 'All Topics';
+    const cfg = getSavedVoiceApiConfig();
 
     let payload = null;
     try {
@@ -3362,6 +3661,8 @@ async function sendVoiceTurn(userText) {
                 language: language,
                 category: category,
                 history: voiceHistory.slice(-4),
+                api_key: cfg.apiKey,
+                provider: cfg.provider
             }),
         });
         if (res.ok) {
@@ -3369,7 +3670,6 @@ async function sendVoiceTurn(userText) {
         }
     } catch (e) {}
 
-    // Offline / static failover
     if (!payload) {
         const localHit = localStatutorySearch(cleanText, category, language);
         if (localHit) {
@@ -3400,6 +3700,7 @@ async function sendVoiceTurn(userText) {
 }
 
 function submitVoiceTextFallback() {
+    unlockVoiceAudioPlayer();
     const input = document.getElementById('voiceTextFallbackInput');
     if (!input) return;
     const text = input.value.trim();
@@ -3408,55 +3709,118 @@ function submitVoiceTextFallback() {
     sendVoiceTurn(text);
 }
 
-async function startWhisperRecordingFallback() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setVoiceVisualState('idle', 'Microphone access unavailable in this browser. Use the text box below.');
-        return;
+async function startAudioRecorderTurn() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        return false;
     }
     try {
+        cleanupAudioCapture();
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        voiceMediaStream = stream;
         voiceMediaChunks = [];
-        voiceMediaRecorder = new MediaRecorder(stream);
+
+        const preferredMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
+            .find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
+        voiceMediaRecorder = preferredMime ? new MediaRecorder(stream, { mimeType: preferredMime }) : new MediaRecorder(stream);
+
+        let speechStarted = false;
+        let lastVoiceTs = Date.now();
+        const startedAt = Date.now();
+
         voiceMediaRecorder.ondataavailable = (e) => {
             if (e.data && e.data.size > 0) voiceMediaChunks.push(e.data);
         };
         voiceMediaRecorder.onstop = async () => {
-            stream.getTracks().forEach((t) => t.stop());
+            cleanupAudioCapture();
             if (!voiceMediaChunks.length) {
                 setVoiceVisualState('idle', 'No audio captured. Tap microphone to retry.');
                 return;
             }
-            setVoiceVisualState('thinking', 'Transcribing voice via local Whisper...');
-            const blob = new Blob(voiceMediaChunks, { type: 'audio/webm' });
+            const mimeOut = (voiceMediaRecorder && voiceMediaRecorder.mimeType) || 'audio/webm';
+            const extOut = mimeOut.includes('mp4') ? 'mp4' : (mimeOut.includes('ogg') ? 'ogg' : 'webm');
+            const blob = new Blob(voiceMediaChunks, { type: mimeOut });
+            if (blob.size < 1200) {
+                setVoiceVisualState('idle', 'Recording too short. Hold/speak clearly and try again.');
+                return;
+            }
+            setVoiceVisualState('thinking', slmRuntimeInfo.api_voice_ready ? 'Transcribing voice via Cloud Voice API...' : 'Transcribing voice via Whisper STT...');
+            const cfg = getSavedVoiceApiConfig();
             const fd = new FormData();
-            fd.append('audio', blob, 'voice_input.webm');
+            fd.append('audio', blob, `voice_input.${extOut}`);
             fd.append('language', getCurrentAppLanguage());
+            if (cfg.apiKey) fd.append('api_key', cfg.apiKey);
+            if (cfg.provider) fd.append('provider', cfg.provider);
+
             try {
                 const res = await fetch('/api/stt', { method: 'POST', body: fd });
                 const data = await res.json();
-                if (res.ok && data.transcript) {
-                    sendVoiceTurn(data.transcript);
+                if (res.ok && data.transcript && data.transcript.trim()) {
+                    sendVoiceTurn(data.transcript.trim());
+                    return;
+                }
+                if (res.ok) {
+                    setVoiceVisualState('idle', 'Could not detect clear words. Speak closer to mic or type below.');
                     return;
                 }
             } catch (e) {}
-            setVoiceVisualState('idle', 'Speech transcription unavailable. Please type your question below.');
+            setVoiceVisualState('idle', 'Speech transcription unavailable. Paste an API key or type your question below.');
         };
-        voiceMediaRecorder.start();
-        setVoiceVisualState('listening', 'Recording audio for Whisper STT... Tap orb to stop & send.');
+
+        // Lightweight silence detector so Voice-to-Voice feels automatic without stalling
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+                voiceAudioCtx = new AudioCtx();
+                const src = voiceAudioCtx.createMediaStreamSource(stream);
+                const analyser = voiceAudioCtx.createAnalyser();
+                analyser.fftSize = 512;
+                src.connect(analyser);
+                const samples = new Uint8Array(analyser.fftSize);
+                voiceSilenceTimer = setInterval(() => {
+                    if (!voiceMediaRecorder || voiceMediaRecorder.state !== 'recording') return;
+                    analyser.getByteTimeDomainData(samples);
+                    let sumSq = 0;
+                    for (let i = 0; i < samples.length; i++) {
+                        const norm = (samples[i] - 128) / 128;
+                        sumSq += norm * norm;
+                    }
+                    const rms = Math.sqrt(sumSq / samples.length);
+                    const now = Date.now();
+                    if (rms > 0.022) {
+                        speechStarted = true;
+                        lastVoiceTs = now;
+                    }
+                    if ((speechStarted && (now - lastVoiceTs > 1700) && (now - startedAt > 1800)) || (now - startedAt > 15000)) {
+                        try { voiceMediaRecorder.stop(); } catch (e) {}
+                    }
+                }, 140);
+            }
+        } catch (audioErr) {}
+
+        voiceMediaRecorder.start(250);
+        setVoiceVisualState('listening', `Listening in ${getCurrentAppLanguage()}... Auto-sends after pause or tap orb.`);
+        return true;
     } catch (err) {
-        setVoiceVisualState('idle', 'Microphone permission was denied. Please allow mic access or type below.');
+        cleanupAudioCapture();
+        return false;
     }
 }
 
-function startVoiceListening() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+async function startVoiceListening(preferWebSpeech = false) {
+    stopAllSpeechOutput();
+    const canServerStt = Boolean(slmRuntimeInfo.api_voice_ready || slmRuntimeInfo.whisper_available);
+    const hasMediaRecorder = Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined');
 
+    if (!preferWebSpeech && canServerStt && hasMediaRecorder) {
+        const started = await startAudioRecorderTurn();
+        if (started) return;
+    }
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
-        if (slmRuntimeInfo.whisper_available) {
-            startWhisperRecordingFallback();
-        } else {
-            setVoiceVisualState('idle', 'Speech recognition not supported here; use Chrome/Edge or type below.');
+        const started = await startAudioRecorderTurn();
+        if (!started) {
+            setVoiceVisualState('idle', 'Microphone permission unavailable here. Use the text box below.');
         }
         return;
     }
@@ -3498,35 +3862,35 @@ function startVoiceListening() {
                 setVoiceVisualState('idle', 'Did not catch that cleanly. Tap microphone to speak.');
             }
         };
-        voiceRecognition.onerror = (event) => {
+        voiceRecognition.onerror = async (event) => {
             voiceRecognition = null;
-            if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                if (slmRuntimeInfo.whisper_available) {
-                    startWhisperRecordingFallback();
-                    return;
-                }
-                setVoiceVisualState('idle', 'Microphone permission required. Allow mic access or type below.');
-            } else {
-                setVoiceVisualState('idle', `Mic status: ${event.error}. Tap microphone to retry.`);
+            if (canServerStt && hasMediaRecorder && ['network', 'service-not-allowed', 'not-allowed', 'audio-capture', 'aborted'].includes(event.error)) {
+                const fallbackOk = await startAudioRecorderTurn();
+                if (fallbackOk) return;
             }
+            setVoiceVisualState('idle', `Mic status: ${event.error}. Allow mic permission or type below.`);
         };
         voiceRecognition.start();
     } catch (err) {
-        setVoiceVisualState('idle', 'Unable to start speech input. Use the text box below.');
+        const started = await startAudioRecorderTurn();
+        if (!started) {
+            setVoiceVisualState('idle', 'Unable to start speech input. Use the text box below.');
+        }
     }
 }
 
 function toggleVoiceOrb() {
+    unlockVoiceAudioPlayer();
     if (voiceState === 'listening') {
         if (voiceRecognition) {
             try { voiceRecognition.stop(); } catch (e) {}
         } else if (voiceMediaRecorder && voiceMediaRecorder.state !== 'inactive') {
-            voiceMediaRecorder.stop();
+            try { voiceMediaRecorder.stop(); } catch (e) {}
         } else {
+            cleanupAudioCapture();
             setVoiceVisualState('idle', 'Stopped.');
         }
     } else if (voiceState === 'speaking') {
-        // Barge-in: interrupt speaking and immediately start listening
         startVoiceListening();
     } else if (voiceState === 'idle') {
         startVoiceListening();
