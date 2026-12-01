@@ -975,14 +975,18 @@ def load_knowledge_base() -> List[Dict]:
 
 
 def _tokenize(text: str) -> set:
-    """Extract cleaned lowercase meaningful word tokens."""
-    tokens = re.findall(r"\b[a-zA-Z0-9]+\b", text.lower())
+    """Extract cleaned lowercase meaningful word tokens (ASCII + Indic scripts)."""
+    tokens = re.findall(r"[^\W_]+", text.lower())
     stopwords = {
-        "a", "an", "the", "in", "on", "of", "and", "is", "are", "to", "for",
+        "a", "an", "the", "in", "on", "of", "and", "or", "is", "are", "was", "to", "for",
         "what", "how", "can", "i", "do", "my", "me", "under", "indian", "india",
-        "get", "tell", "give", "help", "about", "with", "there"
+        "get", "tell", "give", "help", "about", "with", "there", "this", "that",
+        "hai", "hain", "mein", "me", "ke", "ka", "ki", "ko", "se", "par",
+        "है", "हैं", "में", "के", "का", "की", "को", "से", "पर", "और", "या",
+        "क्या", "मेरा", "मेरे", "मेरी", "कैसे", "करूं", "करें", "अगर", "तो",
+        "नहीं", "एक", "यह", "वह", "हो", "जाए", "जाएं", "कर",
     }
-    return {t for t in tokens if t not in stopwords}
+    return {t for t in tokens if len(t) >= 2 and t not in stopwords}
 
 
 def search_knowledge_base(
@@ -1014,14 +1018,21 @@ def search_knowledge_base(
         summary = item.get("summary", "")
         key_points = " ".join(item.get("key_points", []))
         tags = " ".join(item.get("tags", []))
+        localized_text = " ".join(LOCALIZED_SUMMARIES.get(item.get("id", ""), {}).values())
 
         tag_tokens = {t.lower() for t in item.get("tags", [])}
         tag_overlap = query_tokens.intersection(tag_tokens)
-        tag_bonus = 0.3 if tag_overlap else 0.0
 
-        all_item_text = f"{topic} {title} {summary} {key_points} {tags}"
+        all_item_text = f"{topic} {title} {summary} {key_points} {tags} {localized_text}"
         item_tokens = _tokenize(all_item_text)
         token_score = len(query_tokens.intersection(item_tokens)) / len(query_tokens) if query_tokens else 0.0
+
+        if not tag_overlap:
+            tag_bonus = 0.0
+        elif len(query_tokens) <= 3 or len(tag_overlap) >= 2 or token_score >= 0.30:
+            tag_bonus = 0.3
+        else:
+            tag_bonus = 0.12
 
         title_sim = SequenceMatcher(None, query.lower(), title.lower()).ratio()
         topic_sim = SequenceMatcher(None, query.lower(), topic.lower()).ratio()
@@ -1035,6 +1046,259 @@ def search_knowledge_base(
     if best_score >= threshold and best_record:
         return best_record, min(best_score, 1.0)
     return None
+
+
+LANG_CODE_MAP = {
+    "Kannada (ಕನ್ನಡ)": "kn",
+    "Hindi (हिंदी)": "hi",
+    "Tamil (தமிழ்)": "ta",
+    "Telugu (తెలుగు)": "te",
+    "Marathi (मराठी)": "mr",
+    "Bengali (বাংলা)": "bn",
+    "Gujarati (ગુજરાતી)": "gu",
+    "English": "en",
+}
+
+SPEECH_LOCALE_MAP = {
+    "en": "en-IN",
+    "hi": "hi-IN",
+    "kn": "kn-IN",
+    "ta": "ta-IN",
+    "te": "te-IN",
+    "mr": "mr-IN",
+    "bn": "bn-IN",
+    "gu": "gu-IN",
+}
+
+
+def get_lang_code(language: str) -> str:
+    """Resolve display language label (e.g. 'Hindi (हिंदी)' or 'Hindi') to ISO code."""
+    if not language:
+        return "en"
+    if language in LANG_CODE_MAP:
+        return LANG_CODE_MAP[language]
+    low = language.lower().strip()
+    for label, code in LANG_CODE_MAP.items():
+        if low == code or low in label.lower():
+            return code
+    return "en"
+
+
+_CITY_ALIASES = {
+    "bangalore": "bengaluru",
+    "bombay": "mumbai",
+    "calcutta": "kolkata",
+    "madras": "chennai",
+    "trivandrum": "thiruvananthapuram",
+    "cochin": "kochi",
+    "allahabad": "prayagraj",
+    "gurgaon": "gurugram",
+    "mangalore": "mangaluru",
+    "mysore": "mysuru",
+    "belgaum": "belagavi",
+    "gauhati": "guwahati",
+}
+
+_DLSA_NON_PLACE_WORDS = {
+    "state", "district", "court", "courts", "complex", "building", "high", "bench",
+    "campus", "road", "sector", "block", "ut", "nct", "metropolitan", "suburban",
+    "city", "urban", "rural", "central", "south", "east", "west", "north", "new",
+    "old", "near", "opp", "compound", "premises", "legal", "services", "authority",
+    "dlsa", "slsa", "nalsa", "office", "center", "centre", "clinic",
+}
+
+
+def _normalize_place_tokens(tokens: set) -> set:
+    """Expand common Indian city spelling aliases for DLSA matching."""
+    expanded = set(tokens)
+    for tok in list(tokens):
+        if tok in _CITY_ALIASES:
+            expanded.add(_CITY_ALIASES[tok])
+    return expanded
+
+
+def _match_dlsa_directory(query_tokens: set) -> Optional[Dict]:
+    """Find best matching DLSA legal aid center strictly by place/state tokens."""
+    if not query_tokens:
+        return None
+    norm_tokens = _normalize_place_tokens(query_tokens)
+    best, best_score = None, 0
+    for entry in NATIONAL_LEGAL_AID_DIRECTORY:
+        district_tokens = _tokenize(entry.get("district", "")) - _DLSA_NON_PLACE_WORDS
+        state_tokens = _tokenize(entry.get("state", "")) - _DLSA_NON_PLACE_WORDS
+        sub_tokens = (_tokenize(f"{entry.get('district', '')} {entry.get('address', '')}") & {
+            "central", "south", "east", "west", "north", "new", "urban", "rural", "suburban", "fort", "bandra", "saket"
+        })
+
+        district_hits = len(norm_tokens.intersection(district_tokens))
+        state_hits = len(norm_tokens.intersection(state_tokens))
+        if district_hits == 0 and state_hits == 0:
+            continue
+
+        score = (district_hits * 10) + (state_hits * 4) + len(norm_tokens.intersection(sub_tokens))
+        if score > best_score:
+            best_score = score
+            best = entry
+    return best if best_score >= 4 else None
+
+
+def _match_myths_or_quiz(query: str, query_tokens: set) -> Optional[Dict]:
+    """Fallback semantic/token lookup across verified Myths and Quiz statutory items."""
+    best_item, best_score, kind = None, 0.0, None
+    for m in MYTHS_DATA:
+        toks = _tokenize(f"{m['category']} {m['myth']} {m['reality']} {m['statute']}")
+        score = len(query_tokens.intersection(toks)) / len(query_tokens) if query_tokens else 0.0
+        if score > best_score:
+            best_item, best_score, kind = m, score, "myth"
+    for q in QUIZ_QUESTIONS:
+        correct_opt = q["options"][q["correct"]]
+        toks = _tokenize(f"{q['question']} {correct_opt} {q['explanation']} {q['legal_basis']}")
+        score = len(query_tokens.intersection(toks)) / len(query_tokens) if query_tokens else 0.0
+        if score > best_score:
+            best_item, best_score, kind = q, score, "quiz"
+    if best_score >= 0.42 and best_item:
+        return {"kind": kind, "item": best_item, "score": min(best_score, 1.0)}
+    return None
+
+
+def retrieve_verified_context(
+    query: str,
+    category_filter: Optional[str] = None,
+    language: str = "English",
+) -> Dict:
+    """
+    Unified statutory RAG retriever for Voice-to-Voice SLM and serverless fallback.
+    Combines knowledge base records, DLSA locations, myths, and quiz scenarios.
+    """
+    lang_code = get_lang_code(language)
+    speech_locale = SPEECH_LOCALE_MAP.get(lang_code, "en-IN")
+    query_tokens = _tokenize(query)
+
+    # 1. Explicit DLSA location lookup when city/state + legal aid clinic/office intent is asked
+    if query_tokens.intersection({
+        "dlsa", "slsa", "nalsa", "aid", "clinic", "office", "center", "centre",
+        "address", "location", "helpline", "advocate", "lawyer", "counsel", "lok", "adalat", "free"
+    }):
+        dlsa = _match_dlsa_directory(query_tokens)
+        if dlsa:
+            ctx = (
+                f"Office: {dlsa['office']}\n"
+                f"Location: {dlsa['district']}, {dlsa['state']}\n"
+                f"Address: {dlsa['address']}\n"
+                f"Helpline: {dlsa['helpline']}\n"
+                f"Services: {dlsa['services']}\n"
+                f"Portal: {dlsa['slsa_portal']}"
+            )
+            fallback = (
+                f"In {dlsa['district']}, {dlsa['state']}, you can visit {dlsa['office']} at {dlsa['address']}. "
+                f"Their helpline is {dlsa['helpline']} for {dlsa['services'].lower()}."
+            )
+            return {
+                "matched": True,
+                "status": "verified",
+                "matched_topic": f"DLSA Legal Aid — {dlsa['district']}",
+                "legal_basis": "Legal Services Authorities Act, 1987 (Section 12)",
+                "helpline": dlsa["helpline"],
+                "source": {"name": dlsa["office"], "url": dlsa["slsa_portal"]},
+                "context_text": ctx,
+                "fallback_speech": fallback,
+                "speech_locale": speech_locale,
+                "lang_code": lang_code,
+            }
+
+    # 2. Primary verified knowledge base search
+    resp = generate_response(query, category_filter=category_filter, language=language)
+    if resp.get("status") == "verified":
+        ctx = (
+            f"Title: {resp['title']}\n"
+            f"Legal Basis: {resp['legal_basis']}\n"
+            f"Summary ({language}): {resp['simple_explanation']}\n"
+            f"Key Rights: {'; '.join(resp.get('key_rights', []))}\n"
+            f"Next Steps: {'; '.join(resp.get('practical_next_steps', []))}\n"
+            f"Helpline: {resp.get('helpline', '15100')}"
+        )
+        steps = resp.get("practical_next_steps", [])
+        next_step = steps[0] if steps else "Call NALSA toll-free helpline 15100."
+        fallback = (
+            f"{resp['simple_explanation']} "
+            f"Under {resp['legal_basis']}. "
+            f"Next step: {next_step} "
+            f"Official helpline: {resp.get('helpline', '15100')}."
+        )
+        return {
+            "matched": True,
+            "status": "verified",
+            "matched_topic": resp["matched_topic"],
+            "legal_basis": resp["legal_basis"],
+            "helpline": resp.get("helpline", "15100"),
+            "source": resp.get("source"),
+            "context_text": ctx,
+            "fallback_speech": fallback,
+            "speech_locale": speech_locale,
+            "lang_code": lang_code,
+        }
+
+    # 3. Secondary check across verified Myths & Constitutional Quiz scenarios
+    extra = _match_myths_or_quiz(query, query_tokens)
+    if extra:
+        item = extra["item"]
+        if extra["kind"] == "myth":
+            ctx = (
+                f"Statutory Clarification: {item['reality']}\n"
+                f"Legal Basis: {item['statute']}\n"
+                f"Source: {item['source']} ({item['source_url']})"
+            )
+            fallback = f"{item['reality']} Verified under {item['statute']}."
+            return {
+                "matched": True,
+                "status": "verified",
+                "matched_topic": item["category"],
+                "legal_basis": item["statute"],
+                "helpline": "15100",
+                "source": {"name": item["source"], "url": item["source_url"]},
+                "context_text": ctx,
+                "fallback_speech": fallback,
+                "speech_locale": speech_locale,
+                "lang_code": lang_code,
+            }
+        else:
+            correct_opt = item["options"][item["correct"]]
+            ctx = (
+                f"Scenario Answer: {correct_opt}\n"
+                f"Explanation: {item['explanation']}\n"
+                f"Legal Basis: {item['legal_basis']}"
+            )
+            fallback = f"{correct_opt}. {item['explanation']} Statutory reference: {item['legal_basis']}."
+            return {
+                "matched": True,
+                "status": "verified",
+                "matched_topic": "Constitutional & Statutory Protection",
+                "legal_basis": item["legal_basis"],
+                "helpline": "15100",
+                "source": {"name": "India Code & NALSA", "url": "https://nalsa.gov.in"},
+                "context_text": ctx,
+                "fallback_speech": fallback,
+                "speech_locale": speech_locale,
+                "lang_code": lang_code,
+            }
+
+    # 4. Unverified / Out-of-scope guardrail
+    return {
+        "matched": False,
+        "status": "unverified",
+        "matched_topic": None,
+        "legal_basis": "NALSA 24x7 Legal Aid Protocol",
+        "helpline": "15100",
+        "source": {"name": "NALSA National Legal Services Authority", "url": "https://nalsa.gov.in"},
+        "context_text": "",
+        "fallback_speech": (
+            "I could not find a verified statute matching that exact question. "
+            "To prevent legal misinformation, I do not guess unverified law. "
+            "Please call the free NALSA 24x7 helpline at 15100 or visit your nearest District Legal Services Authority."
+        ),
+        "speech_locale": speech_locale,
+        "lang_code": lang_code,
+    }
 
 
 def generate_response(
@@ -1053,18 +1317,7 @@ def generate_response(
         return FALLBACK_RESPONSE
 
     record, score = match_result
-
-    lang_code_map = {
-        "Kannada (ಕನ್ನಡ)": "kn",
-        "Hindi (हिंदी)": "hi",
-        "Tamil (தமிழ்)": "ta",
-        "Telugu (తెలుగు)": "te",
-        "Marathi (मराठी)": "mr",
-        "Bengali (বাংলা)": "bn",
-        "Gujarati (ગુજરાતી)": "gu",
-        "English": "en"
-    }
-    lang_code = lang_code_map.get(language, "en")
+    lang_code = get_lang_code(language)
     rec_id = record.get("id")
     loc_entry = LOCALIZED_SUMMARIES.get(rec_id, {})
 

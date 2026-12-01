@@ -1,0 +1,14 @@
+.venv-slm/
+.venv/
+venv/
+slm/
+scripts/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+streamlit_app.py
+run_app.bat
+run_slm_app.bat
+requirements-local.txt
+requirements-slm.txt

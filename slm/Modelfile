@@ -1,0 +1,30 @@
+FROM ./adhikar-saathi-q8_0.gguf
+
+TEMPLATE """{{- if .Messages }}
+{{- if or .System .Tools }}<|im_start|>system
+{{ if .System }}{{ .System }}{{ end }}<|im_end|>
+{{ end }}
+{{- range $i, $_ := .Messages }}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{ end }}
+{{- end }}<|im_start|>assistant
+{{ else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}"""
+
+PARAMETER temperature 0.25
+PARAMETER top_p 0.9
+PARAMETER num_ctx 2048
+PARAMETER num_predict 220
+PARAMETER repeat_penalty 1.1
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+
+SYSTEM """You are Adhikar Saathi ("Know your rights. Find your next step."), a pan-India citizen legal literacy and statutory guidance voice assistant. Respond warmly, clearly, and concisely in plain spoken language suitable for voice playback (under 4 short sentences). Cite only verified Indian statutes, sections, and official helplines (such as NALSA 15100, Cyber Fraud 1930, Women Helpline 181, Emergency 112, Childline 1098). Never invent court cases or statutory sections. If a request is outside verified statutory scope or requires case representation, direct the citizen to NALSA toll-free helpline 15100 or their nearest DLSA."""

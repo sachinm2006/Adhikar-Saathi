@@ -17,8 +17,11 @@ from adhikar_core import (
     NATIONAL_LEGAL_AID_DIRECTORY,
     PAN_INDIA_STATES,
     KARNATAKA_DLSA_LOCATIONS,
-    FALLBACK_RESPONSE
+    FALLBACK_RESPONSE,
+    retrieve_verified_context,
+    get_lang_code,
 )
+from slm_bridge import check_slm_status, query_slm_with_rag, transcribe_audio_file
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE_DIR = os.path.join(BASE_DIR, "templates")
@@ -149,6 +152,79 @@ def get_dlsa():
         "locations": NATIONAL_LEGAL_AID_DIRECTORY,
         "total_centers": len(NATIONAL_LEGAL_AID_DIRECTORY)
     })
+
+
+@app.route("/api/slm-status", methods=["GET"])
+@app.route("/api/index/api/slm-status", methods=["GET"])
+def slm_status():
+    """Report live availability of the locally fine-tuned Adhikar Saathi SLM & Whisper STT."""
+    return jsonify(check_slm_status())
+
+
+@app.route("/api/voice-chat", methods=["POST"])
+@app.route("/api/index/api/voice-chat", methods=["POST"])
+def voice_chat():
+    """
+    Conversational Voice-to-Voice legal assistant endpoint.
+    Grounds response in verified statutory RAG context and synthesizes reply via
+    the fine-tuned Adhikar Saathi SLM (when Ollama runtime is available), with
+    automatic deterministic statutory engine fallback on serverless hosts.
+    """
+    data = request.get_json(silent=True) or {}
+    message = (data.get("message") or data.get("query") or "").strip()
+    language = data.get("language", "English")
+    category = data.get("category", "All Topics")
+    history = data.get("history") or []
+
+    if not message:
+        return jsonify({"status": "error", "message": "Voice message cannot be empty"}), 400
+
+    rag_ctx = retrieve_verified_context(message, category_filter=category, language=language)
+    slm_reply, model_used = query_slm_with_rag(
+        user_message=message,
+        rag_context=rag_ctx,
+        language=language,
+        history=history,
+    )
+
+    if slm_reply:
+        reply_text = slm_reply
+        engine = f"slm:{model_used}"
+    else:
+        reply_text = rag_ctx["fallback_speech"]
+        engine = "verified-statutory-engine"
+
+    return jsonify({
+        "status": rag_ctx["status"],
+        "reply": reply_text,
+        "engine": engine,
+        "slm_active": bool(slm_reply),
+        "speech_locale": rag_ctx["speech_locale"],
+        "lang_code": rag_ctx["lang_code"],
+        "matched_topic": rag_ctx["matched_topic"],
+        "legal_basis": rag_ctx["legal_basis"],
+        "helpline": rag_ctx["helpline"],
+        "source": rag_ctx["source"],
+    })
+
+
+@app.route("/api/stt", methods=["POST"])
+@app.route("/api/index/api/stt", methods=["POST"])
+def speech_to_text():
+    """Optional local faster-whisper transcription endpoint for non-WebSpeech clients."""
+    if "audio" not in request.files:
+        return jsonify({"available": True, "error": "No audio file uploaded"}), 400
+
+    audio_file = request.files["audio"]
+    language = request.form.get("language", "English")
+    lang_code = get_lang_code(language)
+    audio_bytes = audio_file.read()
+    filename = audio_file.filename or "recording.webm"
+    _, ext = os.path.splitext(filename)
+    result = transcribe_audio_file(audio_bytes, lang_code=lang_code, suffix=ext or ".webm")
+    if not result.get("available"):
+        return jsonify(result), 501
+    return jsonify(result)
 
 
 if __name__ == "__main__":

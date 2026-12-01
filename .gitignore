@@ -3,6 +3,13 @@ __pycache__/
 *$py.class
 .env
 .venv/
+.venv-slm/
 env/
 venv/
 .system_generated/
+slm/checkpoints/
+slm/merged_model/
+slm/hf_cache/
+*.gguf
+*.safetensors
+*.bin

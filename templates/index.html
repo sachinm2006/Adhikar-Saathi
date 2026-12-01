@@ -942,6 +942,138 @@
             color: #FDE68A;
         }
 
+        /* Interactive Voice-to-Voice Legal Companion */
+        .voice-banner-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid #BFDBFE;
+            background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+            color: #0F172A;
+            transition: all 0.2s ease;
+            text-align: left;
+            overflow: hidden;
+        }
+        .voice-banner-btn:hover {
+            border-color: #2563EB;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+            transform: translateY(-1px);
+        }
+        @media (max-width: 575.98px) {
+            #voiceAssistantModal .modal-dialog {
+                margin: 0;
+                max-width: 100%;
+                height: 100dvh;
+            }
+            #voiceAssistantModal .modal-content {
+                border-radius: 0 !important;
+                height: 100dvh;
+                max-height: 100dvh;
+                display: flex;
+                flex-direction: column;
+            }
+            #voiceAssistantModal .modal-body {
+                overflow-y: auto;
+                flex: 1 1 auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            #voiceStateTitle {
+                font-size: 0.94rem;
+                padding: 0 8px;
+            }
+        }
+        .voice-orb-wrap {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .voice-orb {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #0E1A38 0%, #2563EB 100%);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            z-index: 2;
+        }
+        .voice-orb.state-listening {
+            background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+            box-shadow: 0 0 0 10px rgba(16, 185, 129, 0.18), 0 10px 26px rgba(5, 150, 105, 0.4);
+            animation: voicePulse 1.4s infinite ease-in-out;
+        }
+        .voice-orb.state-thinking {
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            animation: voiceSpinPulse 1.2s infinite ease-in-out;
+        }
+        .voice-orb.state-speaking {
+            background: linear-gradient(135deg, #0E1A38 0%, #1D4ED8 100%);
+            box-shadow: 0 0 0 12px rgba(37, 99, 235, 0.20), 0 10px 28px rgba(37, 99, 235, 0.42);
+            animation: voicePulse 1.0s infinite ease-in-out;
+        }
+        @keyframes voicePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        @keyframes voiceSpinPulse {
+            0%, 100% { opacity: 1; transform: scale(0.97); }
+            50% { opacity: 0.82; transform: scale(1.03); }
+        }
+        .voice-chat-log {
+            max-height: 250px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .voice-bubble {
+            padding: 9px 12px;
+            border-radius: 11px;
+            font-size: 0.85rem;
+            line-height: 1.48;
+            margin-bottom: 8px;
+            max-width: 94%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .voice-meta-badge {
+            white-space: normal !important;
+            text-align: left;
+            line-height: 1.32;
+            max-width: 100%;
+            display: inline-block;
+        }
+        .voice-bubble-user {
+            background: #1E3A8A;
+            color: #FFFFFF;
+            margin-left: auto;
+            border-bottom-right-radius: 3px;
+        }
+        .voice-bubble-bot {
+            background: #FFFFFF;
+            color: #0F172A;
+            border: 1px solid #E2E8F0;
+            margin-right: auto;
+            border-bottom-left-radius: 3px;
+        }
+
     </style>
 </head>
 <body>
@@ -1133,6 +1265,22 @@
                                 <i class="bi bi-search me-1"></i> <span class="d-none d-sm-inline" id="searchBtnText">Search Statutory Repository</span><span class="d-sm-none" id="searchBtnTextMob">Search Rights</span>
                             </button>
                         </div>
+
+                        <!-- Voice-to-Voice Interactive Companion Trigger -->
+                        <button type="button" class="voice-banner-btn mt-2" id="openVoiceCompanionBtn" onclick="openVoiceAssistant()">
+                            <div class="d-flex align-items-center gap-2 flex-grow-1" style="min-width: 0;">
+                                <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;">
+                                    <i class="bi bi-mic-fill"></i>
+                                </span>
+                                <div class="flex-grow-1" style="min-width: 0;">
+                                    <div class="fw-bold small text-dark" style="line-height: 1.25;" id="voiceTriggerTitle">Interactive Voice-to-Voice Legal Companion</div>
+                                    <div class="text-muted mt-0.5" style="font-size: 0.73rem; line-height: 1.25;" id="voiceTriggerSub">Speak directly &amp; hear instant statutory answers powered by Adhikar SLM</div>
+                                </div>
+                            </div>
+                            <span class="badge bg-primary text-white rounded-pill px-2 py-1 flex-shrink-0" id="voiceTriggerBadge">
+                                <i class="bi bi-soundwave me-1"></i>Talk Live
+                            </span>
+                        </button>
                     </div>
 
                     <!-- Dynamic Result Container -->
@@ -1776,6 +1924,81 @@
     </button>
 </nav>
 
+<!-- Interactive Voice-to-Voice Legal Companion Modal -->
+<div class="modal fade" id="voiceAssistantModal" tabindex="-1" aria-labelledby="voiceAssistantModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header text-white py-3 px-3 px-md-4 flex-shrink-0" style="background: linear-gradient(135deg, #070B19 0%, #0E162E 60%, #162B5C 100%);">
+                <div class="d-flex align-items-center gap-2 flex-grow-1 me-2" style="min-width: 0;">
+                    <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;">
+                        <i class="bi bi-soundwave fs-5"></i>
+                    </span>
+                    <div style="min-width: 0;">
+                        <h6 class="modal-title fw-bold mb-0 text-white" style="font-size: 0.96rem; line-height: 1.25;" id="voiceAssistantModalLabel">Adhikar Saathi • Voice-to-Voice Assistant</h6>
+                        <div class="small text-white-50" style="font-size: 0.72rem;" id="voiceEngineStatus">Checking SLM runtime...</div>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white flex-shrink-0 ms-1" style="opacity: 0.95;" data-bs-dismiss="modal" aria-label="Close" onclick="stopVoiceSession()"></button>
+            </div>
+
+            <div class="modal-body p-3 p-md-4">
+                <!-- Language & Continuous Mode Bar -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1" id="voiceActiveLangBadge">
+                            <i class="bi bi-translate me-1"></i>English (en-IN)
+                        </span>
+                        <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 d-none" id="voiceWhisperBadge">
+                            <i class="bi bi-cpu me-1 text-success"></i>Whisper Ready
+                        </span>
+                    </div>
+                    <div class="form-check form-switch mb-0">
+                        <input class="form-check-input" type="checkbox" id="voiceAutoLoopToggle" checked>
+                        <label class="form-check-label small fw-semibold text-muted" for="voiceAutoLoopToggle">Hands-Free Auto-Listen</label>
+                    </div>
+                </div>
+
+                <!-- Animated Voice Orb Stage -->
+                <div class="text-center py-2 mb-3">
+                    <div class="voice-orb-wrap mb-2">
+                        <button type="button" class="voice-orb" id="voiceOrbBtn" onclick="toggleVoiceOrb()" aria-label="Toggle Voice Microphone">
+                            <i class="bi bi-mic-fill" id="voiceOrbIcon"></i>
+                        </button>
+                    </div>
+                    <div class="fw-bold text-dark" id="voiceStateTitle">Tap Microphone to Ask Your Legal Question</div>
+                    <div class="small text-muted mt-1 px-2" id="voiceLiveTranscript" style="min-height: 20px;">
+                        Example: "Police arrested my friend without telling the reason" or "UPI scam 1930"
+                    </div>
+                </div>
+
+                <!-- Spoken Conversation Log -->
+                <div class="voice-chat-log mb-3" id="voiceChatLog">
+                    <div class="voice-bubble voice-bubble-bot">
+                        <div class="fw-bold small text-primary mb-1">Adhikar Saathi</div>
+                        <div>Namaste! Tap the microphone and speak your legal question in your language. I will listen, verify under Indian statutes, and speak back the guidance clearly.</div>
+                    </div>
+                </div>
+
+                <!-- Quick Voice Prompts -->
+                <div class="d-flex flex-wrap gap-1.5 mb-3">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill py-1 px-2.5" style="font-size: 0.74rem;" onclick="sendVoiceTurn('What are my rights if police arrest me?')">Arrest Rights</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill py-1 px-2.5" style="font-size: 0.74rem;" onclick="sendVoiceTurn('Money got stolen via UPI fraud just now')">UPI Scam 1930</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill py-1 px-2.5" style="font-size: 0.74rem;" onclick="sendVoiceTurn('How do I get a free legal aid lawyer?')">Free DLSA Lawyer</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill py-1 px-2.5" style="font-size: 0.74rem;" onclick="clearVoiceHistory()">Clear Chat</button>
+                </div>
+
+                <!-- Typed Fallback Bar inside Voice Dialog -->
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control" id="voiceTextFallbackInput" placeholder="Or type a message to test SLM + spoken reply..." onkeypress="if(event.key==='Enter'){submitVoiceTextFallback();}">
+                    <button class="btn btn-primary fw-semibold px-3" type="button" onclick="submitVoiceTextFallback()">
+                        <i class="bi bi-send-fill me-1"></i>Send &amp; Speak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Mobile Navigation Sidebar (Offcanvas Drawer) -->
 <div class="offcanvas offcanvas-end mobile-sidebar-offcanvas" data-bs-scroll="false" data-bs-backdrop="true" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
     <div class="offcanvas-header border-bottom py-3 px-3 px-sm-4 bg-dark text-white">
@@ -1814,6 +2037,20 @@
                 <option value="Gujarati">ગુજરાતી (Gujarati)</option>
             </select>
         </div>
+
+        <!-- Mobile Sidebar Quick Voice-to-Voice Action -->
+        <button type="button" class="voice-banner-btn mb-3 py-2 px-3 shadow-sm" onclick="openVoiceFromSidebar()">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
+                    <i class="bi bi-mic-fill"></i>
+                </span>
+                <div class="min-w-0">
+                    <div class="fw-bold small text-dark text-truncate">Voice-to-Voice Assistant</div>
+                    <div class="text-muted text-truncate" style="font-size: 0.70rem;">Talk interactively with Adhikar SLM</div>
+                </div>
+            </div>
+            <i class="bi bi-soundwave text-primary flex-shrink-0"></i>
+        </button>
 
         <!-- Section Label -->
         <div class="text-uppercase text-muted fw-bold small px-1 mb-2 tracking-wider" style="font-size: 0.72rem;" id="sidebarNavHeading">
@@ -2922,6 +3159,379 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { passive: false });
     }
 });
+
+// ================= INTERACTIVE VOICE-TO-VOICE & SLM RUNTIME =================
+let voiceModalInstance = null;
+let voiceHistory = [];
+let voiceRecognition = null;
+let voiceMediaRecorder = null;
+let voiceMediaChunks = [];
+let voiceState = 'idle'; // idle | listening | thinking | speaking
+let slmRuntimeInfo = { slm_online: false, whisper_available: false, model: 'adhikar-saathi' };
+
+function getVoiceLocaleForLanguage(langLabel) {
+    const l = (langLabel || 'English').toLowerCase();
+    if (l.includes('hindi') || l.includes('हिंदी')) return 'hi-IN';
+    if (l.includes('kannada') || l.includes('ಕನ್ನಡ')) return 'kn-IN';
+    if (l.includes('tamil') || l.includes('தமிழ்')) return 'ta-IN';
+    if (l.includes('telugu') || l.includes('తెలుగు')) return 'te-IN';
+    if (l.includes('marathi') || l.includes('मराठी')) return 'mr-IN';
+    if (l.includes('bengali') || l.includes('বাংলা')) return 'bn-IN';
+    if (l.includes('gujarati') || l.includes('ગુજરાતી')) return 'gu-IN';
+    return 'en-IN';
+}
+
+function getCurrentAppLanguage() {
+    const sel = document.getElementById('languageSelector');
+    return sel ? sel.value : 'English';
+}
+
+function setVoiceVisualState(state, subtitleText) {
+    voiceState = state;
+    const orb = document.getElementById('voiceOrbBtn');
+    const icon = document.getElementById('voiceOrbIcon');
+    const title = document.getElementById('voiceStateTitle');
+    const sub = document.getElementById('voiceLiveTranscript');
+    if (!orb || !icon || !title) return;
+
+    orb.classList.remove('state-listening', 'state-thinking', 'state-speaking');
+    if (state === 'listening') {
+        orb.classList.add('state-listening');
+        icon.className = 'bi bi-stop-fill';
+        title.textContent = 'Listening... Speak Now';
+    } else if (state === 'thinking') {
+        orb.classList.add('state-thinking');
+        icon.className = 'bi bi-hourglass-split';
+        title.textContent = slmRuntimeInfo.slm_online ? 'Thinking (Adhikar SLM + RAG)...' : 'Verifying Statutory Records...';
+    } else if (state === 'speaking') {
+        orb.classList.add('state-speaking');
+        icon.className = 'bi bi-volume-up-fill';
+        title.textContent = 'Speaking Answer... (Tap to Interrupt)';
+    } else {
+        icon.className = 'bi bi-mic-fill';
+        title.textContent = 'Tap Microphone to Ask Your Legal Question';
+    }
+    if (subtitleText !== undefined && sub) {
+        sub.textContent = subtitleText;
+    }
+}
+
+async function refreshSlmStatus() {
+    const statusEl = document.getElementById('voiceEngineStatus');
+    const whisperBadge = document.getElementById('voiceWhisperBadge');
+    const langBadge = document.getElementById('voiceActiveLangBadge');
+    const currentLang = getCurrentAppLanguage();
+    const locale = getVoiceLocaleForLanguage(currentLang);
+    if (langBadge) {
+        langBadge.innerHTML = `<i class="bi bi-translate me-1"></i>${currentLang} (${locale})`;
+    }
+    try {
+        const res = await fetch('/api/slm-status');
+        if (res.ok) {
+            slmRuntimeInfo = await res.json();
+            if (statusEl) {
+                statusEl.textContent = slmRuntimeInfo.slm_online
+                    ? `Local Fine-Tuned SLM Online (${slmRuntimeInfo.model})`
+                    : 'Verified Statutory Engine Active (Hybrid RAG Mode)';
+            }
+            if (whisperBadge) {
+                whisperBadge.classList.toggle('d-none', !slmRuntimeInfo.whisper_available);
+            }
+            return;
+        }
+    } catch (e) {}
+    if (statusEl) {
+        statusEl.textContent = 'Verified Statutory Engine Active';
+    }
+}
+
+function openVoiceFromSidebar() {
+    const sidebarEl = document.getElementById('mobileSidebar');
+    if (sidebarEl) {
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(sidebarEl);
+        if (bsOffcanvas) bsOffcanvas.hide();
+    }
+    setTimeout(() => openVoiceAssistant(), 200);
+}
+
+function openVoiceAssistant() {
+    const modalEl = document.getElementById('voiceAssistantModal');
+    if (!modalEl) return;
+    if (!voiceModalInstance) {
+        voiceModalInstance = new bootstrap.Modal(modalEl);
+        modalEl.addEventListener('hidden.bs.modal', stopVoiceSession);
+    }
+    refreshSlmStatus();
+    voiceModalInstance.show();
+}
+
+function stopVoiceSession() {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
+    if (voiceRecognition) {
+        try { voiceRecognition.abort(); } catch (e) {}
+        voiceRecognition = null;
+    }
+    if (voiceMediaRecorder && voiceMediaRecorder.state !== 'inactive') {
+        try { voiceMediaRecorder.stop(); } catch (e) {}
+    }
+    setVoiceVisualState('idle', 'Microphone paused. Tap the orb to speak again.');
+}
+
+function clearVoiceHistory() {
+    voiceHistory = [];
+    const log = document.getElementById('voiceChatLog');
+    if (log) {
+        log.innerHTML = `
+            <div class="voice-bubble voice-bubble-bot">
+                <div class="fw-bold small text-primary mb-1">Adhikar Saathi</div>
+                <div>Conversation cleared. Tap the microphone whenever you are ready to ask a statutory question.</div>
+            </div>`;
+    }
+}
+
+function appendVoiceMessage(role, text, meta = {}) {
+    const log = document.getElementById('voiceChatLog');
+    if (!log) return;
+    const div = document.createElement('div');
+    div.className = `voice-bubble ${role === 'user' ? 'voice-bubble-user' : 'voice-bubble-bot'}`;
+    if (role === 'user') {
+        div.textContent = text;
+    } else {
+        const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const badgeHtml = meta.legal_basis
+            ? `<div class="mt-1 d-flex flex-wrap gap-1 align-items-center">
+                   <span class="badge bg-light text-dark border voice-meta-badge" style="font-size: 0.68rem;">${escapeHtml(meta.legal_basis)}</span>
+                   ${meta.helpline ? `<a href="tel:${String(meta.helpline).split(/[^0-9]/)[0] || '15100'}" class="badge bg-success-subtle text-success border border-success-subtle text-decoration-none voice-meta-badge" style="font-size: 0.68rem;"><i class="bi bi-telephone-fill me-1"></i>${escapeHtml(meta.helpline)}</a>` : ''}
+                   <span class="badge bg-primary-subtle text-primary border border-primary-subtle voice-meta-badge" style="font-size: 0.65rem;">${meta.slm_active ? 'Local SLM' : 'Verified KB'}</span>
+               </div>`
+            : '';
+        div.innerHTML = `<div class="fw-bold small text-primary mb-1">Adhikar Saathi</div><div>${escapeHtml(text)}</div>${badgeHtml}`;
+    }
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+}
+
+function speakVoiceReply(text, locale) {
+    if (!('speechSynthesis' in window)) {
+        setVoiceVisualState('idle', 'Voice reply complete (browser audio output unavailable).');
+        return;
+    }
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = locale || getVoiceLocaleForLanguage(getCurrentAppLanguage());
+    utt.rate = 0.98;
+    setVoiceVisualState('speaking', 'Speaking answer... Tap orb to interrupt & reply.');
+
+    utt.onend = function () {
+        if (voiceState !== 'speaking') return;
+        const autoLoop = document.getElementById('voiceAutoLoopToggle');
+        const modalEl = document.getElementById('voiceAssistantModal');
+        const isModalVisible = modalEl && modalEl.classList.contains('show');
+        if (autoLoop && autoLoop.checked && isModalVisible) {
+            setTimeout(() => startVoiceListening(), 350);
+        } else {
+            setVoiceVisualState('idle', 'Tap the microphone for your next question.');
+        }
+    };
+    utt.onerror = function () {
+        setVoiceVisualState('idle', 'Audio output interrupted. Tap the microphone to speak.');
+    };
+    window.speechSynthesis.speak(utt);
+}
+
+async function sendVoiceTurn(userText) {
+    const cleanText = (userText || '').trim();
+    if (!cleanText) return;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+    appendVoiceMessage('user', cleanText);
+    setVoiceVisualState('thinking', `"${cleanText}"`);
+
+    const language = getCurrentAppLanguage();
+    const category = document.getElementById('categoryFilter') ? document.getElementById('categoryFilter').value : 'All Topics';
+
+    let payload = null;
+    try {
+        const res = await fetch('/api/voice-chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: cleanText,
+                language: language,
+                category: category,
+                history: voiceHistory.slice(-4),
+            }),
+        });
+        if (res.ok) {
+            payload = await res.json();
+        }
+    } catch (e) {}
+
+    // Offline / static failover
+    if (!payload) {
+        const localHit = localStatutorySearch(cleanText, category, language);
+        if (localHit) {
+            payload = {
+                status: 'verified',
+                reply: `${localHit.simple_explanation} Under ${localHit.legal_basis}. Call ${localHit.helpline || '15100'}.`,
+                legal_basis: localHit.legal_basis,
+                helpline: localHit.helpline,
+                speech_locale: getVoiceLocaleForLanguage(language),
+                slm_active: false,
+            };
+        } else {
+            payload = {
+                status: 'unverified',
+                reply: 'I could not match a verified statutory provision. Please contact NALSA 24x7 toll-free helpline 15100 for free legal guidance.',
+                legal_basis: 'NALSA Legal Aid Protocol',
+                helpline: '15100',
+                speech_locale: getVoiceLocaleForLanguage(language),
+                slm_active: false,
+            };
+        }
+    }
+
+    voiceHistory.push({ role: 'user', content: cleanText });
+    voiceHistory.push({ role: 'assistant', content: payload.reply });
+    appendVoiceMessage('assistant', payload.reply, payload);
+    speakVoiceReply(payload.reply, payload.speech_locale);
+}
+
+function submitVoiceTextFallback() {
+    const input = document.getElementById('voiceTextFallbackInput');
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    sendVoiceTurn(text);
+}
+
+async function startWhisperRecordingFallback() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setVoiceVisualState('idle', 'Microphone access unavailable in this browser. Use the text box below.');
+        return;
+    }
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        voiceMediaChunks = [];
+        voiceMediaRecorder = new MediaRecorder(stream);
+        voiceMediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) voiceMediaChunks.push(e.data);
+        };
+        voiceMediaRecorder.onstop = async () => {
+            stream.getTracks().forEach((t) => t.stop());
+            if (!voiceMediaChunks.length) {
+                setVoiceVisualState('idle', 'No audio captured. Tap microphone to retry.');
+                return;
+            }
+            setVoiceVisualState('thinking', 'Transcribing voice via local Whisper...');
+            const blob = new Blob(voiceMediaChunks, { type: 'audio/webm' });
+            const fd = new FormData();
+            fd.append('audio', blob, 'voice_input.webm');
+            fd.append('language', getCurrentAppLanguage());
+            try {
+                const res = await fetch('/api/stt', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (res.ok && data.transcript) {
+                    sendVoiceTurn(data.transcript);
+                    return;
+                }
+            } catch (e) {}
+            setVoiceVisualState('idle', 'Speech transcription unavailable. Please type your question below.');
+        };
+        voiceMediaRecorder.start();
+        setVoiceVisualState('listening', 'Recording audio for Whisper STT... Tap orb to stop & send.');
+    } catch (err) {
+        setVoiceVisualState('idle', 'Microphone permission was denied. Please allow mic access or type below.');
+    }
+}
+
+function startVoiceListening() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRec) {
+        if (slmRuntimeInfo.whisper_available) {
+            startWhisperRecordingFallback();
+        } else {
+            setVoiceVisualState('idle', 'Speech recognition not supported here; use Chrome/Edge or type below.');
+        }
+        return;
+    }
+
+    try {
+        voiceRecognition = new SpeechRec();
+        voiceRecognition.lang = getVoiceLocaleForLanguage(getCurrentAppLanguage());
+        voiceRecognition.interimResults = true;
+        voiceRecognition.continuous = false;
+
+        let finalTranscript = '';
+        let interimTranscript = '';
+
+        voiceRecognition.onstart = () => {
+            setVoiceVisualState('listening', `Listening in ${getCurrentAppLanguage()}...`);
+        };
+        voiceRecognition.onresult = (event) => {
+            interimTranscript = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                const piece = event.results[i][0].transcript;
+                if (event.results[i].isFinal) {
+                    finalTranscript += piece + ' ';
+                } else {
+                    interimTranscript += piece;
+                }
+            }
+            const preview = (finalTranscript + interimTranscript).trim();
+            if (preview) {
+                const sub = document.getElementById('voiceLiveTranscript');
+                if (sub) sub.textContent = `"${preview}"`;
+            }
+        };
+        voiceRecognition.onend = () => {
+            const spoken = (finalTranscript || interimTranscript).trim();
+            voiceRecognition = null;
+            if (spoken) {
+                sendVoiceTurn(spoken);
+            } else if (voiceState === 'listening') {
+                setVoiceVisualState('idle', 'Did not catch that cleanly. Tap microphone to speak.');
+            }
+        };
+        voiceRecognition.onerror = (event) => {
+            voiceRecognition = null;
+            if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                if (slmRuntimeInfo.whisper_available) {
+                    startWhisperRecordingFallback();
+                    return;
+                }
+                setVoiceVisualState('idle', 'Microphone permission required. Allow mic access or type below.');
+            } else {
+                setVoiceVisualState('idle', `Mic status: ${event.error}. Tap microphone to retry.`);
+            }
+        };
+        voiceRecognition.start();
+    } catch (err) {
+        setVoiceVisualState('idle', 'Unable to start speech input. Use the text box below.');
+    }
+}
+
+function toggleVoiceOrb() {
+    if (voiceState === 'listening') {
+        if (voiceRecognition) {
+            try { voiceRecognition.stop(); } catch (e) {}
+        } else if (voiceMediaRecorder && voiceMediaRecorder.state !== 'inactive') {
+            voiceMediaRecorder.stop();
+        } else {
+            setVoiceVisualState('idle', 'Stopped.');
+        }
+    } else if (voiceState === 'speaking') {
+        // Barge-in: interrupt speaking and immediately start listening
+        startVoiceListening();
+    } else if (voiceState === 'idle') {
+        startVoiceListening();
+    }
+}
 
 </script>
 
