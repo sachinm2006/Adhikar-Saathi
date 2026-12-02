@@ -1015,18 +1015,6 @@
                 padding: 0 8px;
             }
         }
-        #voiceApiProviderSelect.form-select.form-select-sm {
-            height: 31px !important;
-            min-height: 31px !important;
-            max-height: 31px !important;
-            padding: 3px 28px 3px 10px !important;
-            font-size: 0.78rem !important;
-            line-height: 1.25 !important;
-            border: 1px solid #CBD5E1 !important;
-            border-radius: 6px !important;
-            background-position: right 0.6rem center !important;
-            background-size: 11px 8px !important;
-        }
         .voice-orb-wrap {
             position: relative;
             width: 96px;
@@ -1985,8 +1973,8 @@
             <div class="modal-body p-3 p-md-4">
                 <audio id="voiceAudioPlayer" playsinline preload="none" class="d-none"></audio>
 
-                <!-- Language, Runtime Status & API Key Toggle Bar -->
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 pb-2 border-bottom">
+                <!-- Language, Runtime Status & Speech Controls Bar -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
                     <div class="d-flex flex-wrap align-items-center gap-1.5">
                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1" id="voiceActiveLangBadge">
                             <i class="bi bi-translate me-1"></i>English (en-IN)
@@ -1995,49 +1983,17 @@
                             <i class="bi bi-cpu me-1 text-success"></i>Whisper Ready
                         </span>
                         <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 d-none" id="voiceApiBadge">
-                            <i class="bi bi-stars me-1"></i>Voice API Ready
+                            <i class="bi bi-stars me-1"></i>Gemini Voice Ready
                         </span>
                     </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill py-0.5 px-2.5" style="font-size: 0.72rem;" data-bs-toggle="collapse" data-bs-target="#voiceApiSettingsPanel" aria-expanded="false" aria-controls="voiceApiSettingsPanel">
-                            <i class="bi bi-key-fill me-1"></i>API Key
-                        </button>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="voiceNeuralTtsToggle" checked>
+                            <label class="form-check-label small fw-semibold text-muted" style="font-size: 0.76rem;" for="voiceNeuralTtsToggle">Neural Voice</label>
+                        </div>
                         <div class="form-check form-switch mb-0">
                             <input class="form-check-input" type="checkbox" id="voiceAutoLoopToggle" checked>
                             <label class="form-check-label small fw-semibold text-muted" style="font-size: 0.76rem;" for="voiceAutoLoopToggle">Auto-Listen</label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Collapsible Voice API Key & Engine Settings -->
-                <div class="collapse mb-3" id="voiceApiSettingsPanel">
-                    <div class="p-2.5 rounded-3 bg-light border">
-                        <div class="d-flex align-items-center justify-content-between mb-1.5">
-                            <span class="fw-bold text-dark" style="font-size: 0.78rem;">
-                                <i class="bi bi-sliders me-1 text-primary"></i>Voice API &amp; Neural Speech Config
-                            </span>
-                            <span class="small text-muted" style="font-size: 0.70rem;" id="voiceApiConfigNote">Queries use Adhikar SLM first</span>
-                        </div>
-                        <div class="row g-1.5 mb-2">
-                            <div class="col-12 col-sm-4">
-                                <select class="form-select form-select-sm" id="voiceApiProviderSelect" style="font-size: 0.76rem;">
-                                    <option value="auto">Auto Detect</option>
-                                    <option value="gemini">Google Gemini</option>
-                                    <option value="groq">Groq Whisper</option>
-                                    <option value="openai">OpenAI Voice</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-sm-8">
-                                <div class="input-group input-group-sm">
-                                    <input type="password" class="form-control" id="voiceApiKeyInput" style="font-size: 0.76rem;" placeholder="Paste API key (optional if set on server)...">
-                                    <button class="btn btn-primary fw-semibold" type="button" onclick="saveVoiceApiSettings()">Save</button>
-                                    <button class="btn btn-outline-secondary" type="button" onclick="clearVoiceApiSettings()">Clear</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-check form-switch mb-0">
-                            <input class="form-check-input" type="checkbox" id="voiceNeuralTtsToggle" checked>
-                            <label class="form-check-label small text-muted" style="font-size: 0.73rem;" for="voiceNeuralTtsToggle">Use Neural Voice API playback (with browser TTS fallback)</label>
                         </div>
                     </div>
                 </div>
@@ -2797,7 +2753,6 @@ async function submitQuery() {
     const language = document.getElementById('languageSelector').value;
     const btn = document.getElementById('searchBtn');
     const container = document.getElementById('resultContainer');
-    const voiceCfg = getSavedVoiceApiConfig();
     const origBtnHtml = btn.innerHTML;
 
     btn.disabled = true;
@@ -2810,13 +2765,7 @@ async function submitQuery() {
             let res = await fetch('/api/query', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({
-                    query,
-                    category,
-                    language,
-                    api_key: voiceCfg.apiKey,
-                    provider: voiceCfg.provider
-                })
+                body: JSON.stringify({ query, category, language })
             });
 
             if (res.ok) {
@@ -2826,7 +2775,7 @@ async function submitQuery() {
                 let res2 = await fetch('/', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({query, category, language, api_key: voiceCfg.apiKey, provider: voiceCfg.provider})
+                    body: JSON.stringify({ query, category, language })
                 });
                 if (res2.ok) {
                     data = await res2.json();
@@ -2847,7 +2796,7 @@ async function submitQuery() {
             let nextStepsHtml = (data.practical_next_steps || []).map(step => `<li><strong>${esc(step)}</strong></li>`).join('');
             let engineLabel = data.slm_active
                 ? 'Adhikar SLM • Fine-Tuned'
-                : (data.ai_active ? 'Hybrid RAG • Voice/Chat API' : 'Verified Statutory Repository');
+                : (data.ai_active ? 'Hybrid RAG • Gemini AI' : 'Verified Statutory Repository');
             let engineBadgeClass = data.slm_active ? 'bg-primary-subtle text-primary border-primary-subtle' : 'bg-light text-dark';
 
             container.innerHTML = `
@@ -3284,46 +3233,6 @@ let slmRuntimeInfo = {
     model: 'adhikar-saathi'
 };
 
-function getSavedVoiceApiConfig() {
-    try {
-        return {
-            apiKey: (localStorage.getItem('adhikar_voice_api_key') || '').trim(),
-            provider: (localStorage.getItem('adhikar_voice_provider') || 'auto').trim()
-        };
-    } catch (e) {
-        return { apiKey: '', provider: 'auto' };
-    }
-}
-
-function hydrateVoiceApiInputs() {
-    const cfg = getSavedVoiceApiConfig();
-    const keyInput = document.getElementById('voiceApiKeyInput');
-    const provSelect = document.getElementById('voiceApiProviderSelect');
-    if (keyInput) keyInput.value = cfg.apiKey;
-    if (provSelect) provSelect.value = cfg.provider || 'auto';
-}
-
-function saveVoiceApiSettings() {
-    const keyInput = document.getElementById('voiceApiKeyInput');
-    const provSelect = document.getElementById('voiceApiProviderSelect');
-    try {
-        if (keyInput) localStorage.setItem('adhikar_voice_api_key', keyInput.value.trim());
-        if (provSelect) localStorage.setItem('adhikar_voice_provider', provSelect.value || 'auto');
-    } catch (e) {}
-    refreshSlmStatus();
-    setVoiceVisualState('idle', 'Voice API key saved. Tap the microphone orb to talk!');
-}
-
-function clearVoiceApiSettings() {
-    try {
-        localStorage.removeItem('adhikar_voice_api_key');
-        localStorage.removeItem('adhikar_voice_provider');
-    } catch (e) {}
-    hydrateVoiceApiInputs();
-    refreshSlmStatus();
-    setVoiceVisualState('idle', 'Custom API key cleared (using server config / local SLM).');
-}
-
 function unlockVoiceAudioPlayer() {
     const player = document.getElementById('voiceAudioPlayer');
     if (!player) return;
@@ -3390,20 +3299,14 @@ async function refreshSlmStatus() {
     const whisperBadge = document.getElementById('voiceWhisperBadge');
     const apiBadge = document.getElementById('voiceApiBadge');
     const langBadge = document.getElementById('voiceActiveLangBadge');
-    const apiNote = document.getElementById('voiceApiConfigNote');
     const currentLang = getCurrentAppLanguage();
     const locale = getVoiceLocaleForLanguage(currentLang);
-    const cfg = getSavedVoiceApiConfig();
 
     if (langBadge) {
         langBadge.innerHTML = `<i class="bi bi-translate me-1"></i>${currentLang} (${locale})`;
     }
     try {
-        const res = await fetch('/api/slm-status', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ api_key: cfg.apiKey, provider: cfg.provider })
-        });
+        const res = await fetch('/api/slm-status');
         if (res.ok) {
             slmRuntimeInfo = await res.json();
             if (statusEl) {
@@ -3411,7 +3314,7 @@ async function refreshSlmStatus() {
                     ? `Adhikar SLM Online (${slmRuntimeInfo.model})`
                     : 'Verified Statutory RAG';
                 const voiceText = slmRuntimeInfo.api_voice_ready
-                    ? ` • ${(slmRuntimeInfo.api_provider || 'API').toUpperCase()} Voice Ready`
+                    ? ' • Gemini Voice Ready'
                     : (slmRuntimeInfo.whisper_available ? ' • Whisper Ready' : '');
                 statusEl.textContent = `${slmText}${voiceText}`;
             }
@@ -3420,15 +3323,6 @@ async function refreshSlmStatus() {
             }
             if (apiBadge) {
                 apiBadge.classList.toggle('d-none', !slmRuntimeInfo.api_voice_ready);
-                if (slmRuntimeInfo.api_voice_ready) {
-                    const provLabel = (slmRuntimeInfo.api_provider || 'API').toUpperCase();
-                    apiBadge.innerHTML = `<i class="bi bi-stars me-1"></i>${provLabel} Voice Ready`;
-                }
-            }
-            if (apiNote) {
-                apiNote.textContent = slmRuntimeInfo.api_voice_ready
-                    ? `Active: ${slmRuntimeInfo.api_source === 'custom' ? 'Saved Custom Key' : 'Server API Key'} (${(slmRuntimeInfo.api_provider || '').toUpperCase()})`
-                    : 'Paste Gemini / Groq / OpenAI key for cloud voice';
             }
             return;
         }
@@ -3469,7 +3363,6 @@ function openVoiceWithFollowUp(initialPrompt) {
 function openVoiceAssistant() {
     const modalEl = document.getElementById('voiceAssistantModal');
     if (!modalEl) return;
-    hydrateVoiceApiInputs();
     if (!voiceModalInstance) {
         voiceModalInstance = new bootstrap.Modal(modalEl);
         modalEl.addEventListener('hidden.bs.modal', stopVoiceSession);
@@ -3541,7 +3434,7 @@ function appendVoiceMessage(role, text, meta = {}) {
         div.textContent = text;
     } else {
         const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const engineBadgeText = meta.slm_active ? 'Local SLM' : (meta.ai_active ? 'Voice API + RAG' : 'Verified KB');
+        const engineBadgeText = meta.slm_active ? 'Local SLM' : (meta.ai_active ? 'Gemini AI + RAG' : 'Verified KB');
         const badgeHtml = meta.legal_basis
             ? `<div class="mt-1 d-flex flex-wrap gap-1 align-items-center">
                    <span class="badge bg-light text-dark border voice-meta-badge" style="font-size: 0.68rem;">${escapeHtml(meta.legal_basis)}</span>
@@ -3599,19 +3492,16 @@ async function speakVoiceReply(text, locale) {
     const myToken = voiceSpeechToken;
     const neuralToggle = document.getElementById('voiceNeuralTtsToggle');
     const useNeuralTts = neuralToggle ? neuralToggle.checked : true;
-    const cfg = getSavedVoiceApiConfig();
 
     if (useNeuralTts && slmRuntimeInfo.tts_api_ready) {
-        setVoiceVisualState('speaking', 'Synthesizing natural voice audio...');
+        setVoiceVisualState('speaking', 'Synthesizing natural Gemini voice audio...');
         try {
             const res = await fetch('/api/tts', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     text: text,
-                    language: getCurrentAppLanguage(),
-                    api_key: cfg.apiKey,
-                    provider: cfg.provider
+                    language: getCurrentAppLanguage()
                 })
             });
             if (myToken !== voiceSpeechToken) return;
@@ -3649,7 +3539,6 @@ async function sendVoiceTurn(userText) {
 
     const language = getCurrentAppLanguage();
     const category = document.getElementById('categoryFilter') ? document.getElementById('categoryFilter').value : 'All Topics';
-    const cfg = getSavedVoiceApiConfig();
 
     let payload = null;
     try {
@@ -3660,9 +3549,7 @@ async function sendVoiceTurn(userText) {
                 message: cleanText,
                 language: language,
                 category: category,
-                history: voiceHistory.slice(-4),
-                api_key: cfg.apiKey,
-                provider: cfg.provider
+                history: voiceHistory.slice(-4)
             }),
         });
         if (res.ok) {
@@ -3743,13 +3630,10 @@ async function startAudioRecorderTurn() {
                 setVoiceVisualState('idle', 'Recording too short. Hold/speak clearly and try again.');
                 return;
             }
-            setVoiceVisualState('thinking', slmRuntimeInfo.api_voice_ready ? 'Transcribing voice via Cloud Voice API...' : 'Transcribing voice via Whisper STT...');
-            const cfg = getSavedVoiceApiConfig();
+            setVoiceVisualState('thinking', slmRuntimeInfo.api_voice_ready ? 'Transcribing voice via Gemini API...' : 'Transcribing voice via Whisper STT...');
             const fd = new FormData();
             fd.append('audio', blob, `voice_input.${extOut}`);
             fd.append('language', getCurrentAppLanguage());
-            if (cfg.apiKey) fd.append('api_key', cfg.apiKey);
-            if (cfg.provider) fd.append('provider', cfg.provider);
 
             try {
                 const res = await fetch('/api/stt', { method: 'POST', body: fd });
@@ -3763,7 +3647,7 @@ async function startAudioRecorderTurn() {
                     return;
                 }
             } catch (e) {}
-            setVoiceVisualState('idle', 'Speech transcription unavailable. Paste an API key or type your question below.');
+            setVoiceVisualState('idle', 'Speech transcription unavailable right now. Please speak again or type below.');
         };
 
         // Lightweight silence detector so Voice-to-Voice feels automatic without stalling

@@ -102,8 +102,6 @@ def query_rights():
     query = (data.get("query") or "").strip()
     category = data.get("category", "All Topics")
     language = data.get("language", "English")
-    api_key = (data.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
-    provider = (data.get("provider") or "").strip() or None
 
     if not query:
         return jsonify({"status": "error", "message": "Query cannot be empty"}), 400
@@ -116,8 +114,6 @@ def query_rights():
             user_message=query,
             rag_context=rag_ctx,
             language=language,
-            api_key=api_key,
-            provider=provider,
             mode="consultation",
         )
         enriched = dict(kb_resp)
@@ -136,8 +132,6 @@ def query_rights():
             user_message=query,
             rag_context=rag_ctx,
             language=language,
-            api_key=api_key,
-            provider=provider,
             mode="consultation",
         )
         if rag_ctx.get("matched") or slm_reply:
@@ -217,11 +211,8 @@ def get_dlsa():
 @app.route("/api/slm-status", methods=["GET", "POST"])
 @app.route("/api/index/api/slm-status", methods=["GET", "POST"])
 def slm_status():
-    """Report availability of Ollama SLM, faster-whisper STT, and Voice API Key."""
-    data = request.get_json(silent=True) or {}
-    api_key = (data.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
-    provider = (data.get("provider") or request.args.get("provider") or "").strip() or None
-    return jsonify(check_slm_status(custom_api_key=api_key, custom_provider=provider))
+    """Report availability of Ollama SLM, faster-whisper STT, and Gemini Voice API."""
+    return jsonify(check_slm_status())
 
 
 @app.route("/api/voice-chat", methods=["POST"])
@@ -230,16 +221,14 @@ def voice_chat():
     """
     Conversational Voice-to-Voice legal assistant endpoint.
     Grounds response in verified statutory RAG context and synthesizes reply via
-    the fine-tuned Adhikar Saathi SLM first, falling back to configured Voice API Key
-    or deterministic statutory engine cleanly.
+    the fine-tuned Adhikar Saathi SLM first, falling back to Gemini API or
+    the deterministic statutory engine cleanly.
     """
     data = request.get_json(silent=True) or {}
     message = (data.get("message") or data.get("query") or "").strip()
     language = data.get("language", "English")
     category = data.get("category", "All Topics")
     history = data.get("history") or []
-    api_key = (data.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
-    provider = (data.get("provider") or "").strip() or None
 
     if not message:
         return jsonify({"status": "error", "message": "Voice message cannot be empty"}), 400
@@ -250,8 +239,6 @@ def voice_chat():
         rag_context=rag_ctx,
         language=language,
         history=history,
-        api_key=api_key,
-        provider=provider,
         mode="voice",
     )
 
@@ -280,14 +267,12 @@ def voice_chat():
 @app.route("/api/stt", methods=["POST"])
 @app.route("/api/index/api/stt", methods=["POST"])
 def speech_to_text():
-    """Speech-to-text endpoint via Voice API Key (Gemini/Groq/OpenAI) or local faster-whisper."""
+    """Speech-to-text endpoint via Gemini 2.5 Flash or local faster-whisper."""
     if "audio" not in request.files:
         return jsonify({"available": True, "error": "No audio file uploaded"}), 400
 
     audio_file = request.files["audio"]
     language = request.form.get("language", "English")
-    api_key = (request.form.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
-    provider = (request.form.get("provider") or "").strip() or None
     lang_code = get_lang_code(language)
     audio_bytes = audio_file.read()
     filename = audio_file.filename or "recording.webm"
@@ -299,8 +284,6 @@ def speech_to_text():
         lang_code=lang_code,
         suffix=ext or ".webm",
         mime_type=mime_type,
-        api_key=api_key,
-        provider=provider,
     )
     if not result.get("available"):
         return jsonify(result), 501
@@ -310,17 +293,15 @@ def speech_to_text():
 @app.route("/api/tts", methods=["POST"])
 @app.route("/api/index/api/tts", methods=["POST"])
 def text_to_speech():
-    """Optional Neural Text-to-Speech endpoint powered by Gemini TTS / OpenAI TTS API keys."""
+    """Neural Text-to-Speech endpoint powered by Google Gemini TTS."""
     data = request.get_json(silent=True) or {}
     text = (data.get("text") or "").strip()
     language = data.get("language", "English")
-    api_key = (data.get("api_key") or request.headers.get("X-Voice-Api-Key") or "").strip() or None
-    provider = (data.get("provider") or "").strip() or None
 
     if not text:
         return jsonify({"available": False, "error": "Text is empty"}), 400
 
-    res = synthesize_speech_audio(text=text, language=language, api_key=api_key, provider=provider)
+    res = synthesize_speech_audio(text=text, language=language)
     return jsonify(res)
 
 

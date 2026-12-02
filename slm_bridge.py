@@ -1,8 +1,8 @@
 """
-SLM & Voice-to-Voice Bridge for Adhikar Saathi.
+SLM & Gemini Voice-to-Voice Bridge for Adhikar Saathi.
 Integrates:
 1. Locally fine-tuned Qwen2.5-1.5B-Instruct (via Ollama) for statutory queries & voice turns
-2. Optional Voice/Chat API Key runtime (Gemini 2.5 Flash + Flash Preview TTS, Groq, OpenAI)
+2. Single Google Gemini API integration (GEMINI_API_KEY) for STT, Neural WAV TTS, and serverless LLM fallback
 3. Local faster-whisper STT fallback (with zero serverless import failures on Vercel)
 """
 
@@ -10,10 +10,10 @@ import base64
 import io
 import json
 import os
+import struct
 import tempfile
 import urllib.error
 import urllib.request
-import uuid
 import wave
 from typing import Dict, List, Optional, Tuple
 
@@ -43,62 +43,13 @@ _whisper_checked = False
 _whisper_available = False
 
 
-def _detect_provider(api_key: str, requested_provider: Optional[str] = None) -> str:
-    """Resolve provider name from explicit preference or key prefix."""
-    req = (requested_provider or "").strip().lower()
-    if req in ("gemini", "google", "groq", "openai"):
-        return "gemini" if req == "google" else req
-    if api_key.startswith("AIza"):
-        return "gemini"
-    if api_key.startswith("gsk_"):
-        return "groq"
-    if api_key.startswith("sk-"):
-        return "openai"
-    return "gemini"
+def _get_gemini_api_key() -> str:
+    """Resolve the single configured Gemini API key from environment variables."""
+    return (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
 
 
-def _resolve_api_config(
-    custom_api_key: Optional[str] = None,
-    custom_provider: Optional[str] = None,
-) -> Dict:
-    """Resolve active external Voice/LLM API key without exposing secret strings."""
-    cleaned = (custom_api_key or "").strip()
-    if cleaned:
-        return {
-            "configured": True,
-            "api_key": cleaned,
-            "provider": _detect_provider(cleaned, custom_provider),
-            "source": "custom",
-        }
-
-    req = (custom_provider or "").strip().lower()
-    env_candidates = [
-        ("gemini", os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""),
-        ("groq", os.environ.get("GROQ_API_KEY") or ""),
-        ("openai", os.environ.get("OPENAI_API_KEY") or ""),
-    ]
-    if req in ("gemini", "google", "groq", "openai"):
-        norm_req = "gemini" if req == "google" else req
-        env_candidates.sort(key=lambda item: 0 if item[0] == norm_req else 1)
-
-    for prov, val in env_candidates:
-        val = val.strip()
-        if val:
-            return {
-                "configured": True,
-                "api_key": val,
-                "provider": prov,
-                "source": "server_env",
-            }
-
-    return {"configured": False, "api_key": "", "provider": None, "source": None}
-
-
-def check_slm_status(
-    custom_api_key: Optional[str] = None,
-    custom_provider: Optional[str] = None,
-) -> Dict:
-    """Probe Ollama SLM, faster-whisper STT, and Voice API key availability."""
+def check_slm_status() -> Dict:
+    """Probe local Ollama SLM, faster-whisper STT, and Gemini Voice API readiness."""
     global _whisper_checked, _whisper_available
     if not _whisper_checked:
         try:
@@ -127,17 +78,16 @@ def check_slm_status(
     except Exception:
         slm_online = False
 
-    api_cfg = _resolve_api_config(custom_api_key, custom_provider)
+    gemini_ready = bool(_get_gemini_api_key())
     return {
         "slm_online": slm_online,
         "model": active_model or SLM_MODEL_NAME,
         "available_models": available_models,
         "ollama_url": OLLAMA_BASE_URL,
         "whisper_available": _whisper_available,
-        "api_voice_ready": api_cfg["configured"],
-        "api_provider": api_cfg["provider"],
-        "api_source": api_cfg["source"],
-        "tts_api_ready": api_cfg["configured"] and api_cfg["provider"] in ("gemini", "openai"),
+        "api_voice_ready": gemini_ready,
+        "api_provider": "gemini" if gemini_ready else None,
+        "tts_api_ready": gemini_ready,
     }
 
 
@@ -177,79 +127,52 @@ def _call_ollama_chat(
     return None
 
 
-def _call_external_llm(
+def _call_gemini_llm(
     messages: List[Dict],
-    api_cfg: Dict,
+    api_key: str,
     max_tokens: int = 260,
 ) -> Tuple[Optional[str], Optional[str]]:
-    """Call configured Gemini / Groq / OpenAI endpoint using Python stdlib."""
-    if not api_cfg.get("configured"):
+    """Call Google Gemini 2.5 Flash using Python stdlib as serverless/fallback runtime."""
+    if not api_key:
         return None, None
 
-    provider = api_cfg["provider"]
-    key = api_cfg["api_key"]
-
     try:
-        if provider == "gemini":
-            sys_text = ""
-            contents = []
-            for m in messages:
-                role = m.get("role")
-                content = m.get("content", "")
-                if role == "system":
-                    sys_text = content
-                elif role == "assistant":
-                    contents.append({"role": "model", "parts": [{"text": content}]})
-                else:
-                    contents.append({"role": "user", "parts": [{"text": content}]})
+        sys_text = ""
+        contents = []
+        for m in messages:
+            role = m.get("role")
+            content = m.get("content", "")
+            if role == "system":
+                sys_text = content
+            elif role == "assistant":
+                contents.append({"role": "model", "parts": [{"text": content}]})
+            else:
+                contents.append({"role": "user", "parts": [{"text": content}]})
 
-            body_obj = {
-                "contents": contents,
-                "generationConfig": {
-                    "temperature": 0.25,
-                    "maxOutputTokens": max_tokens,
-                    "thinkingConfig": {"thinkingBudget": 0},
-                },
-            }
-            if sys_text:
-                body_obj["systemInstruction"] = {"parts": [{"text": sys_text}]}
+        body_obj = {
+            "contents": contents,
+            "generationConfig": {
+                "temperature": 0.25,
+                "maxOutputTokens": max_tokens,
+                "thinkingConfig": {"thinkingBudget": 0},
+            },
+        }
+        if sys_text:
+            body_obj["systemInstruction"] = {"parts": [{"text": sys_text}]}
 
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
-            req = urllib.request.Request(
-                url,
-                data=json.dumps(body_obj).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            parts = data["candidates"][0]["content"]["parts"]
-            text = " ".join(p.get("text", "") for p in parts).strip()
-            if text:
-                return " ".join(text.replace("**", "").replace("*", "").split()), "api:gemini-2.5-flash"
-
-        elif provider in ("groq", "openai"):
-            base = "https://api.groq.com/openai/v1" if provider == "groq" else "https://api.openai.com/v1"
-            model = "llama-3.3-70b-versatile" if provider == "groq" else "gpt-4o-mini"
-            req = urllib.request.Request(
-                f"{base}/chat/completions",
-                data=json.dumps({
-                    "model": model,
-                    "messages": messages,
-                    "temperature": 0.25,
-                    "max_tokens": max_tokens,
-                }).encode("utf-8"),
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {key}",
-                },
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            text = data["choices"][0]["message"]["content"].strip()
-            if text:
-                return " ".join(text.replace("**", "").replace("*", "").split()), f"api:{model}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(body_obj).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        parts = data["candidates"][0]["content"]["parts"]
+        text = " ".join(p.get("text", "") for p in parts).strip()
+        if text:
+            return " ".join(text.replace("**", "").replace("*", "").split()), "api:gemini-2.5-flash"
     except Exception:
         pass
 
@@ -261,15 +184,13 @@ def query_slm_with_rag(
     rag_context: Dict,
     language: str = "English",
     history: Optional[List[Dict]] = None,
-    api_key: Optional[str] = None,
-    provider: Optional[str] = None,
     mode: str = "voice",
 ) -> Tuple[Optional[str], Optional[str]]:
     """
     Send RAG-grounded conversation turn to fine-tuned Ollama SLM first,
-    automatically failing over to configured API key (Gemini/Groq/OpenAI) when serverless.
+    automatically falling back to Gemini API when Ollama is offline (e.g., Vercel).
     """
-    status = check_slm_status(custom_api_key=api_key, custom_provider=provider)
+    status = check_slm_status()
     clean_lang = language.split("(")[0].strip() or "English"
 
     if rag_context.get("matched"):
@@ -310,46 +231,24 @@ def query_slm_with_rag(
         if reply:
             return reply, f"slm:{status['model']}"
 
-    api_cfg = _resolve_api_config(api_key, provider)
-    if api_cfg["configured"]:
-        return _call_external_llm(
+    gemini_key = _get_gemini_api_key()
+    if gemini_key:
+        return _call_gemini_llm(
             messages=messages,
-            api_cfg=api_cfg,
+            api_key=gemini_key,
             max_tokens=280 if mode == "consultation" else 200,
         )
 
     return None, None
 
 
-def _encode_multipart_audio(field_map: Dict[str, str], filename: str, audio_bytes: bytes, mime_type: str) -> Tuple[bytes, str]:
-    """Encode multipart/form-data body using Python stdlib for OpenAI/Groq Whisper."""
-    boundary = uuid.uuid4().hex
-    parts: List[bytes] = []
-    for k, v in field_map.items():
-        parts.append(
-            f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8")
-        )
-    parts.append(
-        (
-            f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{filename}\"\r\n"
-            f"Content-Type: {mime_type}\r\n\r\n"
-        ).encode("utf-8")
-        + audio_bytes
-        + f"\r\n--{boundary}--\r\n".encode("utf-8")
-    )
-    return b"".join(parts), f"multipart/form-data; boundary={boundary}"
-
-
-def _transcribe_with_api(
+def _transcribe_with_gemini(
     audio_bytes: bytes,
     lang_code: str,
     mime_type: str,
-    filename: str,
-    api_cfg: Dict,
+    api_key: str,
 ) -> Optional[Dict]:
-    """Transcribe browser audio bytes using Gemini 2.5 Flash or Groq/OpenAI Whisper."""
-    provider = api_cfg["provider"]
-    key = api_cfg["api_key"]
+    """Transcribe browser audio bytes using Google Gemini 2.5 Flash."""
     lang_names = {
         "en": "English", "hi": "Hindi", "kn": "Kannada", "ta": "Tamil",
         "te": "Telugu", "mr": "Marathi", "bn": "Bengali", "gu": "Gujarati",
@@ -357,60 +256,57 @@ def _transcribe_with_api(
     target_lang = lang_names.get(lang_code, "English")
 
     try:
-        if provider == "gemini":
-            clean_mime = (mime_type or "audio/webm").split(";")[0].strip()
-            if clean_mime not in ("audio/wav", "audio/webm", "audio/ogg", "audio/mp3", "audio/mpeg", "audio/mp4", "audio/aac"):
-                clean_mime = "audio/webm"
-            b64_audio = base64.b64encode(audio_bytes).decode("ascii")
-            payload = json.dumps({
-                "contents": [{
-                    "parts": [
-                        {
-                            "text": (
-                                f"Listen carefully to this spoken citizen audio (expected language: {target_lang}, or English). "
-                                "Transcribe ONLY clearly spoken words accurately. Do NOT translate or answer the question. "
-                                "If there is only silence, clicks, or unintelligible background noise, reply strictly with: [NO_SPEECH]"
-                            )
-                        },
-                        {"inlineData": {"mimeType": clean_mime, "data": b64_audio}},
-                    ]
-                }],
-                "generationConfig": {
-                    "temperature": 0.0,
-                    "maxOutputTokens": 180,
-                    "thinkingConfig": {"thinkingBudget": 0},
-                },
-            }).encode("utf-8")
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            if "[NO_SPEECH]" in text or "EMPTY_AUDIO" in text:
-                text = ""
-            return {"available": True, "transcript": text, "detected_language": lang_code, "stt_provider": "gemini-2.5-flash"}
-
-        elif provider in ("groq", "openai"):
-            base = "https://api.groq.com/openai/v1" if provider == "groq" else "https://api.openai.com/v1"
-            model = "whisper-large-v3-turbo" if provider == "groq" else "whisper-1"
-            body, content_type = _encode_multipart_audio(
-                {"model": model, "language": lang_code if lang_code in lang_names else "en"},
-                filename or "voice.webm",
-                audio_bytes,
-                (mime_type or "audio/webm").split(";")[0].strip(),
-            )
-            req = urllib.request.Request(
-                f"{base}/audio/transcriptions",
-                data=body,
-                headers={"Content-Type": content_type, "Authorization": f"Bearer {key}"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            return {"available": True, "transcript": (data.get("text") or "").strip(), "detected_language": lang_code, "stt_provider": f"{provider}:{model}"}
+        clean_mime = (mime_type or "audio/webm").split(";")[0].strip()
+        if clean_mime not in ("audio/wav", "audio/webm", "audio/ogg", "audio/mp3", "audio/mpeg", "audio/mp4", "audio/aac"):
+            clean_mime = "audio/webm"
+        b64_audio = base64.b64encode(audio_bytes).decode("ascii")
+        payload = json.dumps({
+            "contents": [{
+                "parts": [
+                    {
+                        "text": (
+                            f"Listen carefully to this spoken citizen audio (expected language: {target_lang}, or English). "
+                            "Transcribe ONLY clearly spoken words accurately. Do NOT translate or answer the question. "
+                            "If there is only silence, clicks, or unintelligible background noise, reply strictly with: [NO_SPEECH]"
+                        )
+                    },
+                    {"inlineData": {"mimeType": clean_mime, "data": b64_audio}},
+                ]
+            }],
+            "generationConfig": {
+                "temperature": 0.0,
+                "maxOutputTokens": 180,
+                "thinkingConfig": {"thinkingBudget": 0},
+            },
+        }).encode("utf-8")
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        if "[NO_SPEECH]" in text or "EMPTY_AUDIO" in text:
+            text = ""
+        return {"available": True, "transcript": text, "detected_language": lang_code, "stt_provider": "gemini-2.5-flash"}
     except Exception:
-        pass
-    return None
+        return None
+
+
+def _is_silent_wav(audio_bytes: bytes) -> bool:
+    """Detect pure-silence 16-bit PCM WAV buffers locally so cloud STT does not hallucinate."""
+    if not audio_bytes.startswith(b"RIFF") or len(audio_bytes) < 64:
+        return False
+    try:
+        with wave.open(io.BytesIO(audio_bytes), "rb") as wf:
+            if wf.getsampwidth() != 2:
+                return False
+            frames = wf.readframes(wf.getnframes())
+        if len(frames) < 2:
+            return True
+        samples = struct.unpack("<" + "h" * (len(frames) // 2), frames[: (len(frames) // 2) * 2])
+        peak = max((abs(s) for s in samples), default=0)
+        return peak < 250
+    except Exception:
+        return False
 
 
 def transcribe_audio_file(
@@ -418,16 +314,17 @@ def transcribe_audio_file(
     lang_code: str = "en",
     suffix: str = ".webm",
     mime_type: str = "audio/webm",
-    api_key: Optional[str] = None,
-    provider: Optional[str] = None,
 ) -> Dict:
     """
-    Transcribe speech using API Key (Gemini/Groq/OpenAI) first when configured,
+    Transcribe speech using Gemini API first when GEMINI_API_KEY is configured,
     or fall back to local faster-whisper STT.
     """
-    api_cfg = _resolve_api_config(api_key, provider)
-    if api_cfg["configured"] and audio_bytes:
-        api_res = _transcribe_with_api(audio_bytes, lang_code, mime_type, f"voice{suffix}", api_cfg)
+    if not audio_bytes or _is_silent_wav(audio_bytes):
+        return {"available": True, "transcript": "", "detected_language": lang_code, "stt_provider": "silence-guard"}
+
+    gemini_key = _get_gemini_api_key()
+    if gemini_key and audio_bytes:
+        api_res = _transcribe_with_gemini(audio_bytes, lang_code, mime_type, gemini_key)
         if api_res is not None:
             return api_res
 
@@ -435,9 +332,9 @@ def transcribe_audio_file(
     try:
         from faster_whisper import WhisperModel
     except ImportError:
-        if api_cfg["configured"]:
-            return {"available": True, "transcript": "", "error": "Audio transcription API request failed."}
-        return {"available": False, "error": "Neither Voice API Key nor local faster-whisper is active."}
+        if gemini_key:
+            return {"available": True, "transcript": "", "error": "Gemini transcription request failed."}
+        return {"available": False, "error": "Neither GEMINI_API_KEY nor local faster-whisper is active."}
 
     if _whisper_model is None:
         try:
@@ -484,80 +381,45 @@ def _pcm_l16_to_wav_b64(pcm_bytes: bytes, sample_rate: int = 24000) -> str:
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def synthesize_speech_audio(
-    text: str,
-    language: str = "English",
-    api_key: Optional[str] = None,
-    provider: Optional[str] = None,
-) -> Dict:
-    """
-    Generate natural spoken voice audio via Gemini Flash TTS or OpenAI TTS.
-    Returns {'available': True, 'audio_base64': ..., 'mime_type': 'audio/wav'} on success.
-    """
+def synthesize_speech_audio(text: str, language: str = "English") -> Dict:
+    """Generate natural spoken WAV voice audio via Google Gemini Flash Preview TTS."""
     clean_text = " ".join((text or "").split()).strip()
     if not clean_text:
         return {"available": False, "error": "Empty text"}
 
     spoken_text = clean_text[:520]
-    api_cfg = _resolve_api_config(api_key, provider)
-    if not api_cfg["configured"]:
+    gemini_key = _get_gemini_api_key()
+    if not gemini_key:
         return {"available": False}
 
-    prov = api_cfg["provider"]
-    key = api_cfg["api_key"]
-
     try:
-        if prov == "gemini":
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={key}"
-            payload = json.dumps({
-                "contents": [{"parts": [{"text": spoken_text}]}],
-                "generationConfig": {
-                    "responseModalities": ["AUDIO"],
-                    "speechConfig": {
-                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}
-                    },
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={gemini_key}"
+        payload = json.dumps({
+            "contents": [{"parts": [{"text": spoken_text}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {
+                    "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}
                 },
-            }).encode("utf-8")
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=22) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            inline = data["candidates"][0]["content"]["parts"][0]["inlineData"]
-            raw_b64 = inline.get("data", "")
-            mime = inline.get("mimeType", "")
-            raw_bytes = base64.b64decode(raw_b64)
-            if "L16" in mime or "pcm" in mime.lower():
-                rate = 24000
-                for tok in mime.split(";"):
-                    if tok.strip().startswith("rate="):
-                        try:
-                            rate = int(tok.split("=", 1)[1])
-                        except ValueError:
-                            pass
-                wav_b64 = _pcm_l16_to_wav_b64(raw_bytes, sample_rate=rate)
-                return {"available": True, "audio_base64": wav_b64, "mime_type": "audio/wav", "tts_provider": "gemini-tts"}
-            return {"available": True, "audio_base64": raw_b64, "mime_type": mime or "audio/wav", "tts_provider": "gemini-tts"}
-
-        elif prov == "openai":
-            req = urllib.request.Request(
-                "https://api.openai.com/v1/audio/speech",
-                data=json.dumps({
-                    "model": "tts-1",
-                    "voice": "nova",
-                    "input": spoken_text,
-                    "response_format": "mp3",
-                }).encode("utf-8"),
-                headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=22) as resp:
-                mp3_bytes = resp.read()
-            return {
-                "available": True,
-                "audio_base64": base64.b64encode(mp3_bytes).decode("ascii"),
-                "mime_type": "audio/mpeg",
-                "tts_provider": "openai-tts",
-            }
+            },
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=22) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        inline = data["candidates"][0]["content"]["parts"][0]["inlineData"]
+        raw_b64 = inline.get("data", "")
+        mime = inline.get("mimeType", "")
+        raw_bytes = base64.b64decode(raw_b64)
+        if "L16" in mime or "pcm" in mime.lower():
+            rate = 24000
+            for tok in mime.split(";"):
+                if tok.strip().startswith("rate="):
+                    try:
+                        rate = int(tok.split("=", 1)[1])
+                    except ValueError:
+                        pass
+            wav_b64 = _pcm_l16_to_wav_b64(raw_bytes, sample_rate=rate)
+            return {"available": True, "audio_base64": wav_b64, "mime_type": "audio/wav", "tts_provider": "gemini-tts"}
+        return {"available": True, "audio_base64": raw_b64, "mime_type": mime or "audio/wav", "tts_provider": "gemini-tts"}
     except Exception:
-        pass
-
-    return {"available": False}
+        return {"available": False}
