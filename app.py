@@ -5,6 +5,7 @@ Motto: "Know your rights. Find your next step."
 """
 
 import os
+from urllib.parse import parse_qs, urlencode
 from flask import Flask, render_template, request, jsonify
 from adhikar_core import (
     load_knowledge_base,
@@ -43,15 +44,33 @@ class VercelPathCorrectionMiddleware:
         self.wsgi_app = wsgi_app
 
     def __call__(self, environ, start_response):
+        raw_qs = environ.get("QUERY_STRING", "")
+        if raw_qs:
+            qs = parse_qs(raw_qs, keep_blank_values=True)
+            vpath_vals = qs.pop("__vercel_path", None)
+            if vpath_vals:
+                clean_vpath = "/" + vpath_vals[0].lstrip("/")
+                environ["PATH_INFO"] = clean_vpath
+                environ["QUERY_STRING"] = urlencode(qs, doseq=True)
+                return self.wsgi_app(environ, start_response)
+
+        # Fallback to Vercel route-match or forwarded URI headers when query capture is absent
+        route_matches = environ.get("HTTP_X_NOW_ROUTE_MATCHES", "")
+        if route_matches:
+            rm_qs = parse_qs(route_matches, keep_blank_values=True)
+            if "1" in rm_qs:
+                environ["PATH_INFO"] = "/" + rm_qs["1"][0].lstrip("/")
+                return self.wsgi_app(environ, start_response)
+
         orig_uri = (
-            environ.get("HTTP_X_FORWARDED_URI") or 
-            environ.get("HTTP_X_REAL_REQUEST_URI") or 
-            environ.get("RAW_URI") or 
+            environ.get("HTTP_X_FORWARDED_URI") or
+            environ.get("HTTP_X_REAL_REQUEST_URI") or
+            environ.get("RAW_URI") or
             environ.get("REQUEST_URI")
         )
         if orig_uri:
             clean_path = orig_uri.split("?")[0]
-            if clean_path and clean_path != environ.get("PATH_INFO"):
+            if clean_path and clean_path != "/api/index" and clean_path != environ.get("PATH_INFO"):
                 environ["PATH_INFO"] = clean_path
         return self.wsgi_app(environ, start_response)
 
@@ -70,6 +89,7 @@ def add_no_cache_headers(response):
 
 @app.route("/", methods=["GET", "POST"])
 @app.route("/landing", methods=["GET"])
+@app.route("/api/index", methods=["GET", "POST"])
 def landing():
     """Render the flagship Adhikar Saathi landing page on GET, or process query on POST."""
     if request.method == "POST":
@@ -89,7 +109,6 @@ def landing():
 @app.route("/app", methods=["GET", "POST"])
 @app.route("/portal", methods=["GET", "POST"])
 @app.route("/app.py", methods=["GET", "POST"])
-@app.route("/api/index", methods=["GET", "POST"])
 @app.route("/index", methods=["GET", "POST"])
 def home():
     """Render the main interactive Adhikar Saathi statutory portal & voice app."""

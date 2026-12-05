@@ -14,7 +14,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 from flask import Flask, request, jsonify
-from adhikar_core import generate_response
+from app import query_rights
 
 app = Flask(__name__)
 
@@ -31,17 +31,4 @@ def handle_query():
             "motto": "Know your rights. Find your next step."
         })
 
-    data = request.get_json(silent=True) or {}
-    query = data.get("query", "").strip()
-    category = data.get("category", "All Topics")
-    language = data.get("language", "English")
-
-    if not query:
-        return jsonify({"status": "error", "message": "Query cannot be empty"}), 400
-
-    response = generate_response(
-        query=query,
-        category_filter=category,
-        language=language
-    )
-    return jsonify(response)
+    return query_rights()

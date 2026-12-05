@@ -2,15 +2,19 @@
   "rewrites": [
     {
       "source": "/api/query",
-      "destination": "/api/query"
+      "destination": "/api/index?__vercel_path=/api/query"
     },
     {
       "source": "/query",
-      "destination": "/api/query"
+      "destination": "/api/index?__vercel_path=/api/query"
+    },
+    {
+      "source": "/",
+      "destination": "/api/index?__vercel_path=/"
     },
     {
       "source": "/(.*)",
-      "destination": "/api/index"
+      "destination": "/api/index?__vercel_path=/$1"
     }
   ]
 }
