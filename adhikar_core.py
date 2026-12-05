@@ -974,26 +974,53 @@ def load_knowledge_base() -> List[Dict]:
         return json.load(f)
 
 
+_TOKEN_NORM = {
+    "arrested": "arrest", "arresting": "arrest", "arrests": "arrest",
+    "rights": "right", "wages": "wage", "salaries": "salary",
+    "complaints": "complaint", "complained": "complaint",
+    "harassed": "harass", "harassing": "harass", "harassment": "harass",
+    "frauds": "fraud", "fraudulent": "fraud",
+    "scams": "scam", "scammed": "scam", "scamming": "scam",
+    "women": "woman", "consumers": "consumer", "lawyers": "lawyer",
+    "policeman": "police", "policemen": "police", "cybercrime": "cyber",
+    "evicted": "evict", "eviction": "evict", "cheated": "cheat",
+}
+
+
 def _tokenize(text: str) -> set:
-    """Extract cleaned lowercase meaningful word tokens (ASCII + Indic scripts)."""
+    """Extract cleaned normalized lowercase meaningful word tokens (ASCII + Indic scripts)."""
     tokens = re.findall(r"[^\W_]+", text.lower())
     stopwords = {
-        "a", "an", "the", "in", "on", "of", "and", "or", "is", "are", "was", "to", "for",
-        "what", "how", "can", "i", "do", "my", "me", "under", "indian", "india",
-        "get", "tell", "give", "help", "about", "with", "there", "this", "that",
+        "a", "an", "the", "in", "on", "of", "and", "or", "is", "are", "am", "was", "were",
+        "to", "for", "what", "how", "when", "where", "why", "who", "whom", "which",
+        "can", "could", "would", "should", "shall", "will", "may", "might", "must",
+        "do", "does", "did", "done", "has", "have", "had", "been", "being",
+        "i", "me", "my", "mine", "we", "our", "you", "your", "yours", "they", "them", "their",
+        "under", "without", "within", "before", "after", "during", "against", "between",
+        "indian", "india", "get", "tell", "give", "say", "said", "ask", "asking",
+        "about", "with", "there", "here", "this", "that", "these", "those", "into", "from",
+        "then", "than", "only", "just", "now", "more", "some", "any", "all", "very", "also",
+        "hi", "hello", "hey", "namaste", "please", "want", "need", "know", "like", "help",
+        "step", "steps", "first", "second", "third", "explain", "detail", "details",
+        "happened", "happening", "someone", "friend", "person", "people", "section", "act", "article",
         "hai", "hain", "mein", "me", "ke", "ka", "ki", "ko", "se", "par",
         "है", "हैं", "में", "के", "का", "की", "को", "से", "पर", "और", "या",
         "क्या", "मेरा", "मेरे", "मेरी", "कैसे", "करूं", "करें", "अगर", "तो",
         "नहीं", "एक", "यह", "वह", "हो", "जाए", "जाएं", "कर",
     }
-    return {t for t in tokens if len(t) >= 2 and t not in stopwords}
+    out = set()
+    for t in tokens:
+        t = _TOKEN_NORM.get(t, t)
+        if len(t) >= 2 and t not in stopwords:
+            out.add(t)
+    return out
 
 
 def search_knowledge_base(
     query: str,
     records: Optional[List[Dict]] = None,
     category_filter: Optional[str] = None,
-    threshold: float = 0.35
+    threshold: float = 0.42
 ) -> Optional[Tuple[Dict, float]]:
     """
     Search the curated knowledge base for the best matching verified record.
@@ -1020,24 +1047,27 @@ def search_knowledge_base(
         tags = " ".join(item.get("tags", []))
         localized_text = " ".join(LOCALIZED_SUMMARIES.get(item.get("id", ""), {}).values())
 
-        tag_tokens = {t.lower() for t in item.get("tags", [])}
+        tag_tokens = _tokenize(tags)
         tag_overlap = query_tokens.intersection(tag_tokens)
 
         all_item_text = f"{topic} {title} {summary} {key_points} {tags} {localized_text}"
         item_tokens = _tokenize(all_item_text)
-        token_score = len(query_tokens.intersection(item_tokens)) / len(query_tokens) if query_tokens else 0.0
+        overlap_count = len(query_tokens.intersection(item_tokens))
+        if overlap_count == 0:
+            continue
+        token_score = overlap_count / len(query_tokens)
 
         if not tag_overlap:
             tag_bonus = 0.0
-        elif len(query_tokens) <= 3 or len(tag_overlap) >= 2 or token_score >= 0.30:
-            tag_bonus = 0.3
+        elif (len(query_tokens) <= 3 and token_score >= 0.45) or len(tag_overlap) >= 2 or token_score >= 0.35:
+            tag_bonus = 0.32
         else:
-            tag_bonus = 0.12
+            tag_bonus = 0.10
 
         title_sim = SequenceMatcher(None, query.lower(), title.lower()).ratio()
         topic_sim = SequenceMatcher(None, query.lower(), topic.lower()).ratio()
 
-        combined_score = (token_score * 0.5) + (max(title_sim, topic_sim) * 0.25) + tag_bonus
+        combined_score = (token_score * 0.52) + (max(title_sim, topic_sim) * 0.22) + tag_bonus
 
         if combined_score > best_score:
             best_score = combined_score
@@ -1144,6 +1174,8 @@ def _match_dlsa_directory(query_tokens: set) -> Optional[Dict]:
 
 def _match_myths_or_quiz(query: str, query_tokens: set) -> Optional[Dict]:
     """Fallback semantic/token lookup across verified Myths and Quiz statutory items."""
+    if len(query_tokens) < 2:
+        return None
     best_item, best_score, kind = None, 0.0, None
     for m in MYTHS_DATA:
         toks = _tokenize(f"{m['category']} {m['myth']} {m['reality']} {m['statute']}")
@@ -1156,7 +1188,7 @@ def _match_myths_or_quiz(query: str, query_tokens: set) -> Optional[Dict]:
         score = len(query_tokens.intersection(toks)) / len(query_tokens) if query_tokens else 0.0
         if score > best_score:
             best_item, best_score, kind = q, score, "quiz"
-    if best_score >= 0.42 and best_item:
+    if best_score >= 0.58 and best_item:
         return {"kind": kind, "item": best_item, "score": min(best_score, 1.0)}
     return None
 
@@ -1168,29 +1200,36 @@ _OUT_OF_SCOPE_MARKERS = {
 }
 
 _LEGAL_DOMAIN_TOKENS = {
-    "police", "arrest", "arrested", "fir", "bail", "warrant", "custody", "remand",
-    "rights", "right", "law", "legal", "lawyer", "advocate", "court", "judge",
-    "magistrate", "tribunal", "complaint", "harass", "harassment", "threat",
-    "threaten", "salary", "wage", "wages", "pf", "epf", "employer", "fired",
-    "termination", "labour", "labor", "tenant", "landlord", "evict", "eviction",
-    "rent", "deposit", "property", "rti", "information", "fraud", "scam", "upi",
-    "otp", "bank", "cyber", "cybercrime", "cheque", "consumer", "refund",
-    "defective", "warranty", "domestic", "violence", "dowry", "maintenance",
-    "alimony", "divorce", "child", "pocso", "ragging", "pension", "ration",
-    "aadhaar", "passport", "traffic", "challan", "accident", "insurance",
-    "dlsa", "nalsa", "nhrc", "slsa", "constitution", "article", "section",
-    "bns", "bnss", "bsa", "ipc", "crpc", "phone", "seize", "seized", "bribe",
+    "police", "arrest", "fir", "bail", "warrant", "custody", "remand", "498a", "138",
+    "right", "law", "legal", "lawyer", "advocate", "court", "judge",
+    "magistrate", "tribunal", "complaint", "harass", "threat", "threaten",
+    "salary", "wage", "pf", "epf", "employer", "fired", "termination",
+    "labour", "labor", "tenant", "landlord", "evict", "rent", "deposit",
+    "property", "land", "encroach", "encroaching", "neighbor", "neighbour",
+    "rti", "information", "fraud", "scam", "upi", "otp", "bank", "cyber",
+    "cheque", "consumer", "refund", "defective", "warranty", "domestic",
+    "violence", "dowry", "maintenance", "alimony", "divorce", "child",
+    "pocso", "ragging", "pension", "ration", "aadhaar", "passport",
+    "traffic", "challan", "accident", "insurance", "fine", "license",
+    "dlsa", "nalsa", "nhrc", "slsa", "constitution", "bns", "bnss", "bsa",
+    "ipc", "crpc", "phone", "seize", "seized", "bribe", "corruption",
     "अधिकार", "पुलिस", "गिरफ्तारी", "शिकायत", "धोखाधड़ी", "वेतन", "किराया", "कानून",
     "ಹಕ್ಕು", "ಪೊಲೀಸ್", "ದೂರು", "ವಂಚನೆ", "ಕಾನೂನು", "உரிமை", "காவல்", "హక్కు", "పోలీస్",
 }
 
 
+def is_explicit_out_of_scope(query: str) -> bool:
+    """Detect clearly non-legal / fabricated queries such as weather, spaceships, or fake cases."""
+    raw_tokens = set(re.findall(r"[^\W_]+", query.lower()))
+    return bool(raw_tokens.intersection(_OUT_OF_SCOPE_MARKERS))
+
+
 def is_legal_civic_query(query: str) -> bool:
     """Return True when query appears to be a genuine citizen/legal issue rather than non-legal/fake noise."""
+    if is_explicit_out_of_scope(query):
+        return False
     q_tokens = _tokenize(query)
     if not q_tokens:
-        return False
-    if q_tokens.intersection(_OUT_OF_SCOPE_MARKERS):
         return False
     return bool(q_tokens.intersection(_LEGAL_DOMAIN_TOKENS))
 
@@ -1280,9 +1319,10 @@ def retrieve_verified_context(
             ctx = (
                 f"Statutory Clarification: {item['reality']}\n"
                 f"Legal Basis: {item['statute']}\n"
+                f"Official Helpline: 15100 (NALSA Free Legal Aid) / 112 (Emergency)\n"
                 f"Source: {item['source']} ({item['source_url']})"
             )
-            fallback = f"{item['reality']} Verified under {item['statute']}."
+            fallback = f"{item['reality']} Verified under {item['statute']}. Official helpline: 15100."
             return {
                 "matched": True,
                 "status": "verified",
@@ -1300,7 +1340,8 @@ def retrieve_verified_context(
             ctx = (
                 f"Scenario Answer: {correct_opt}\n"
                 f"Explanation: {item['explanation']}\n"
-                f"Legal Basis: {item['legal_basis']}"
+                f"Legal Basis: {item['legal_basis']}\n"
+                f"Official Helpline: 15100 (NALSA Free Legal Aid) / 112 (Emergency)"
             )
             fallback = f"{correct_opt}. {item['explanation']} Statutory reference: {item['legal_basis']}."
             return {
@@ -1316,14 +1357,21 @@ def retrieve_verified_context(
                 "lang_code": lang_code,
             }
 
-    # 4. General Indian civic-legal inquiry eligible for fine-tuned SLM guidance vs strict refusal
+    # 4. General Indian civic-legal inquiry or conversational greeting/follow-up vs strict refusal
+    out_of_scope = is_explicit_out_of_scope(query)
     general_legal = is_legal_civic_query(query)
-    if general_legal:
+    raw_low = set(re.findall(r"[^\W_]+", query.lower()))
+    is_conversational = (not out_of_scope) and bool(
+        general_legal
+        or raw_low.intersection({"hi", "hello", "hey", "namaste", "who", "more", "explain", "document", "documents", "next", "cost", "fee", "fees", "long", "hindi", "kannada", "tamil", "telugu"})
+    )
+    if general_legal or is_conversational:
         return {
             "matched": False,
-            "general_legal": True,
-            "status": "verified",
-            "matched_topic": "Indian Citizen Statutory Guidance",
+            "general_legal": bool(general_legal),
+            "conversational": True,
+            "status": "verified" if general_legal else "conversational",
+            "matched_topic": "Indian Citizen Statutory Guidance" if general_legal else "Adhikar Saathi Assistant",
             "legal_basis": "Constitution of India & Statutory Acts (India Code / NALSA)",
             "helpline": "15100 (National Legal Aid) / 112",
             "source": {"name": "NALSA National Legal Services Authority", "url": "https://nalsa.gov.in"},
@@ -1331,6 +1379,8 @@ def retrieve_verified_context(
             "fallback_speech": (
                 "For this Indian civic-legal situation, preserve written/digital evidence and immediately "
                 "contact NALSA toll-free legal aid at 15100 or your nearest District Legal Services Authority for a free advocate."
+                if general_legal else
+                "Namaste! I am Adhikar Saathi. Ask me any question about your Indian legal rights, arrest protections, UPI cyber fraud (1930), wages, women's safety (181), or free legal aid (15100)."
             ),
             "speech_locale": speech_locale,
             "lang_code": lang_code,
@@ -1340,6 +1390,7 @@ def retrieve_verified_context(
     return {
         "matched": False,
         "general_legal": False,
+        "conversational": False,
         "status": "unverified",
         "matched_topic": None,
         "legal_basis": "NALSA 24x7 Legal Aid Protocol",

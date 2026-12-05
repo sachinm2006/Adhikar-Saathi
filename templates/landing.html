@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adhikar Saathi | Know Your Rights. Find Your Next Step.</title>
+    <!-- Bootstrap 5 CSS + Icons + Inter Typography -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --xm-dark-950: #0C111D;
+            --xm-dark-900: #101828;
+            --xm-black: #000000;
+            --xm-blue-600: #1570EF;
+            --xm-blue-500: #2E90FA;
+            --xm-blue-400: #53B1FD;
+            --xm-green-400: #47CD89;
+            --xm-gray-100: #F2F4F7;
+            --xm-gray-200: #EAECF0;
+            --xm-gray-300: #D0D5DD;
+            --xm-gray-400: #98A2B3;
+            --xm-gray-500: #667085;
+            --xm-red-mark: #FF2424;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--xm-dark-900);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sticky Header (Transparent on Dark Hero -> Crisp White on Scroll) */
+        .xm-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            background: rgba(12, 17, 29, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .xm-navbar.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid var(--xm-gray-200);
+            box-shadow: 0 4px 20px rgba(16, 24, 40, 0.06);
+        }
+        .xm-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            transition: color 0.25s ease;
+            flex-shrink: 0;
+        }
+        .xm-navbar.scrolled .xm-brand {
+            color: var(--xm-dark-950);
+        }
+        .xm-brand-triangle {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #172543 0%, #0C111D 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .xm-brand-triangle::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            width: 3px;
+            height: 16px;
+            border-radius: 2px;
+            background: var(--xm-red-mark);
+        }
+        .xm-nav-link {
+            color: #CBD5E1;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .xm-nav-link:hover {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .xm-navbar.scrolled .xm-nav-link {
+            color: var(--xm-gray-500);
+        }
+        .xm-navbar.scrolled .xm-nav-link:hover {
+            color: var(--xm-dark-950);
+            background: var(--xm-gray-100);
+        }
+        .xm-lang-select {
+            height: 36px;
+            border-radius: 8px;
+            padding: 0 28px 0 10px;
+            font-size: 0.80rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23CBD5E1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.55rem center;
+            background-size: 11px 8px;
+        }
+        .xm-navbar.scrolled .xm-lang-select {
+            background-color: var(--xm-gray-100);
+            color: var(--xm-dark-950);
+            border-color: var(--xm-gray-300);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23475467' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+        }
+        .xm-lang-select option {
+            background: #0C111D;
+            color: #FFFFFF;
+        }
+        .btn-xm-primary {
+            background: var(--xm-blue-600);
+            color: #FFFFFF !important;
+            border: none;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 0.88rem;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-xm-primary:hover {
+            background: #175CD3;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(21, 112, 239, 0.35);
+        }
+        .btn-xm-outline-dark {
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF !important;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 0.88rem;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-xm-outline-dark:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.38);
+        }
+        .xm-navbar.scrolled .btn-xm-outline-dark {
+            background: var(--xm-gray-100);
+            color: var(--xm-dark-950) !important;
+            border-color: var(--xm-gray-300);
+        }
+        .xm-navbar.scrolled .btn-xm-outline-dark:hover {
+            background: var(--xm-gray-200);
+            color: var(--xm-dark-950) !important;
+            border-color: var(--xm-gray-400);
+        }
+        .btn-xm-mobile-menu {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .xm-navbar.scrolled .btn-xm-mobile-menu {
+            background: var(--xm-gray-100);
+            border-color: var(--xm-gray-300);
+            color: var(--xm-dark-950);
+        }
+
+        /* Hero Section (Dark Curved Bottom Shell - Mirrors XM Hero Geometry) */
+        .xm-hero {
+            position: relative;
+            background-color: var(--xm-dark-950);
+            background-image:
+                radial-gradient(circle at 50% 18%, rgba(21, 112, 239, 0.22) 0%, rgba(158, 22, 95, 0.07) 36%, transparent 65%),
+                radial-gradient(circle at 80% 42%, rgba(46, 144, 250, 0.14) 0%, transparent 45%);
+            color: #FFFFFF;
+            padding: 132px 0 64px;
+            border-bottom-left-radius: 36px;
+            border-bottom-right-radius: 36px;
+            overflow: hidden;
+        }
+        @media (min-width: 992px) {
+            .xm-hero {
+                padding: 152px 0 84px;
+                border-bottom-left-radius: 76px;
+                border-bottom-right-radius: 76px;
+            }
+        }
+        .xm-hero-artwork {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.42;
+            z-index: 0;
+        }
+        .xm-hero .container, .xm-hero .container-fluid {
+            position: relative;
+            z-index: 2;
+        }
+        .xm-hero-eyebrow {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--xm-gray-400);
+            margin-bottom: 14px;
+        }
+        .xm-hero-eyebrow strong {
+            color: #FFFFFF;
+        }
+        .xm-hero-title {
+            font-size: clamp(2.25rem, 5.2vw, 4.4rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            background: linear-gradient(180deg, #FFFFFF 12%, #98A2B3 96%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            max-width: 860px;
+            margin: 0 auto 20px;
+        }
+        .xm-hero-sub {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            color: #CBD5E1;
+            max-width: 650px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+        }
+        .xm-hero-cta-lg {
+            padding: 14px 28px;
+            font-size: 0.98rem;
+            border-radius: 10px;
+        }
+
+        /* Rights Asset Ticker & Institutional Marquee (Zero Overflow) */
+        .xm-marquee-section {
+            margin-top: 56px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .xm-marquee-track {
+            display: flex;
+            gap: 14px;
+            width: max-content;
+            animation: xmMarqueeScroll 38s linear infinite;
+        }
+        .xm-marquee-wrap:hover .xm-marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes xmMarqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .xm-asset-card {
+            min-width: 222px;
+            max-width: 222px;
+            min-height: 76px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: linear-gradient(262deg, rgba(28, 38, 59, 0.84) 5%, rgba(18, 26, 46, 0.84) 87%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFFFFF;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .xm-asset-card:hover {
+            border-color: var(--xm-blue-500);
+            transform: translateY(-2px);
+            color: #FFFFFF;
+        }
+        .xm-asset-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(21, 112, 239, 0.22);
+            color: var(--xm-blue-400);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+        .xm-portals-strip {
+            margin-top: 44px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .xm-portal-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            color: #98A2B3;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Light Feature Showcase Band */
+        .xm-light-section {
+            background: #FFFFFF;
+            padding: 80px 0;
+        }
+        .xm-section-title {
+            font-size: clamp(1.75rem, 3.3vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            color: var(--xm-dark-950);
+        }
+        .xm-section-title span.accent-blue {
+            color: var(--xm-blue-600);
+        }
+        .xm-section-sub {
+            color: var(--xm-gray-500);
+            font-size: 1.02rem;
+            max-width: 620px;
+            margin: 12px auto 0;
+        }
+        .xm-feature-banner-navy {
+            border-radius: 24px;
+            background: linear-gradient(125deg, #091532 0%, #102552 55%, #163777 100%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            color: #FFFFFF;
+            overflow: hidden;
+        }
+        .xm-feature-banner-slate {
+            border-radius: 24px;
+            background: linear-gradient(125deg, #111827 0%, #1E293B 60%, #0F172A 100%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            color: #FFFFFF;
+            overflow: hidden;
+        }
+        .xm-mock-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            padding: 20px;
+        }
+        .xm-phone-frame {
+            max-width: 280px;
+            margin: 0 auto;
+            background: #0C111D;
+            border: 3px solid #334155;
+            border-radius: 28px;
+            padding: 18px 16px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+        }
+        .xm-mini-orb {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, #1570EF 0%, #2E90FA 100%);
+            box-shadow: 0 0 0 10px rgba(21, 112, 239, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 1.4rem;
+        }
+
+        /* Dark Numbers / Value Pillars Band (#000000 with #172543 Glow) */
+        .xm-numbers-band {
+            background-color: var(--xm-black);
+            background-image: radial-gradient(50% 50% at 50% 42%, #172543 0%, #000000 100%);
+            color: #FFFFFF;
+            padding: 84px 0 64px;
+            border-top-left-radius: 36px;
+            border-top-right-radius: 36px;
+        }
+        @media (min-width: 992px) {
+            .xm-numbers-band {
+                padding: 100px 0 76px;
+                border-top-left-radius: 76px;
+                border-top-right-radius: 76px;
+            }
+        }
+        .xm-pillar-card {
+            background: rgba(16, 24, 40, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 20px;
+            padding: 28px;
+            height: 100%;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .xm-pillar-card:hover {
+            border-color: rgba(83, 177, 253, 0.45);
+            transform: translateY(-2px);
+        }
+        .xm-pillar-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(21, 112, 239, 0.16);
+            border: 1px solid rgba(83, 177, 253, 0.28);
+            color: var(--xm-blue-400);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 18px;
+        }
+
+        /* Split Transition Shield Banner (50% #000000 / 50% #F2F4F7) */
+        .xm-split-transition {
+            background: linear-gradient(180deg, #000000 50%, #F2F4F7 50%);
+            padding: 24px 0;
+        }
+        .xm-shield-banner {
+            border-radius: 24px;
+            background: linear-gradient(121deg, #04112B 28%, #062C5A 73%);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            padding: 36px 28px;
+            color: #FFFFFF;
+            box-shadow: 0 24px 50px rgba(4, 17, 43, 0.25);
+        }
+
+        /* Segmentation Cards Grid (#F2F4F7 Band) */
+        .xm-segment-section {
+            background: var(--xm-gray-100);
+            padding: 64px 0 84px;
+        }
+        .xm-segment-light {
+            background: #FFFFFF;
+            border: 1px solid var(--xm-gray-200);
+            border-radius: 22px;
+            padding: 32px 28px;
+            height: 100%;
+        }
+        .xm-segment-dark {
+            background: linear-gradient(135deg, #0C152B 0%, #172546 100%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 22px;
+            padding: 32px 28px;
+            color: #FFFFFF;
+            height: 100%;
+        }
+
+        /* Bottom Support CTA Band (#FFFFFF) */
+        .xm-support-band {
+            background: #FFFFFF;
+            padding: 84px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-xm-dark-pill {
+            background: var(--xm-dark-950);
+            color: #FFFFFF !important;
+            border-radius: 10px;
+            padding: 13px 26px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn-xm-dark-pill:hover {
+            background: #1D2939;
+            transform: translateY(-1px);
+        }
+
+        /* Footer (#EAECF0 Gray Canvas) */
+        .xm-footer {
+            background: var(--xm-gray-200);
+            color: var(--xm-gray-500);
+            padding: 56px 0 84px;
+            border-top: 1px solid var(--xm-gray-300);
+        }
+        .xm-social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1px solid var(--xm-gray-300);
+            background: #FFFFFF;
+            color: var(--xm-dark-900);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+        .xm-social-btn:hover {
+            border-color: var(--xm-blue-600);
+            color: var(--xm-blue-600);
+            transform: translateY(-1px);
+        }
+        .xm-footer-heading {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--xm-dark-900);
+            margin-bottom: 12px;
+        }
+        .xm-footer-link {
+            display: block;
+            color: var(--xm-gray-500);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            transition: color 0.15s ease;
+        }
+        .xm-footer-link:hover {
+            color: var(--xm-blue-600);
+        }
+
+        /* Bottom Sticky Public Notice + Floating Voice Companion FAB */
+        .xm-bottom-notice {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border-top: 1px solid var(--xm-gray-200);
+            padding: 10px 16px;
+            z-index: 1020;
+            font-size: 0.75rem;
+            color: var(--xm-gray-500);
+            box-shadow: 0 -4px 16px rgba(16, 24, 40, 0.06);
+        }
+        .xm-voice-fab {
+            position: fixed;
+            right: 18px;
+            bottom: 58px;
+            z-index: 1025;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--xm-blue-600);
+            color: #FFFFFF !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            box-shadow: 0 10px 28px rgba(21, 112, 239, 0.42);
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .xm-voice-fab:hover {
+            background: #175CD3;
+            transform: scale(1.06);
+        }
+        @media (max-width: 575.98px) {
+            .xm-voice-fab {
+                width: 48px;
+                height: 48px;
+                right: 14px;
+                bottom: 66px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<header class="xm-navbar" id="xmNavbar">
+    <div class="container d-flex align-items-center justify-content-between gap-2">
+        <a href="/" class="xm-brand">
+            <span class="xm-brand-triangle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
+                    <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
+                    <path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
+                    <path d="M12 3v18"/>
+                </svg>
+            </span>
+            <span>Adhikar Saathi</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="d-none d-lg-flex align-items-center gap-1">
+            <a href="#capabilities" class="xm-nav-link" id="navCapabilities">Capabilities</a>
+            <a href="/app?voice=1" class="xm-nav-link" id="navVoice">Voice Assistant</a>
+            <a href="#domains" class="xm-nav-link" id="navDomains">Rights Coverage</a>
+            <a href="/app?tab=dlsa" class="xm-nav-link" id="navDlsa">Legal Aid &amp; DLSA</a>
+            <a href="/app?tab=quiz" class="xm-nav-link" id="navQuiz">Rights IQ Quiz</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="d-flex align-items-center gap-2">
+            <select class="xm-lang-select" id="landingLangSelect" onchange="setLandingLanguage(this.value)" aria-label="Select Language">
+                <option value="English">EN</option>
+                <option value="Hindi">हिंदी</option>
+                <option value="Kannada">ಕನ್ನಡ</option>
+                <option value="Tamil">தமிழ்</option>
+                <option value="Telugu">తెలుగు</option>
+                <option value="Marathi">मराठी</option>
+                <option value="Bengali">বাংলা</option>
+                <option value="Gujarati">ગુજરાતી</option>
+            </select>
+            <a href="/app?voice=1" class="btn-xm-outline-dark d-none d-md-inline-flex py-2 px-3" style="font-size: 0.82rem;" id="headerVoiceBtn">
+                <i class="bi bi-mic-fill"></i><span>Voice AI</span>
+            </a>
+            <a href="/app" class="btn-xm-primary d-none d-sm-inline-flex py-2 px-3" style="font-size: 0.82rem;" id="headerLaunchBtn">
+                <span>Launch Portal</span>
+            </a>
+            <button type="button" class="btn-xm-mobile-menu d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#landingMobileMenu" aria-label="Open Navigation Menu">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="landingMobileMenu" aria-labelledby="landingMobileMenuLabel" style="width: 300px; max-width: 86vw;">
+    <div class="offcanvas-header bg-dark text-white border-bottom">
+        <div class="d-flex align-items-center gap-2">
+            <span class="xm-brand-triangle" style="width: 30px; height: 30px;"></span>
+            <h6 class="offcanvas-title fw-bold mb-0 text-white" id="landingMobileMenuLabel">Adhikar Saathi</h6>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-2 p-3">
+        <a href="/app" class="btn-xm-primary w-100 py-2.5 justify-content-between">
+            <span><i class="bi bi-compass-fill me-2"></i>Launch Statutory Portal</span>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+        <a href="/app?voice=1" class="btn btn-outline-primary w-100 py-2 fw-semibold d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-mic-fill me-2"></i>Voice-to-Voice Assistant</span>
+            <i class="bi bi-soundwave"></i>
+        </a>
+        <hr class="my-2">
+        <a href="#capabilities" class="text-decoration-none text-dark fw-semibold py-2 px-2 rounded" data-bs-dismiss="offcanvas">Core AI &amp; SLM Capabilities</a>
+        <a href="#domains" class="text-decoration-none text-dark fw-semibold py-2 px-2 rounded" data-bs-dismiss="offcanvas">Verified Statutory Domains</a>
+        <a href="/app?tab=dlsa" class="text-decoration-none text-dark fw-semibold py-2 px-2 rounded">Free Legal Aid &amp; DLSA ({{ dlsa_count }})</a>
+        <a href="/app?tab=quiz" class="text-decoration-none text-dark fw-semibold py-2 px-2 rounded">Rights IQ Assessment ({{ quiz_total }})</a>
+        <a href="/app?tab=browse" class="text-decoration-none text-dark fw-semibold py-2 px-2 rounded">Complete Gazette Library</a>
+        <div class="mt-auto p-3 rounded-3 bg-light border small">
+            <div class="fw-bold text-dark mb-1"><i class="bi bi-telephone-fill text-success me-1"></i>NALSA 24×7 Toll-Free</div>
+            <a href="tel:15100" class="fs-5 fw-bold text-primary text-decoration-none">15100</a>
+        </div>
+    </div>
+</div>
+
+<!-- 1. HERO SECTION (XM-Inspired Dark Canvas + Glowing Waves + Marquee Rights Cards) -->
+<section class="xm-hero">
+    <svg class="xm-hero-artwork" viewBox="0 0 1440 760" preserveAspectRatio="none" fill="none">
+        <path d="M0 520 C 320 430, 560 580, 920 420 C 1180 300, 1320 350, 1440 270" stroke="url(#heroGrad1)" stroke-width="2.2"/>
+        <path d="M0 570 C 380 480, 620 620, 980 465 C 1220 355, 1350 400, 1440 325" stroke="url(#heroGrad2)" stroke-width="1.5"/>
+        <defs>
+            <linearGradient id="heroGrad1" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1570EF" stop-opacity="0.1"/>
+                <stop offset="50%" stop-color="#53B1FD" stop-opacity="0.75"/>
+                <stop offset="100%" stop-color="#47CD89" stop-opacity="0.35"/>
+            </linearGradient>
+            <linearGradient id="heroGrad2" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9E165F" stop-opacity="0.1"/>
+                <stop offset="60%" stop-color="#1570EF" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#53B1FD" stop-opacity="0.1"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="container text-center">
+        <div class="xm-hero-eyebrow" id="heroEyebrow">
+            Pan-India Statutory Guidance • <strong>{{ state_count }} States &amp; UTs Covered</strong>
+        </div>
+        <h1 class="xm-hero-title" id="heroTitle">
+            The Trusted AI Legal Companion for Every Citizen
+        </h1>
+        <p class="xm-hero-sub" id="heroSub">
+            Consult verified Indian Gazette statutes through our locally fine-tuned <strong>Adhikar SLM</strong> and real-time <strong>Voice-to-Voice Assistant</strong> in 8 Indian languages.
+        </p>
+
+        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3">
+            <a href="/app" class="btn-xm-primary xm-hero-cta-lg w-100 w-sm-auto" id="heroPrimaryCta">
+                <i class="bi bi-search"></i><span>Explore Your Legal Rights</span>
+            </a>
+            <a href="/app?voice=1" class="btn-xm-outline-dark xm-hero-cta-lg w-100 w-sm-auto" id="heroVoiceCta">
+                <i class="bi bi-mic-fill text-info"></i><span>Talk Voice-to-Voice</span>
+            </a>
+        </div>
+        <div class="small mt-3" style="color: var(--xm-gray-400); font-size: 0.78rem;" id="heroCaption">
+            100% Free Public Access • Grounded in India Code, NALSA &amp; NHRC • Toll-Free Aid: 15100
+        </div>
+    </div>
+
+    <!-- Horizontal Statutory Domains Strip (XM Instrument Cards Motif) -->
+    <div class="xm-marquee-section" id="domains">
+        <div class="container text-center mb-3">
+            <div class="small fw-semibold" style="color: #CBD5E1; letter-spacing: 0.02em;">
+                Instant Access to {{ topics | length }} Verified Statutory Domains &amp; {{ dlsa_count }} DLSA Clinics
+            </div>
+        </div>
+        <div class="xm-marquee-wrap">
+            <div class="xm-marquee-track">
+                <!-- Track Pass 1 -->
+                <a href="/app?q=What+are+my+rights+if+police+arrest+me" class="xm-asset-card">
+                    <span class="xm-asset-icon"><i class="bi bi-person-badge-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">ART. 21 &amp; 22</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Arrest &amp; Custody</div>
+                    </div>
+                </a>
+                <a href="/app?q=Someone+took+money+via+UPI+fraud" class="xm-asset-card">
+                    <span class="xm-asset-icon"><i class="bi bi-shield-lock-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">HELPLINE 1930</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">UPI &amp; Cyber Fraud</div>
+                    </div>
+                </a>
+                <a href="/app?q=How+do+I+get+a+free+legal+aid+lawyer" class="xm-asset-card">
+                    <span class="xm-asset-icon"><i class="bi bi-building-check"></i></span>
+                    <div>
+                        <div class="fw-bold small">ART. 39A NALSA</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Free DLSA Lawyer</div>
+                    </div>
+                </a>
+                <a href="/app?q=How+to+file+RTI+application" class="xm-asset-card">
+                    <span class="xm-asset-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">RTI ACT 2005</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">30-Day Info Right</div>
+                    </div>
+                </a>
+                <a href="/app?q=Protection+against+domestic+abuse" class="xm-asset-card">
+                    <span class="xm-asset-icon"><i class="bi bi-house-heart-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">PWDVA 181</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Women Safety Rights</div>
+                    </div>
+                </a>
+                <a href="/app?q=Seller+refused+refund+defective+product" class="xm-asset-card">
+                    <span class="xm-asset-icon"><i class="bi bi-bag-check-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">CPA 2019</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Consumer Refund 1915</div>
+                    </div>
+                </a>
+                <a href="/app?q=Employer+not+paying+minimum+wages" class="xm-asset-card">
+                    <span class="xm-asset-icon"><i class="bi bi-briefcase-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">WAGE CODE 2019</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Salary Protection</div>
+                    </div>
+                </a>
+                <a href="/app?q=Child+rights+protection+POCSO" class="xm-asset-card">
+                    <span class="xm-asset-icon"><i class="bi bi-hearts"></i></span>
+                    <div>
+                        <div class="fw-bold small">CHILDLINE 1098</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">POCSO &amp; RTE 2009</div>
+                    </div>
+                </a>
+                <!-- Track Pass 2 for Seamless Infinite Loop -->
+                <a href="/app?q=What+are+my+rights+if+police+arrest+me" class="xm-asset-card" aria-hidden="true">
+                    <span class="xm-asset-icon"><i class="bi bi-person-badge-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">ART. 21 &amp; 22</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Arrest &amp; Custody</div>
+                    </div>
+                </a>
+                <a href="/app?q=Someone+took+money+via+UPI+fraud" class="xm-asset-card" aria-hidden="true">
+                    <span class="xm-asset-icon"><i class="bi bi-shield-lock-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">HELPLINE 1930</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">UPI &amp; Cyber Fraud</div>
+                    </div>
+                </a>
+                <a href="/app?q=How+do+I+get+a+free+legal+aid+lawyer" class="xm-asset-card" aria-hidden="true">
+                    <span class="xm-asset-icon"><i class="bi bi-building-check"></i></span>
+                    <div>
+                        <div class="fw-bold small">ART. 39A NALSA</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Free DLSA Lawyer</div>
+                    </div>
+                </a>
+                <a href="/app?q=How+to+file+RTI+application" class="xm-asset-card" aria-hidden="true">
+                    <span class="xm-asset-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">RTI ACT 2005</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">30-Day Info Right</div>
+                    </div>
+                </a>
+                <a href="/app?q=Protection+against+domestic+abuse" class="xm-asset-card" aria-hidden="true">
+                    <span class="xm-asset-icon"><i class="bi bi-house-heart-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">PWDVA 181</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Women Safety Rights</div>
+                    </div>
+                </a>
+                <a href="/app?q=Seller+refused+refund+defective+product" class="xm-asset-card" aria-hidden="true">
+                    <span class="xm-asset-icon"><i class="bi bi-bag-check-fill"></i></span>
+                    <div>
+                        <div class="fw-bold small">CPA 2019</div>
+                        <div class="small" style="color: #98A2B3; font-size: 0.76rem;">Consumer Refund 1915</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Institutional Portals Strip (XM Awards Strip Motif) -->
+        <div class="container xm-portals-strip text-center">
+            <div class="small text-uppercase fw-bold mb-3" style="color: #667085; letter-spacing: 0.08em; font-size: 0.70rem;">
+                Authenticated Against Primary Statutory Repositories
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+                <span class="xm-portal-pill"><i class="bi bi-bank2 text-info"></i> India Code (indiacode.nic.in)</span>
+                <span class="xm-portal-pill"><i class="bi bi-patch-check-fill text-success"></i> NALSA Helpline 15100</span>
+                <span class="xm-portal-pill"><i class="bi bi-shield-check text-primary"></i> NHRC India</span>
+                <span class="xm-portal-pill"><i class="bi bi-telephone-fill text-warning"></i> Cyber Crime Portal 1930</span>
+                <span class="xm-portal-pill"><i class="bi bi-cpu-fill text-info"></i> Fine-Tuned Qwen2.5 SLM</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. FEATURE SHOWCASE (XM "Discover Our Traders' Favourites" Light Band + 2 Dark Gradient Feature Banners) -->
+<section class="xm-light-section" id="capabilities">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="xm-section-title" id="capTitle">
+                Discover Adhikar Saathi's <span class="accent-blue">Core Capabilities</span>
+            </h2>
+            <p class="xm-section-sub" id="capSub">
+                Engineered to translate dense Indian statutes into verified guidance and natural multilingual voice conversations.
+            </p>
+        </div>
+
+        <!-- Banner 1: Adhikar Fine-Tuned SLM + Statutory RAG -->
+        <div class="xm-feature-banner-navy p-4 p-lg-5 mb-4">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 rounded-pill px-3 py-1.5 mb-3" style="font-size: 0.72rem;">
+                        <i class="bi bi-cpu-fill me-1"></i> LOCAL FINE-TUNED SLM + RAG
+                    </span>
+                    <h3 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 2.5vw, 2.1rem);">
+                        Statutory Consultation Powered by Adhikar SLM
+                    </h3>
+                    <p class="mb-4" style="color: #CBD5E1; line-height: 1.65;">
+                        Ask questions in plain everyday language or Hindi/regional scripts. Our Qwen2.5-1.5B fine-tuned Small Language Model + Gemini hybrid engine retrieves verified statutory Acts, key protections, next legal steps, and official helpline numbers in real time.
+                    </p>
+                    <a href="/app" class="fw-bold text-decoration-none d-inline-flex align-items-center gap-2" style="color: #53B1FD; font-size: 0.96rem;">
+                        <span>Ask Statutory Repository</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="xm-mock-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                            <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1" style="font-size: 0.68rem;">
+                                <i class="bi bi-patch-check-fill me-1"></i>VERIFIED PROVISION
+                            </span>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1" style="font-size: 0.68rem;" id="landingRuntimeBadge">
+                                <i class="bi bi-cpu me-1"></i>Adhikar SLM • Hybrid RAG
+                            </span>
+                        </div>
+                        <div class="fw-bold text-white mb-1">Arrest &amp; Custody Procedural Protections</div>
+                        <div class="small mb-3" style="color: #CBD5E1; font-size: 0.80rem; line-height: 1.5;">
+                            “Under Articles 21 &amp; 22 and BNSS Section 50, you must be informed of arrest grounds immediately, have an arrest memo signed, and be produced before a Magistrate within 24 hours.”
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-dark border border-secondary text-light" style="font-size: 0.70rem;">Helpline: 112 / 15100</span>
+                            <span class="badge bg-dark border border-secondary text-info" style="font-size: 0.70rem;">India Code Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banner 2: Voice-to-Voice Multilingual Assistant (Mobile Showcase) -->
+        <div class="xm-feature-banner-slate p-4 p-lg-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 rounded-pill px-3 py-1.5 mb-3" style="font-size: 0.72rem;">
+                        <i class="bi bi-soundwave me-1"></i> HANDS-FREE VOICE-TO-VOICE AI
+                    </span>
+                    <h3 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 2.5vw, 2.1rem);">
+                        Speak Naturally. Hear Verified Legal Guidance.
+                    </h3>
+                    <p class="mb-4" style="color: #CBD5E1; line-height: 1.65;">
+                        Tap the interactive Voice Orb to speak in English or Indian languages. Powered by Gemini 2.5 Flash audio understanding, neural WAV voice synthesis, local Whisper fallback, and smart silence detection — designed for accessibility on both mobile and desktop.
+                    </p>
+                    <a href="/app?voice=1" class="fw-bold text-white text-decoration-none d-inline-flex align-items-center gap-2" style="font-size: 0.96rem;">
+                        <span>Open Voice-to-Voice Companion</span>
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="xm-phone-frame">
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                            <span class="small fw-bold text-white" style="font-size: 0.76rem;">Adhikar Voice AI</span>
+                            <span class="badge bg-success bg-opacity-25 text-success rounded-pill" style="font-size: 0.62rem;">Gemini Voice Ready</span>
+                        </div>
+                        <div class="text-center py-2 mb-3">
+                            <div class="xm-mini-orb"><i class="bi bi-mic-fill"></i></div>
+                            <div class="fw-semibold text-white" style="font-size: 0.80rem;">Listening &amp; Speaking...</div>
+                        </div>
+                        <div class="p-2.5 rounded-3 mb-2" style="background: #1E3A8A; font-size: 0.73rem; color: #FFFFFF;">
+                            “Money got cut in a UPI scam just now, what should I do?”
+                        </div>
+                        <div class="p-2.5 rounded-3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); font-size: 0.72rem; color: #E2E8F0;">
+                            <div class="fw-bold text-info mb-1">Adhikar Saathi</div>
+                            Dial <strong>1930</strong> immediately in the Golden Hour to freeze funds &amp; file on cybercrime.gov.in.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. PROVEN ACCURACY & IMPACT BAND (XM Black #000000 Curved-Top Band + 2x2 Glass Grid) -->
+<section class="xm-numbers-band">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="xm-section-title text-white" id="numbersTitle">
+                Statutory Integrity, Proven in Every Response
+            </h2>
+            <p class="mt-2 mx-auto" style="color: var(--xm-gray-400); max-width: 600px;">
+                Built to safeguard everyday citizens with authentic legal knowledge, zero hallucinations, and immediate institutional contacts.
+            </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-12 col-md-6">
+                <div class="xm-pillar-card">
+                    <div class="xm-pillar-icon"><i class="bi bi-shield-fill-check"></i></div>
+                    <h4 class="h5 fw-bold text-white mb-2">Strict Zero-Hallucination Guardrail</h4>
+                    <p class="mb-0 small" style="color: #98A2B3; line-height: 1.65;">
+                        Never fabricates fake judgments or penalties. Out-of-scope or speculative queries safely redirect citizens directly to the NALSA 24×7 toll-free helpline <strong class="text-white">15100</strong>.
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="xm-pillar-card">
+                    <div class="xm-pillar-icon"><i class="bi bi-translate"></i></div>
+                    <h4 class="h5 fw-bold text-white mb-2">8 Pan-India Languages</h4>
+                    <p class="mb-0 small" style="color: #98A2B3; line-height: 1.65;">
+                        Full interface localization and voice understanding across English, Hindi (हिंदी), Kannada (ಕನ್ನಡ), Tamil (தமிழ்), Telugu (తెలుగు), Marathi (मराठी), Bengali (বাংলা), and Gujarati (ગુજરાતી).
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="xm-pillar-card">
+                    <div class="xm-pillar-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                    <h4 class="h5 fw-bold text-white mb-2">{{ dlsa_count }}+ Nationwide DLSA Legal Aid Clinics</h4>
+                    <p class="mb-0 small" style="color: #98A2B3; line-height: 1.65;">
+                        Find exact District Civil Court addresses, SLSA portals, toll-free numbers, and Google Maps links across all {{ state_count }} States and Union Territories.
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="xm-pillar-card">
+                    <div class="xm-pillar-icon"><i class="bi bi-unlock-fill"></i></div>
+                    <h4 class="h5 fw-bold text-white mb-2">100% Free Public Utility</h4>
+                    <p class="mb-0 small" style="color: #98A2B3; line-height: 1.65;">
+                        Zero paywalls, zero logins, offline-resilient client failover, and one-tap direct dialing + WhatsApp sharing for urgent community legal help.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="/app" class="btn-xm-primary xm-hero-cta-lg">
+                <span>Launch Adhikar Saathi Portal</span>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 4. SHIELD SAFETY BANNER (50% Black -> 50% Light Gray Split Transition) -->
+<div class="xm-split-transition">
+    <div class="container">
+        <div class="xm-shield-banner">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-8">
+                    <span class="badge bg-info bg-opacity-20 text-info border border-info border-opacity-25 rounded-pill px-3 py-1 mb-3" style="font-size: 0.72rem;">
+                        VERIFIED INSTITUTIONAL SOURCES
+                    </span>
+                    <h3 class="fw-bold text-white mb-2" style="font-size: clamp(1.4rem, 2.5vw, 2rem);">
+                        Grounded in Official Gazette Statutes &amp; Supreme Court Rules
+                    </h3>
+                    <p class="mb-0 small" style="color: #CBD5E1; line-height: 1.6; max-width: 600px;">
+                        Every statutory citation, emergency number, and DLSA center in our repository cross-references authenticated Indian Parliament Acts, RBI circulars, India Code, NALSA, and NHRC directives.
+                    </p>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <svg width="118" height="118" viewBox="0 0 120 120" fill="none" style="filter: drop-shadow(0 16px 28px rgba(21,112,239,0.35));">
+                        <path d="M60 12L20 28V56C20 82 37 104 60 112C83 104 100 82 100 56V28L60 12Z" fill="url(#shieldFill)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+                        <path d="M46 60L55 69L75 49" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="shieldFill" x1="20" y1="12" x2="100" y2="112" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2E90FA" stop-opacity="0.85"/>
+                                <stop offset="100%" stop-color="#062C5A" stop-opacity="0.95"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. CITIZEN SEGMENTATION PAIR (XM "Every Trader Can Succeed" Light & Dark Contrast Pair) -->
+<section class="xm-segment-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="xm-section-title">Empowering Every Indian Citizen</h2>
+            <p class="xm-section-sub">
+                Immediate procedural action during crises or structured civic learning at your own pace.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-6">
+                <div class="xm-segment-light d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 mb-3" style="font-size: 0.72rem;">EMERGENCY &amp; LEGAL AID</span>
+                        <h3 class="h4 fw-bold text-dark mb-2">Need Urgent Legal Direction?</h3>
+                        <p class="small mb-4" style="color: var(--xm-gray-500); line-height: 1.65;">
+                            Get immediate statutory protections during police stops, unlawful custody, cyber UPI fraud (1930), domestic abuse (181), or locate your nearest free District Legal Services Authority advocate.
+                        </p>
+                    </div>
+                    <a href="/app?tab=dlsa" class="fw-bold text-decoration-none d-inline-flex align-items-center gap-2" style="color: var(--xm-blue-600);">
+                        <span>Locate Legal Aid &amp; Helplines</span>
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="xm-segment-dark d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge bg-success bg-opacity-20 text-success rounded-pill px-2.5 py-1 mb-3" style="font-size: 0.72rem;">LITERACY &amp; BENCHMARKS</span>
+                        <h3 class="h4 fw-bold text-white mb-2">Master Constitutional Rights?</h3>
+                        <p class="small mb-4" style="color: #CBD5E1; line-height: 1.65;">
+                            Challenge widespread civic misconceptions in Myth Busters, explore the complete Gazette Statutory Library, and test yourself across a 4-round, {{ quiz_total }}-question Citizen Rights IQ Quiz.
+                        </p>
+                    </div>
+                    <a href="/app?tab=quiz" class="fw-bold text-decoration-none d-inline-flex align-items-center gap-2" style="color: var(--xm-green-400);">
+                        <span>Start 4-Round Rights IQ Quiz</span>
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. SUPPORT & 24/7 HELPLINES CTA BAND (#FFFFFF) -->
+<section class="xm-support-band text-center">
+    <div class="container position-relative">
+        <h2 class="xm-section-title mb-3">Rely on Verified 24×7 Legal Support</h2>
+        <p class="xm-section-sub mb-4">
+            Toll-free nationwide assistance through NALSA Legal Aid (<strong>15100</strong>), Cyber Fraud (<strong>1930</strong>), Women Helpline (<strong>181</strong>), and Police Emergency (<strong>112</strong>).
+        </p>
+        <a href="/app?tab=dlsa" class="btn-xm-dark-pill">
+            <span>Open National Helplines &amp; DLSA</span>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<!-- 7. MULTI-COLUMN INSTITUTIONAL FOOTER (XM #EAECF0 Gray Grid) -->
+<footer class="xm-footer">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 pb-4 mb-4 border-bottom" style="border-color: var(--xm-gray-300) !important;">
+            <h5 class="fw-bold text-dark mb-0">Know your rights anytime, anywhere.</h5>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="https://indiacode.nic.in" target="_blank" rel="noopener" class="xm-social-btn" title="India Code"><i class="bi bi-bank"></i></a>
+                <a href="https://nalsa.gov.in" target="_blank" rel="noopener" class="xm-social-btn" title="NALSA 15100"><i class="bi bi-shield-check"></i></a>
+                <a href="https://nhrc.nic.in" target="_blank" rel="noopener" class="xm-social-btn" title="NHRC India"><i class="bi bi-globe2"></i></a>
+                <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="xm-social-btn" title="Cyber Crime Portal 1930"><i class="bi bi-shield-lock"></i></a>
+                <a href="https://github.com/sachinm2006/Adhikar-Saathi" target="_blank" rel="noopener" class="xm-social-btn" title="GitHub Repository"><i class="bi bi-github"></i></a>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-6 col-md-4 col-lg">
+                <div class="xm-footer-heading">Platform Modules</div>
+                <a href="/app" class="xm-footer-link">Statutory Rights Guide</a>
+                <a href="/app?voice=1" class="xm-footer-link">Voice-to-Voice Assistant</a>
+                <a href="/app?tab=myths" class="xm-footer-link">Myth Busters</a>
+                <a href="/app?tab=quiz" class="xm-footer-link">Rights IQ Quiz</a>
+                <a href="/app?tab=browse" class="xm-footer-link">Statutory Library</a>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+                <div class="xm-footer-heading">Key Protections</div>
+                <a href="/app?q=What+are+my+rights+if+police+arrest+me" class="xm-footer-link">Arrest &amp; Custody (Art. 22)</a>
+                <a href="/app?q=Someone+took+money+via+UPI+fraud" class="xm-footer-link">UPI &amp; OTP Fraud (1930)</a>
+                <a href="/app?q=Protection+against+domestic+abuse" class="xm-footer-link">Women's Safety (PWDVA)</a>
+                <a href="/app?q=Seller+refused+refund+defective+product" class="xm-footer-link">Consumer Refunds (CPA)</a>
+                <a href="/app?q=Employer+not+paying+minimum+wages" class="xm-footer-link">Wage Protection Act</a>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+                <div class="xm-footer-heading">AI &amp; Voice Stack</div>
+                <a href="/app" class="xm-footer-link">Adhikar Qwen2.5 SLM</a>
+                <a href="/app" class="xm-footer-link">Verified Statutory RAG</a>
+                <a href="/app?voice=1" class="xm-footer-link">Gemini Neural Voice</a>
+                <a href="/app?voice=1" class="xm-footer-link">8-Language Support</a>
+            </div>
+            <div class="col-6 col-md-6 col-lg">
+                <div class="xm-footer-heading">Emergency Helplines</div>
+                <a href="tel:15100" class="xm-footer-link">NALSA Legal Aid: 15100</a>
+                <a href="tel:1930" class="xm-footer-link">Cyber Financial Fraud: 1930</a>
+                <a href="tel:181" class="xm-footer-link">Women Helpline: 181</a>
+                <a href="tel:1098" class="xm-footer-link">Childline Assistance: 1098</a>
+                <a href="tel:112" class="xm-footer-link">Emergency Response: 112</a>
+            </div>
+            <div class="col-12 col-md-6 col-lg">
+                <div class="xm-footer-heading">Official Portals</div>
+                <a href="https://indiacode.nic.in" target="_blank" rel="noopener" class="xm-footer-link">India Code Portal</a>
+                <a href="https://nalsa.gov.in" target="_blank" rel="noopener" class="xm-footer-link">NALSA Official Site</a>
+                <a href="https://nhrc.nic.in" target="_blank" rel="noopener" class="xm-footer-link">NHRC Commission</a>
+                <a href="https://edaakhil.nic.in" target="_blank" rel="noopener" class="xm-footer-link">e-Daakhil Consumer</a>
+            </div>
+        </div>
+
+        <div class="pt-3 border-top small" style="border-color: var(--xm-gray-300) !important; font-size: 0.76rem; line-height: 1.65;">
+            <strong class="text-dark">Adhikar Saathi • Republic of India Statutory Guidance Platform</strong><br>
+            <strong>Public Legal Notice:</strong> Adhikar Saathi provides curated citizen legal literacy and statutory navigation for educational awareness only and does not constitute attorney-client legal representation. For active court proceedings, consult a licensed advocate or contact NALSA toll-free at 15100.
+        </div>
+    </div>
+</footer>
+
+<!-- Floating Voice-to-Voice Companion Quick Button (Matches XM Bottom-Right FAB) -->
+<a href="/app?voice=1" class="xm-voice-fab" title="Talk to Adhikar Saathi Voice-to-Voice Assistant" aria-label="Launch Voice-to-Voice Assistant">
+    <i class="bi bi-mic-fill"></i>
+</a>
+
+<!-- Dismissible Bottom Civic Notice Bar (Matches XM Persistent Bottom Strip) -->
+<div class="xm-bottom-notice d-flex align-items-center justify-content-between gap-2" id="landingBottomNotice">
+    <div class="text-truncate">
+        <strong class="text-dark">Civic Legal Literacy Notice:</strong> Responses strictly cross-check verified Indian statutes &amp; official helplines (<a href="tel:15100" class="text-primary fw-semibold text-decoration-none">NALSA 15100</a>).
+    </div>
+    <button type="button" class="btn-close flex-shrink-0" style="font-size: 0.65rem;" aria-label="Dismiss Notice" onclick="document.getElementById('landingBottomNotice').remove()"></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const LANDING_TRANSLATIONS = {
+    "English": {
+        "hero_title": "The Trusted AI Legal Companion for Every Citizen",
+        "hero_sub": "Consult verified Indian Gazette statutes through our locally fine-tuned Adhikar SLM and real-time Voice-to-Voice Assistant in 8 Indian languages.",
+        "cta_primary": "Explore Your Legal Rights",
+        "cta_voice": "Talk Voice-to-Voice",
+        "nav_launch": "Launch Portal"
+    },
+    "Hindi": {
+        "hero_title": "हर नागरिक के लिए विश्वसनीय AI कानूनी साथी",
+        "hero_sub": "हमारे प्रशिक्षित Adhikar SLM और 8 भारतीय भाषाओं में लाइव वॉइस-टू-वॉइस सहायक के माध्यम से सत्यापित भारतीय कानून जानें।",
+        "cta_primary": "अपने कानूनी अधिकार जानें",
+        "cta_voice": "वॉइस-टू-वॉइस बात करें",
+        "nav_launch": "पोर्टल खोलें"
+    },
+    "Kannada": {
+        "hero_title": "ಪ್ರತಿ ನಾಗರಿಕರಿಗೂ ವಿಶ್ವಾಸಾರ್ಹ AI ಕಾನೂನು ಸಂಗಾತಿ",
+        "hero_sub": "ನಮ್ಮ ತರಬೇತಿ ಪಡೆದ Adhikar SLM ಮತ್ತು 8 ಭಾರತೀಯ ಭಾಷೆಗಳಲ್ಲಿ ಲೈವ್ ವಾಯ್ಸ್-ಟು-ವಾಯ್ಸ್ ಸಹಾಯಕರ ಮೂಲಕ ಪರಿಶೀಲಿತ ಕಾನೂನು ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ.",
+        "cta_primary": "ನಿಮ್ಮ ಕಾನೂನು ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ",
+        "cta_voice": "ಧ್ವನಿ ಸಂವಾದ ಪ್ರಾರಂಭಿಸಿ",
+        "nav_launch": "ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ"
+    },
+    "Tamil": {
+        "hero_title": "ஒவ்வொரு குடிமகனுக்கும் நம்பகமான AI சட்டத் தோழன்",
+        "hero_sub": "எங்கள் Adhikar SLM மற்றும் 8 இந்திய மொழிகளில் இயங்கும் நேரடி குரல் உதவியாளர் மூலம் சரிபார்க்கப்பட்ட இந்திய சட்டங்களை அறிந்து கொள்ளுங்கள்.",
+        "cta_primary": "சட்ட உரிமைகளை அறியுங்கள்",
+        "cta_voice": "குரல்வழி ஆலோசனை பெறுங்கள்",
+        "nav_launch": "தளத்தைத் திற"
+    },
+    "Telugu": {
+        "hero_title": "ప్రతి పౌరుడికి నమ్మకమైన AI న్యాయ సహాయకుడు",
+        "hero_sub": "మా Adhikar SLM మరియు 8 భారతీయ భాషల్లోని వాయిస్-టు-వాయిస్ అసిస్టెంట్ ద్వారా ధృవీకరించబడిన భారత చట్టాలను తెలుసుకోండి.",
+        "cta_primary": "మీ న్యాయ హక్కులను తెలుసుకోండి",
+        "cta_voice": "వాయిస్ ద్వారా మాట్లాడండి",
+        "nav_launch": "పోర్టల్ తెరవండి"
+    },
+    "Marathi": {
+        "hero_title": "प्रत्येक नागरिकासाठी विश्वासार्ह AI कायदेशीर साथी",
+        "hero_sub": "आमच्या प्रशिक्षित Adhikar SLM आणि 8 भारतीय भाषांमधील व्हॉईस-टू-व्हॉईस सहाय्यकाद्वारे प्रमाणित भारतीय कायदे जाणून घ्या.",
+        "cta_primary": "तुमचे कायदेशीर हक्क पहा",
+        "cta_voice": "व्हॉईस संवाद सुरू करा",
+        "nav_launch": "पोर्टल उघडा"
+    },
+    "Bengali": {
+        "hero_title": "প্রতিটি নাগরিকের জন্য নির্ভরযোগ্য AI আইনি সহায়ক",
+        "hero_sub": "আমাদের Adhikar SLM এবং ৮টি ভারতীয় ভাষায় ভয়েস-টু-ভয়েস অ্যাসিস্ট্যান্টের মাধ্যমে যাচাইকৃত ভারতীয় আইন জানুন।",
+        "cta_primary": "আপনার আইনি অধিকার জানুন",
+        "cta_voice": "ভয়েস-টু-ভয়েস কথা বলুন",
+        "nav_launch": "পোর্টাল খুলুন"
+    },
+    "Gujarati": {
+        "hero_title": "દરેક નાગરિક માટે વિશ્વસનીય AI કાનૂની સાથી",
+        "hero_sub": "અમારા Adhikar SLM અને 8 ભારતીય ભાષાઓમાં વૉઇસ-ટુ-વૉઇસ આસિસ્ટન્ટ દ્વારા ચકાસાયેલા ભારતીય કાયદાઓ જાણો.",
+        "cta_primary": "તમારા કાનૂની અધિકારો જાણો",
+        "cta_voice": "વૉઇસ દ્વારા વાત કરો",
+        "nav_launch": "પોર્ટલ ખોલો"
+    }
+};
+
+function setLandingLanguage(lang) {
+    try { localStorage.setItem('adhikar_app_language', lang); } catch (e) {}
+    const sel = document.getElementById('landingLangSelect');
+    if (sel) sel.value = lang;
+    const t = LANDING_TRANSLATIONS[lang] || LANDING_TRANSLATIONS['English'];
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSub = document.getElementById('heroSub');
+    const ctaPrimary = document.querySelector('#heroPrimaryCta span');
+    const ctaVoice = document.querySelector('#heroVoiceCta span');
+    const launchBtn = document.querySelector('#headerLaunchBtn span');
+    if (heroTitle) heroTitle.textContent = t.hero_title;
+    if (heroSub) heroSub.textContent = t.hero_sub;
+    if (ctaPrimary) ctaPrimary.textContent = t.cta_primary;
+    if (ctaVoice) ctaVoice.textContent = t.cta_voice;
+    if (launchBtn) launchBtn.textContent = t.nav_launch;
+}
+
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('xmNavbar');
+    if (nav) {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    try {
+        const saved = localStorage.getItem('adhikar_app_language');
+        if (saved && LANDING_TRANSLATIONS[saved]) {
+            setLandingLanguage(saved);
+        }
+    } catch (e) {}
+
+    fetch('/api/slm-status')
+        .then(r => r.ok ? r.json() : null)
+        .then(st => {
+            const badge = document.getElementById('landingRuntimeBadge');
+            if (!badge || !st) return;
+            if (st.slm_online && st.api_voice_ready) {
+                badge.innerHTML = `<i class="bi bi-cpu-fill me-1"></i>${st.model} + Gemini Voice Live`;
+            } else if (st.slm_online) {
+                badge.innerHTML = `<i class="bi bi-cpu-fill me-1"></i>${st.model} Online`;
+            } else if (st.api_voice_ready) {
+                badge.innerHTML = `<i class="bi bi-stars me-1"></i>Gemini RAG Live`;
+            }
+        })
+        .catch(() => {});
+});
+</script>
+</body>
+</html>

@@ -34,6 +34,7 @@ STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 # Top-level WSGI entrypoint required by Vercel
 app = Flask(__name__, template_folder=TEMPLATE_DIR, static_folder=STATIC_DIR)
+app.config["TEMPLATES_AUTO_RELOAD"] = True
 
 
 class VercelPathCorrectionMiddleware:
@@ -58,12 +59,40 @@ class VercelPathCorrectionMiddleware:
 app.wsgi_app = VercelPathCorrectionMiddleware(app.wsgi_app)
 
 
+@app.after_request
+def add_no_cache_headers(response):
+    """Prevent browser/webview caching of HTML or live SLM/API JSON responses."""
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
+
+
 @app.route("/", methods=["GET", "POST"])
+@app.route("/landing", methods=["GET"])
+def landing():
+    """Render the flagship Adhikar Saathi landing page on GET, or process query on POST."""
+    if request.method == "POST":
+        return query_rights()
+
+    topics = load_knowledge_base()
+    return render_template(
+        "landing.html",
+        topics=topics,
+        helplines=EMERGENCY_HELPLINES,
+        dlsa_count=len(NATIONAL_LEGAL_AID_DIRECTORY),
+        state_count=len(PAN_INDIA_STATES),
+        quiz_total=len(QUIZ_QUESTIONS),
+    )
+
+
+@app.route("/app", methods=["GET", "POST"])
+@app.route("/portal", methods=["GET", "POST"])
 @app.route("/app.py", methods=["GET", "POST"])
 @app.route("/api/index", methods=["GET", "POST"])
 @app.route("/index", methods=["GET", "POST"])
 def home():
-    """Render the main Adhikar Saathi application on GET, or process query on POST."""
+    """Render the main interactive Adhikar Saathi statutory portal & voice app."""
     if request.method == "POST":
         return query_rights()
 
@@ -307,5 +336,6 @@ def text_to_speech():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
+    use_debug = os.environ.get("ADHIKAR_DEBUG", "").strip() == "1"
     print(f"Starting Adhikar Saathi Flask app on port {port}...")
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run(host="0.0.0.0", port=port, debug=use_debug, threaded=True)

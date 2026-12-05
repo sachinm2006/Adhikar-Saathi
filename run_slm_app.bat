@@ -9,8 +9,8 @@ if %errorlevel%==0 (
     start /b ollama serve >nul 2>nul
 )
 if exist ".venv-slm\Scripts\python.exe" (
-    ".venv-slm\Scripts\python.exe" app.py
+    ".venv-slm\Scripts\python.exe" -u app.py
 ) else (
-    python app.py
+    python -u app.py
 )
 pause

@@ -1126,7 +1126,7 @@
 <header class="header-section shadow-sm">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center">
+            <a href="/" class="d-flex align-items-center text-decoration-none" title="Return to Adhikar Saathi Overview">
                 <div class="emblem-badge me-2 me-md-3 flex-shrink-0">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
@@ -1141,7 +1141,7 @@
                     <div class="motto-text" id="headerMotto">“Know your rights. Find your next step.”</div>
                     <div class="small text-light opacity-75 mt-1 d-none d-sm-block" style="font-size: 0.76rem;">अधिकार साथी • ಅಧಿಕಾರ ಸಾಥಿ • அதிகாரம் தோழன் • అధికార్ సాథీ • অধিকার সাথী • અધિકાર સાથી</div>
                 </div>
-            </div>
+            </a>
 
             <!-- Mobile Hamburger Menu Button -->
             <button class="mobile-menu-btn d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-label="Open Mobile Menu">
@@ -3116,9 +3116,26 @@ function unlockBackgroundScroll() {
 // Initialize language and offcanvas listeners on DOM ready
 document.addEventListener('DOMContentLoaded', function() {
     try {
-        const savedLang = localStorage.getItem('adhikar_app_language');
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramLang = urlParams.get('lang');
+        const savedLang = paramLang || localStorage.getItem('adhikar_app_language');
         if (savedLang) {
             changeGlobalLanguage(savedLang);
+        }
+        const paramTab = urlParams.get('tab');
+        if (paramTab && ['ask', 'myths', 'quiz', 'dlsa', 'browse', 'survey'].includes(paramTab)) {
+            setTimeout(() => switchMobileTab(paramTab), 60);
+        }
+        const paramQ = urlParams.get('q');
+        if (paramQ) {
+            const qBox = document.getElementById('userQuery');
+            if (qBox) {
+                qBox.value = paramQ;
+                setTimeout(() => submitQuery(), 150);
+            }
+        }
+        if (urlParams.get('voice') === '1') {
+            setTimeout(() => openVoiceAssistant(), 260);
         }
     } catch(e) {}
 
@@ -3224,7 +3241,9 @@ let voiceSilenceTimer = null;
 let voiceAudioCtx = null;
 let voiceSpeechToken = 0;
 let voiceState = 'idle'; // idle | listening | thinking | speaking
+let slmStatusPromise = null;
 let slmRuntimeInfo = {
+    _loaded: false,
     slm_online: false,
     whisper_available: false,
     api_voice_ready: false,
@@ -3305,31 +3324,37 @@ async function refreshSlmStatus() {
     if (langBadge) {
         langBadge.innerHTML = `<i class="bi bi-translate me-1"></i>${currentLang} (${locale})`;
     }
-    try {
-        const res = await fetch('/api/slm-status');
-        if (res.ok) {
-            slmRuntimeInfo = await res.json();
-            if (statusEl) {
-                const slmText = slmRuntimeInfo.slm_online
-                    ? `Adhikar SLM Online (${slmRuntimeInfo.model})`
-                    : 'Verified Statutory RAG';
-                const voiceText = slmRuntimeInfo.api_voice_ready
-                    ? ' • Gemini Voice Ready'
-                    : (slmRuntimeInfo.whisper_available ? ' • Whisper Ready' : '');
-                statusEl.textContent = `${slmText}${voiceText}`;
+    slmStatusPromise = (async () => {
+        try {
+            const res = await fetch('/api/slm-status');
+            if (res.ok) {
+                const data = await res.json();
+                data._loaded = true;
+                slmRuntimeInfo = data;
+                if (statusEl) {
+                    const slmText = slmRuntimeInfo.slm_online
+                        ? `Adhikar SLM Online (${slmRuntimeInfo.model})`
+                        : 'Verified Statutory RAG';
+                    const voiceText = slmRuntimeInfo.api_voice_ready
+                        ? ' • Gemini Voice Ready'
+                        : (slmRuntimeInfo.whisper_available ? ' • Whisper Ready' : '');
+                    statusEl.textContent = `${slmText}${voiceText}`;
+                }
+                if (whisperBadge) {
+                    whisperBadge.classList.toggle('d-none', !slmRuntimeInfo.whisper_available);
+                }
+                if (apiBadge) {
+                    apiBadge.classList.toggle('d-none', !slmRuntimeInfo.api_voice_ready);
+                }
+                return slmRuntimeInfo;
             }
-            if (whisperBadge) {
-                whisperBadge.classList.toggle('d-none', !slmRuntimeInfo.whisper_available);
-            }
-            if (apiBadge) {
-                apiBadge.classList.toggle('d-none', !slmRuntimeInfo.api_voice_ready);
-            }
-            return;
+        } catch (e) {}
+        if (statusEl) {
+            statusEl.textContent = 'Verified Statutory Engine Active';
         }
-    } catch (e) {}
-    if (statusEl) {
-        statusEl.textContent = 'Verified Statutory Engine Active';
-    }
+        return slmRuntimeInfo;
+    })();
+    return slmStatusPromise;
 }
 
 function openVoiceFromSidebar() {
@@ -3435,11 +3460,16 @@ function appendVoiceMessage(role, text, meta = {}) {
     } else {
         const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const engineBadgeText = meta.slm_active ? 'Local SLM' : (meta.ai_active ? 'Gemini AI + RAG' : 'Verified KB');
+        const replayArg = JSON.stringify(String(text || ''));
+        const localeArg = JSON.stringify(String(meta.speech_locale || 'en-IN'));
         const badgeHtml = meta.legal_basis
             ? `<div class="mt-1 d-flex flex-wrap gap-1 align-items-center">
                    <span class="badge bg-light text-dark border voice-meta-badge" style="font-size: 0.68rem;">${escapeHtml(meta.legal_basis)}</span>
                    ${meta.helpline ? `<a href="tel:${String(meta.helpline).split(/[^0-9]/)[0] || '15100'}" class="badge bg-success-subtle text-success border border-success-subtle text-decoration-none voice-meta-badge" style="font-size: 0.68rem;"><i class="bi bi-telephone-fill me-1"></i>${escapeHtml(meta.helpline)}</a>` : ''}
                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle voice-meta-badge" style="font-size: 0.65rem;">${engineBadgeText}</span>
+                   <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 rounded-pill" style="font-size: 0.66rem;" onclick='unlockVoiceAudioPlayer(); speakVoiceReply(${replayArg}, ${localeArg});'>
+                       <i class="bi bi-volume-up-fill me-1"></i>Listen
+                   </button>
                </div>`
             : '';
         div.innerHTML = `<div class="fw-bold small text-primary mb-1">Adhikar Saathi</div><div>${escapeHtml(text)}</div>${badgeHtml}`;
@@ -3626,8 +3656,8 @@ async function startAudioRecorderTurn() {
             const mimeOut = (voiceMediaRecorder && voiceMediaRecorder.mimeType) || 'audio/webm';
             const extOut = mimeOut.includes('mp4') ? 'mp4' : (mimeOut.includes('ogg') ? 'ogg' : 'webm');
             const blob = new Blob(voiceMediaChunks, { type: mimeOut });
-            if (blob.size < 1200) {
-                setVoiceVisualState('idle', 'Recording too short. Hold/speak clearly and try again.');
+            if (blob.size < 300) {
+                setVoiceVisualState('idle', 'Recording too short — hold/speak clearly or type below.');
                 return;
             }
             setVoiceVisualState('thinking', slmRuntimeInfo.api_voice_ready ? 'Transcribing voice via Gemini API...' : 'Transcribing voice via Whisper STT...');
@@ -3643,14 +3673,14 @@ async function startAudioRecorderTurn() {
                     return;
                 }
                 if (res.ok) {
-                    setVoiceVisualState('idle', 'Could not detect clear words. Speak closer to mic or type below.');
+                    setVoiceVisualState('idle', 'Did not catch clear words. Speak closer to mic or type below.');
                     return;
                 }
             } catch (e) {}
-            setVoiceVisualState('idle', 'Speech transcription unavailable right now. Please speak again or type below.');
+            setVoiceVisualState('idle', 'Speech transcription unavailable right now. Please type below.');
         };
 
-        // Lightweight silence detector so Voice-to-Voice feels automatic without stalling
+        // Lightweight silence detector tuned for normal quiet laptop & mobile microphones
         try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (AudioCtx) {
@@ -3670,11 +3700,15 @@ async function startAudioRecorderTurn() {
                     }
                     const rms = Math.sqrt(sumSq / samples.length);
                     const now = Date.now();
-                    if (rms > 0.022) {
+                    if (rms > 0.008) {
+                        if (!speechStarted) {
+                            const sub = document.getElementById('voiceLiveTranscript');
+                            if (sub) sub.textContent = 'Speech detected... Keep speaking (auto-sends on pause).';
+                        }
                         speechStarted = true;
                         lastVoiceTs = now;
                     }
-                    if ((speechStarted && (now - lastVoiceTs > 1700) && (now - startedAt > 1800)) || (now - startedAt > 15000)) {
+                    if ((speechStarted && (now - lastVoiceTs > 1500) && (now - startedAt > 1600)) || (now - startedAt > 15000)) {
                         try { voiceMediaRecorder.stop(); } catch (e) {}
                     }
                 }, 140);
@@ -3682,16 +3716,23 @@ async function startAudioRecorderTurn() {
         } catch (audioErr) {}
 
         voiceMediaRecorder.start(250);
-        setVoiceVisualState('listening', `Listening in ${getCurrentAppLanguage()}... Auto-sends after pause or tap orb.`);
+        setVoiceVisualState('listening', `Listening in ${getCurrentAppLanguage()}... Speak now or tap orb to send.`);
         return true;
     } catch (err) {
         cleanupAudioCapture();
+        const reason = err && err.name ? err.name : 'Blocked';
+        if (reason === 'NotAllowedError' || reason === 'NotFoundError' || window.isSecureContext === false) {
+            setVoiceVisualState('idle', `Mic access blocked (${reason}). Open http://127.0.0.1:5000 in Chrome/Edge & allow mic, or type below.`);
+        }
         return false;
     }
 }
 
 async function startVoiceListening(preferWebSpeech = false) {
     stopAllSpeechOutput();
+    if (!slmRuntimeInfo._loaded) {
+        await (slmStatusPromise || refreshSlmStatus());
+    }
     const canServerStt = Boolean(slmRuntimeInfo.api_voice_ready || slmRuntimeInfo.whisper_available);
     const hasMediaRecorder = Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined');
 

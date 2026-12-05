@@ -7,6 +7,7 @@ Integrates:
 """
 
 import base64
+import importlib.util
 import io
 import json
 import os
@@ -43,19 +44,42 @@ _whisper_checked = False
 _whisper_available = False
 
 
+def _load_local_dotenv() -> None:
+    """Populate environment variables from a local .env file if present (zero external deps)."""
+    env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    if not os.path.isfile(env_path):
+        return
+    try:
+        with open(env_path, "r", encoding="utf-8") as f:
+            for raw in f:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and k not in os.environ:
+                    os.environ[k] = v
+    except OSError:
+        pass
+
+
+_load_local_dotenv()
+
+
 def _get_gemini_api_key() -> str:
     """Resolve the single configured Gemini API key from environment variables."""
+    _load_local_dotenv()
     return (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
 
 
 def check_slm_status() -> Dict:
-    """Probe local Ollama SLM, faster-whisper STT, and Gemini Voice API readiness."""
+    """Probe local Ollama SLM, faster-whisper STT, and Gemini Voice API readiness quickly."""
     global _whisper_checked, _whisper_available
     if not _whisper_checked:
         try:
-            import faster_whisper  # noqa: F401
-            _whisper_available = True
-        except ImportError:
+            _whisper_available = importlib.util.find_spec("faster_whisper") is not None
+        except Exception:
             _whisper_available = False
         _whisper_checked = True
 
@@ -187,23 +211,30 @@ def query_slm_with_rag(
     mode: str = "voice",
 ) -> Tuple[Optional[str], Optional[str]]:
     """
-    Send RAG-grounded conversation turn to fine-tuned Ollama SLM first,
-    automatically falling back to Gemini API when Ollama is offline (e.g., Vercel).
+    Hybrid statutory inference router:
+    - Verified RAG match -> locally fine-tuned Adhikar Saathi SLM (Ollama) first, with Gemini fallback
+    - General civic-legal queries, greetings, or multi-turn follow-ups -> Gemini 2.5 Flash first (zero 1.5B hallucination), with Ollama fallback
+    - Out-of-scope queries -> strict NO_MATCH anti-hallucination refusal -> NALSA 15100
     """
     status = check_slm_status()
+    gemini_key = _get_gemini_api_key()
     clean_lang = language.split("(")[0].strip() or "English"
+    is_matched_rag = bool(rag_context.get("matched"))
+    is_conversational = bool(rag_context.get("conversational") or rag_context.get("general_legal"))
 
-    if rag_context.get("matched"):
+    if is_matched_rag:
         user_prompt = (
             f"[Language: {clean_lang}]\n"
             f"[VERIFIED CONTEXT]\n{rag_context['context_text']}\n"
-            f"[USER QUESTION]\nPlease answer naturally in {clean_lang}: {user_message}"
+            f"[USER QUESTION]\nAnswer directly and helpfully in {clean_lang} using the facts above "
+            f"(do NOT start with 'This is FALSE' unless the user specifically asked a true/false question): {user_message}"
         )
-    elif rag_context.get("general_legal"):
+    elif is_conversational:
         user_prompt = (
             f"[Language: {clean_lang}]\n"
-            f"[VERIFIED CONTEXT]\nGENERAL_INDIAN_STATUTORY_GUIDANCE (Use verified Constitution/BNS/BNSS/Labour/Consumer Acts & NALSA 15100; do not invent case citations)\n"
-            f"[USER QUESTION]\nPlease answer practically in {clean_lang}: {user_message}"
+            f"[CONTEXT]\nGeneral Indian Constitutional & Statutory Legal Aid Assistant (use only verified Acts: Constitution, BNS/BNSS/BSA, PWDVA, IT Act, Consumer Protection Act, Prevention of Corruption Act, Labour Codes, NALSA 15100; do not invent helpline numbers or fake case citations). "
+            f"If the user greets or asks a follow-up referring to earlier conversation turns, answer naturally in context.\n"
+            f"[USER QUESTION]\nPlease respond helpfully in {clean_lang}: {user_message}"
         )
     else:
         user_prompt = (
@@ -215,12 +246,22 @@ def query_slm_with_rag(
     sys_prompt = SYSTEM_QUERY_PROMPT if mode == "consultation" else SYSTEM_VOICE_PROMPT
     messages = [{"role": "system", "content": sys_prompt}]
     if history:
-        for turn in history[-4:]:
+        for turn in history[-6:]:
             role = turn.get("role")
             content = (turn.get("content") or "").strip()
             if role in ("user", "assistant") and content:
                 messages.append({"role": role, "content": content[:500]})
     messages.append({"role": "user", "content": user_prompt})
+
+    # Prefer Gemini 2.5 Flash for ungrounded general legal topics / follow-ups / greetings so 1.5B never hallucinates
+    if not is_matched_rag and is_conversational and gemini_key:
+        reply, eng = _call_gemini_llm(
+            messages=messages,
+            api_key=gemini_key,
+            max_tokens=300 if mode == "consultation" else 220,
+        )
+        if reply:
+            return reply, eng
 
     if status["slm_online"]:
         reply = _call_ollama_chat(
@@ -231,7 +272,6 @@ def query_slm_with_rag(
         if reply:
             return reply, f"slm:{status['model']}"
 
-    gemini_key = _get_gemini_api_key()
     if gemini_key:
         return _call_gemini_llm(
             messages=messages,
